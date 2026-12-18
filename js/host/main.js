@@ -50,6 +50,7 @@
     if ((el = t('[data-nbreset]'))) { nbReset(); return render(); }
     if ((el = t('[data-newfrom]'))) { nbReset(); Object.assign(S.nb, { checkIn: el.dataset.newfrom, step: 1 }); SH.closeSheet(); location.hash = 'new'; return; }
     if ((el = t('[data-cplink]'))) return SH.copy(guestLink(SH.byId(el.dataset.cplink)));
+    if ((el = t('[data-mklink]'))) { const b = SH.byId(el.dataset.mklink); if (b && H.liveAct) H.liveAct(b, 'copylink', () => ''); return; }
     if ((el = t('[data-tplnew]'))) return tplSheet(SH.byId(el.dataset.tplnew), 'confirmed');
     if ((el = t('[data-tk]'))) { S.tsel.k = el.dataset.tk; return render(); }
     if ((el = t('[data-tl]'))) { S.tplLang = el.dataset.tl; return render(); }
