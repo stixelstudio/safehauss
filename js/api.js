@@ -7,9 +7,9 @@
   const SH = (window.SH = window.SH || {});
 
   /* Paste the web-app URL here after deploying (Deploy → Web app → URL ending in /exec). */
-  SH.API_URL = SH.API_URL || '';
+  SH.API_URL = SH.API_URL || 'https://script.google.com/macros/s/AKfycbwIHi1pQnxCykwH6Cfohv8saRH1vdy5AW9OJEq5uuzsajO8SqD8tB5DAbcGkR5f_XjC/exec';
   /* Google OAuth Client ID (Web) for host sign-in — not a secret. */
-  SH.GOOGLE_CLIENT_ID = SH.GOOGLE_CLIENT_ID || '';
+  SH.GOOGLE_CLIENT_ID = SH.GOOGLE_CLIENT_ID || '230126397573-83u06u9m0g3urrl0bbmmvqcdjb0g1mph.apps.googleusercontent.com';
 
   const SS = window.sessionStorage, K_T = 'sh7_t', K_S = 'sh7_sess';
   const TIMEOUT_MS = 25000;

@@ -44,7 +44,7 @@
   const live = () => SH.state.bookings.filter((b) => b.status !== 'cancelled');
   const chan = (b) => T(SH.CHANNELS[b.channel]);
   const isOTA = (b) => b.channel !== 'direct';
-  const guestLink = (b) => (H.isLive ? '' : new URL('guest.html?b=' + b.token, location.href).href);
+  const guestLink = (b) => (H.isLive ? '' : new URL('guest.html?' + (SH.API_URL ? 'demo=1&' : '') + 'b=' + b.token, location.href).href);
   const thumb = (b) => SH.unit(b).hero || SH.prop(b).hero;
   const dates = (b) => `${SH.fmtDate(b.checkIn)} → ${SH.fmtDate(b.checkOut)} · ${SH.nights(b.checkIn, b.checkOut)} ${L('nt', 'mlm')}`;
   const payOk = (b) => !b.deposit.required || ['verified', 'refund_pending', 'refunded'].includes(b.deposit.state);
@@ -124,12 +124,12 @@
     $('#hTop').innerHTML = `<div style="flex:1;min-width:0"><div class="eyebrow">SafeHauss · Host</div><h1 class="trunc" style="font-size:18px">${T(cur)}</h1></div>
       <button class="btn primary sm" data-quick title="${L('Quick key-in', 'Isi pantas')}">${icon('plus', 'sm')}<span class="hide-xs">${L('Key in', 'Isi pantas')}</span></button>
       <button type="button" class="icon-btn" data-theme aria-pressed="${document.documentElement.classList.contains('dark')}" aria-label="${L('Dark mode', 'Mod gelap')}" title="${L('Dark mode', 'Mod gelap')}">${icon(document.documentElement.classList.contains('dark') ? 'sun' : 'moon')}</button>
-      ${SH.langToggle()}<a class="btn ghost sm hide-xs" href="guest.html?b=demo-hana-4p8z" title="${L('Open a guest view', 'Buka paparan tetamu')}">${icon('users', 'sm')}${L('Guest view', 'Paparan tetamu')}</a>`;
+      ${SH.langToggle()}<a class="btn ghost sm hide-xs" href="guest.html?demo=1&amp;b=demo-hana-4p8z" title="${L('Open a guest view', 'Buka paparan tetamu')}">${icon('users', 'sm')}${L('Guest view', 'Paparan tetamu')}</a>`;
     const bn = [NAV[0], NAV[1], NAV[3], NAV[4], { k: 'more', ic: 'list', en: 'More', ms: 'Lagi' }];
     $('#hBnav').innerHTML = bn.map((n) => `<a href="${n.k === 'more' ? '#' : '#' + n.k}" ${n.k === 'more' ? 'data-more' : ''} ${r === n.k || (n.k === 'more' && !['home', 'bookings', 'ops', 'payments'].includes(r)) ? 'aria-current="page"' : ''}>${icon(n.ic)}<span>${{ home: L('Home', 'Utama'), bookings: L('Bookings', 'Tempahan'), ops: L('Ops', 'Operasi'), payments: L('Money', 'Wang'), more: L('More', 'Lagi') }[n.k]}</span></a>`).join('');
   }
   function moreSheet() {
-    SH.sheet(L('More', 'Lagi'), `<div class="grid g2">${NAV.filter((n) => !['home', 'bookings', 'ops', 'payments'].includes(n.k)).map((n) => `<a class="l-mini" href="#${n.k}" data-closego><span class="ico-bubble">${icon(n.ic)}</span><b class="small">${T(n)}</b></a>`).join('')}<a class="l-mini" href="guest.html?b=demo-hana-4p8z"><span class="ico-bubble">${icon('users')}</span><b class="small">${L('Guest view', 'Paparan tetamu')}</b></a><a class="l-mini" href="index.html"><span class="ico-bubble">${icon('home')}</span><b class="small">${L('All demos', 'Semua demo')}</b></a></div>`);
+    SH.sheet(L('More', 'Lagi'), `<div class="grid g2">${NAV.filter((n) => !['home', 'bookings', 'ops', 'payments'].includes(n.k)).map((n) => `<a class="l-mini" href="#${n.k}" data-closego><span class="ico-bubble">${icon(n.ic)}</span><b class="small">${T(n)}</b></a>`).join('')}<a class="l-mini" href="guest.html?demo=1&amp;b=demo-hana-4p8z"><span class="ico-bubble">${icon('users')}</span><b class="small">${L('Guest view', 'Paparan tetamu')}</b></a><a class="l-mini" href="index.html"><span class="ico-bubble">${icon('home')}</span><b class="small">${L('All demos', 'Semua demo')}</b></a></div>`);
     $$('#sh-sheet [data-closego]').forEach((a) => a.addEventListener('click', () => SH.closeSheet()));
   }
 
