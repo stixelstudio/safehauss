@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FFFFFF">
+<title>SafeHauss Journey V8.2 · Demo</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/brand/safehauss-mark.png">
+<link rel="apple-touch-icon" href="assets/brand/icon-192.png">
+<link rel="preload" href="assets/fonts/PlusJakartaSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a href="#main" class="sr-only">Langkau ke kandungan / Skip to content</a>
+<div id="demoBar"></div>
+<main class="wrap" id="main" tabindex="-1" style="padding-bottom:40px"><noscript><p style="padding:40px 0">SafeHauss demo needs JavaScript. / Demo SafeHauss memerlukan JavaScript.</p></noscript></main>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ui.js"></script>
+<script>
+(function () {
+  const SH = window.SH, L = SH.L, icon = SH.icon, esc = SH.esc;
+  if (!SH.hostGate()) return; // host only (demo door)
+  // Fictional demo stays — each card opens one guest link at the stage described
+  // Fictional demo stays — each card opens one guest link at the stage described (same six tokens as V7)
+  const guests = [
+    ['demo-hana-4p8z', 'info', () => L('Arriving today', 'Tiba hari ini'), () => L('Check-in countdown and arrival mode', 'Kiraan check-in dan mod ketibaan')],
+    ['demo-aina-7f3k', 'warn', () => L('Action needed', 'Perlu tindakan'), () => L('Registration + RM100 deposit (demo QR)', 'Pendaftaran + deposit RM100 (QR demo)')],
+    ['demo-daniel-2m9q', 'warn', () => L('Awaiting host check', 'Menunggu semakan host'), () => L('2 cars · deposit proof sent · parking approval', '2 kereta · bukti deposit dihantar · kelulusan parking')],
+    ['demo-farah-5x2c', 'info', () => L('Refund in progress', 'Refund dalam proses'), () => L('Checked out · refund QR form · review', 'Sudah checkout · borang QR refund · ulasan')],
+    ['demo-alex-9d1r', 'neutral', () => L('OTA booking', 'Tempahan OTA'), () => L('Airbnb guest · no external deposit', 'Tetamu Airbnb · tiada deposit luar')],
+    ['demo-past-1a1a', 'neutral', () => L('Stay ended', 'Penginapan tamat'), () => L('Access expired · thank-you page', 'Akses tamat · halaman terima kasih')]
+  ];
+  // Same nine host hashes as V7, grouped by workflow
+  const groups = [
+    [() => L('Workspace', 'Ruang kerja'), [['home', 'grid', () => L('Dashboard', 'Papan utama')], ['bookings', 'calendar', () => L('Bookings & calendar', 'Tempahan & kalendar')], ['new', 'plus', () => L('New booking', 'Tempahan baru')]]],
+    [() => L('Operations', 'Operasi'), [['ops', 'broom', () => L('Cleaning & turnover', 'Pembersihan & pertukaran')]]],
+    [() => L('Finance', 'Kewangan'), [['payments', 'wallet', () => L('Payments, deposits & refunds', 'Bayaran, deposit & refund')], ['sales', 'chart', () => L('Sales & expenses', 'Jualan & belanja')], ['docs', 'file', () => L('Printable documents', 'Dokumen boleh cetak')]]],
+    [() => L('Management', 'Pengurusan'), [['templates', 'chat', () => L('WhatsApp templates', 'Templat WhatsApp')], ['settings', 'settings', () => L('Settings & confirmations', 'Tetapan & pengesahan')]]]
+  ];
+  function render() {
+    const bk = (tk) => SH.state.bookings.find((b) => b.token === tk);
+    const open = SH.CONFIRM.filter((c) => c.s === 'open').length;
+    document.getElementById('demoBar').innerHTML = SH.demoBar();
+    document.getElementById('main').innerHTML = `
+      <div class="row spread" style="padding-top:16px"><span class="chip demo">V8.2 · DEMO</span>${SH.langToggle()}</div>
+      <header class="ix-hero">
+        <div><img class="logo" src="assets/brand/safehauss-logo.png" alt="SafeHauss" width="135" height="56">
+          <h1>SafeHauss Journey</h1>
+          <p class="muted" style="max-width:520px;margin-top:10px;font-size:16px">${L('One private link per stay for guests, and one workspace for the host. Kajang 2 @ Canopy Hills and Sutera Bay, Kota Kinabalu.', 'Satu pautan peribadi setiap penginapan untuk tetamu, dan satu ruang kerja untuk host. Kajang 2 @ Canopy Hills dan Sutera Bay, Kota Kinabalu.')}</p>
+          <div class="acts"><a class="btn primary lg" href="host.html">${icon('grid')}${L('Open host workspace', 'Buka ruang kerja host')}</a><a class="btn ghost lg" href="#guests">${icon('users')}${L('See guest scenarios', 'Lihat senario tetamu')}</a></div></div>
+        <div class="ix-facts">
+          <div>${icon('shield')}<p class="small"><b>${L('Fictional demo data', 'Data demo rekaan')}</b><br>${L('No real payments, bookings or messages. Access codes are never included — they show as “Access instructions locked until approved”.', 'Tiada bayaran, tempahan atau mesej sebenar. Kod akses tidak disertakan — dipaparkan sebagai “Arahan akses dikunci sehingga diluluskan”.')}</p></div>
+          <div>${icon('info')}<p class="small"><b>${L('Same-browser demo', 'Demo pelayar yang sama')}</b><br>${L('Guest actions appear in the host workspace in this browser only. Browser storage is not secure and is not a backend. “Reset demo” restores the data and the real clock.', 'Tindakan tetamu muncul dalam ruang kerja host dalam pelayar ini sahaja. Storan pelayar tidak selamat dan bukan backend. “Set semula demo” memulihkan data dan jam sebenar.')}</p></div>
+        </div>
+      </header>
+      <section class="ix-sec" id="guests" aria-labelledby="gH"><header><div><h2 id="gH">${L('Guest scenarios', 'Senario tetamu')}</h2><p class="small muted">${L('Each card opens one fictional stay at the stage shown.', 'Setiap kad membuka satu penginapan rekaan pada peringkat yang ditunjukkan.')}</p></div></header>
+        <div class="grid g3">${guests.map(([tk, tone, stage, d]) => { const b = bk(tk); if (!b) return ''; return `<a class="l-card" href="guest.html?b=${tk}">${SH.pic(SH.unit(b).hero || SH.prop(b).hero, { sizes: '(max-width:760px) 100vw, 360px' })}<span class="b"><span class="row spread wrapf" style="gap:8px"><span class="eyebrow">${esc(SH.prop(b).short || SH.prop(b).name)}</span>${SH.chip(tone, stage())}</span><span class="small muted">${esc(SH.unitLabel(b))}</span><b style="font-size:17px">${esc(b.guest.pref)}</b><span class="small" style="color:var(--ink-2)">${d()}</span><span class="go">${L('Open guest view', 'Buka paparan tetamu')}${icon('right', 'sm')}</span></span></a>`; }).join('')}</div></section>
+      <section class="ix-sec" aria-labelledby="hH"><header><div><h2 id="hH">${L('Host workspace', 'Ruang kerja host')}</h2><p class="small muted">${L('Jump straight to a module.', 'Terus ke modul.')}</p></div></header>
+        <div class="ix-groups">${groups.map(([t, items]) => `<section><h3>${t()}</h3>${items.map(([k, ic, d]) => `<a href="host.html#${k}">${icon(ic)}<span>${d()}</span></a>`).join('')}</section>`).join('')}</div></section>
+      <section class="ix-sec"><div class="notice neutral">${icon('flag')}<div><b>${L('Before going live', 'Sebelum guna sebenar')}</b>${L(`${open} items still need the host's confirmation. Production uses the private Google Sheet backend with Google sign-in for the host and a private link per guest.`, `${open} perkara masih perlu pengesahan host. Versi sebenar menggunakan backend Google Sheet peribadi dengan log masuk Google untuk host dan pautan peribadi untuk setiap tetamu.`)} <a href="host.html#settings">${L('View list', 'Lihat senarai')}</a></div></div></section>
+      <footer class="ix-foot tiny muted"><span>SafeHauss — Stay. Chill. Repeat.</span><span>Journey V8.2 · ${L('demo', 'demo')}</span></footer>`;
+  }
+  render();
+  document.addEventListener('sh:lang', render);
+  document.addEventListener('sh:state', render);
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => { });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>SafeHauss · Host Workspace (Demo)</title>
+<meta name="theme-color" content="#FFFFFF">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/brand/safehauss-mark.png">
+<link rel="apple-touch-icon" href="assets/brand/icon-192.png">
+<link rel="preload" href="assets/fonts/PlusJakartaSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>try{if(localStorage.getItem('sh7_theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
+<script>document.documentElement.classList.add('boot');setTimeout(function(){document.documentElement.classList.remove('boot')},4000)</script>
+</head>
+<body>
+<a href="#hBody" class="sr-only">Langkau ke kandungan / Skip to content</a>
+<div id="demoBar"></div>
+<div class="h-shell">
+  <aside class="h-side" id="hSide" aria-label="Host navigation"></aside>
+  <div class="h-main">
+    <header class="h-top" id="hTop"></header>
+    <main class="h-body" id="hBody" tabindex="-1"></main>
+  </div>
+</div>
+<nav class="h-bnav" id="hBnav" aria-label="Host navigation (mobile)"></nav>
+<div id="printArea" aria-hidden="true"></div>
+<script src="js/data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/docs.js"></script>
+<script src="js/host/base.js"></script>
+<script src="js/host/dashboard.js"></script>
+<script src="js/host/bookings.js"></script>
+<script src="js/host/newbooking.js"></script>
+<script src="js/host/money.js"></script>
+<script src="js/host/ops.js"></script>
+<script src="js/host/admin.js"></script>
+<script src="js/host/quick.js"></script>
+<script src="js/api.js"></script>
+<script src="js/host/live.js"></script>
+<script src="js/host/sync.js"></script>
+<script src="js/host/main.js"></script>
+<script>requestAnimationFrame(function(){document.documentElement.classList.remove('boot')})</script>
+</body>
+</html>

@@ -1,0 +1,487 @@
+/* =========================================================
+   SafeHauss Journey V7 — PUBLIC master data (Phase 1 demo)
+   ---------------------------------------------------------
+   SECURITY: This file is public. It deliberately contains NO
+   mailbox PINs, door codes, Wi-Fi passwords, exact unit numbers,
+   private parking bay numbers, visitor passes or bank details.
+   Those are modelled as PROTECTED fields (see PROTECTED_FIELDS)
+   and will live server-side in Phase 2 only.
+   ========================================================= */
+const SH = window.SH = window.SH || {};
+
+SH.LOCKED = { en: 'Access instructions locked until approved', ms: 'Arahan akses dikunci sehingga diluluskan' };
+
+SH.PROTECTED_FIELDS = [
+  { key: 'unit_number', en: 'Exact unit number', ms: 'Nombor unit sebenar' },
+  { key: 'mailbox_id', en: 'Mailbox label / ID', ms: 'Label / ID peti surat' },
+  { key: 'mailbox_pin', en: 'Mailbox PIN (latest official check-in PDF prevails)', ms: 'PIN peti surat (PDF check-in rasmi terkini diutamakan)' },
+  { key: 'door_pin', en: 'Smart door PIN', ms: 'PIN pintu pintar' },
+  { key: 'parking_bay', en: 'Resident parking bay number', ms: 'Nombor petak parking resident' },
+  { key: 'wifi_password', en: 'Wi-Fi password', ms: 'Kata laluan Wi-Fi' },
+  { key: 'visitor_qr', en: 'Management visitor QR pass', ms: 'QR visitor pass pengurusan' }
+];
+
+/* ---------------- Properties ---------------- */
+SH.PROPS = {
+  kj: {
+    id: 'kj', short: 'Kajang 2',
+    name: 'SafeHauss Kajang 2 @ Canopy Hills',
+    area: { en: 'Residensi Rimbun @ Canopy Hills, Kajang 2, Selangor', ms: 'Residensi Rimbun @ Canopy Hills, Kajang 2, Selangor' },
+    tz: 'Asia/Kuala_Lumpur',
+    locationPublic: { en: 'Block B · Level 8', ms: 'Blok B · Tingkat 8' },
+    maps: 'https://maps.app.goo.gl/BaPhj651rHYHW4ZF8?g_st=ic',
+    waze: 'https://waze.com/ul?q=' + encodeURIComponent('Residensi Rimbun Canopy Hills Kajang') + '&navigate=yes',
+    hero: 'assets/photos/kj-living.jpg',
+    address: 'Residensi Rimbun @ Canopy Hills, Kajang 2, Selangor',
+    dropoff: { en: 'Drop-off: Residensi Rimbun guardhouse (Canopy Hills). Tell security you are a SafeHauss guest, Block B.', ms: 'Turun di: pondok guard Residensi Rimbun (Canopy Hills). Maklumkan guard anda tetamu SafeHauss, Blok B.' },
+    homeTips: [
+      { ic: 'sun', t: { en: 'Aircond', ms: 'Aircond' }, d: { en: 'COOL mode (snowflake). Living 24°C · master 19–21°C. Switch off when you go out.', ms: 'Mod COOL (ikon salji). Ruang tamu 24°C · bilik utama 19–21°C. Matikan bila keluar.' } },
+      { ic: 'info', t: { en: 'Room 2 airflow', ms: 'Udara Bilik 2' }, d: { en: 'Room 2 has no aircond — keep its door open for cool air from the living room.', ms: 'Bilik 2 tiada aircond — buka pintu supaya udara sejuk dari ruang tamu masuk.' } },
+      { ic: 'cook', t: { en: 'Coway water dispenser', ms: 'Penapis air Coway' }, d: { en: 'Hot & warm need the PUSH safety button. Keep children away from the hot spout.', ms: 'Air panas & suam perlu tekan butang PUSH. Jauhkan kanak-kanak dari muncung panas.' } },
+      { ic: 'key', t: { en: 'Locking the door', ms: 'Kunci pintu' }, d: { en: 'Lift the handle UP — the safety lock engages automatically.', ms: 'Angkat pemegang ke ATAS — kunci keselamatan aktif terus.' } },
+      { ic: 'bulb', t: { en: 'Water heater', ms: 'Water heater' }, d: { en: 'Switch on 5 minutes before showering; off after use.', ms: 'Hidupkan 5 minit sebelum mandi; matikan selepas guna.' } },
+      { ic: 'trash', t: { en: 'Rubbish', ms: 'Sampah' }, d: { en: 'Refuse Room: middle door of three on the residence level (video 04).', ms: 'Refuse Room: pintu tengah antara tiga pintu di aras kediaman (video 04).' } }
+    ],
+    checkIn: '3:00 PM', checkOut: '11:00 AM',
+    support: { en: 'WhatsApp host anytime for check-in issues', ms: 'WhatsApp host jika ada masalah check-in' },
+    whatsapp: '60177699017',
+    youtube: 'https://www.youtube.com/@safehauss.101',
+    review: 'https://g.page/r/CVzALs-36EydEAE/review',
+    airbnb: 'https://airbnb.com/h/safehauss-canopyhills',
+    units: {
+      kj: { label: { en: 'Entire apartment (2BR)', ms: 'Apartment penuh (2 bilik)' }, max: 5,
+        beds: [{ en: 'Master: 1 queen', ms: 'Bilik utama: 1 queen' }, { en: 'Room 2: 1 single + 1 pull-out single', ms: 'Bilik 2: 1 single + 1 pull-out single' }, { en: 'Extra mattress for 5th guest', ms: 'Tilam tambahan untuk tetamu ke-5' }],
+        deposit: 100 }
+    },
+    highlights: [
+      { ic: 'users', en: 'Max 5 guests (fixed)', ms: 'Maksimum 5 tetamu (tetap)' },
+      { ic: 'bath', en: '1 bathroom', ms: '1 bilik air' },
+      { ic: 'car', en: '1 free resident bay', ms: '1 parking resident percuma' },
+      { ic: 'pool', en: 'Pool · playground', ms: 'Kolam · taman permainan' },
+      { ic: 'tv', en: 'Smart TV & Wi-Fi', ms: 'Smart TV & Wi-Fi' },
+      { ic: 'cook', en: 'Kitchen, fridge, microwave, water filter', ms: 'Dapur, peti sejuk, microwave, penapis air' }
+    ],
+    aircond: { en: 'Aircond in master bedroom and living room. Room 2 has no aircond of its own — keep the door open for airflow from the living room.', ms: 'Aircond di bilik utama dan ruang tamu. Bilik 2 tiada aircond sendiri — buka pintu untuk aliran udara dari ruang tamu.' },
+    gallery: [
+      ['kj-living.jpg', 'Living room & Smart TV', 'Ruang tamu & Smart TV', 'all', 'unit'],
+      ['kj-living-sofa.jpg', 'Living room · sofa', 'Ruang tamu · sofa', 'all', 'unit'],
+      ['kj-living-sofa-day.jpg', 'Living room in daylight', 'Ruang tamu waktu siang', 'all', 'unit'],
+      ['kj-living-tv.jpg', 'Smart TV corner', 'Sudut Smart TV', 'all', 'unit'],
+      ['kj-dining.jpg', 'Dining & living', 'Ruang makan & tamu', 'all', 'unit'],
+      ['kj-bedroom.jpg', 'Master bedroom · queen', 'Bilik utama · queen', 'all', 'unit'],
+      ['kj-master-bed-1.jpg', 'Master bedroom · bed', 'Bilik utama · katil', 'all', 'unit'],
+      ['kj-master-wide.jpg', 'Master bedroom · wide', 'Bilik utama · luas', 'all', 'unit'],
+      ['kj-master-vanity.jpg', 'Master bedroom · dressing table', 'Bilik utama · meja solek', 'all', 'unit'],
+      ['kj-master-wardrobe.jpg', 'Master bedroom · wardrobe', 'Bilik utama · almari', 'all', 'unit'],
+      ['kj-bedroom2-single.jpg', 'Room 2 · single bed', 'Bilik 2 · katil single', 'all', 'unit'],
+      ['kj-extra-bed.jpg', 'Extra bed', 'Katil tambahan', 'all', 'unit'],
+      ['kj-kitchen.jpg', 'Kitchen', 'Dapur', 'all', 'unit'],
+      ['kj-kitchen-dining.jpg', 'Kitchen & dining', 'Dapur & ruang makan', 'all', 'unit'],
+      ['kj-kitchen-sink.jpg', 'Kitchen sink & water filter', 'Sinki & penapis air', 'all', 'unit'],
+      ['kj-kitchen-view.jpg', 'From the kitchen to the living room', 'Dari dapur ke ruang tamu', 'all', 'unit'],
+      ['kj-bathroom.jpg', 'Bathroom', 'Bilik air', 'all', 'unit'],
+      ['kj-bathroom-2.jpg', 'Bathroom · another view', 'Bilik air · sudut lain', 'all', 'unit'],
+      ['kj-pool.jpg', 'Pool · Level 6', 'Kolam · Tingkat 6', 'all', 'fac'],
+      ['kj-pool-loungers.jpg', 'Pool loungers', 'Kerusi rehat kolam', 'all', 'fac'],
+      ['kj-kids-pool.jpg', 'Kids’ pool', 'Kolam kanak-kanak', 'all', 'fac'],
+      ['kj-pool-treehouse-view.jpg', 'Pool & treehouse', 'Kolam & rumah pokok', 'all', 'fac'],
+      ['kj-playground.jpg', 'Playground · Level 6', 'Taman permainan · Tingkat 6', 'all', 'fac'],
+      ['kj-playground-swings.jpg', 'Playground swings', 'Buaian taman permainan', 'all', 'fac'],
+      ['kj-kids-play.jpg', 'Kids’ play area', 'Kawasan main kanak-kanak', 'all', 'fac'],
+      ['kj-treehouse.jpg', 'Treehouse', 'Rumah pokok', 'all', 'fac'],
+      ['kj-skygarden.jpg', 'Sky Garden view', 'Pemandangan Sky Garden', 'all', 'fac'],
+      ['kj-skygarden-view.jpg', 'Sky Garden', 'Sky Garden', 'all', 'fac'],
+      ['kj-outdoor-seating.jpg', 'Outdoor seating', 'Tempat duduk luar', 'all', 'fac'],
+      ['kj-building-entrance.jpg', 'Residensi Rimbun entrance', 'Pintu masuk Residensi Rimbun', 'all', 'bld'],
+      ['kj-building-sign.jpg', 'Building sign', 'Papan tanda bangunan', 'all', 'bld'],
+      ['kj-entrance-shops.jpg', 'Shops at the ground floor', 'Kedai di tingkat bawah', 'all', 'bld'],
+      ['../guide/kj-visitor-l1.jpg', 'Visitor parking · L1', 'Parking Visitor · L1', 'all', 'bld'],
+      ['../guide/kj-resident-l5.jpg', 'Resident parking · L5', 'Parking Resident · L5', 'all', 'bld'],
+      ['../guide/kj-refuse-room.jpg', 'Refuse room guide', 'Panduan bilik sampah', 'all', 'bld'],
+      ['kj-near-7eleven.jpg', '7-Eleven', '7-Eleven', 'all', 'near'],
+      ['kj-near-familymart.jpg', 'FamilyMart', 'FamilyMart', 'all', 'near'],
+      ['kj-near-zus.jpg', 'ZUS Coffee', 'ZUS Coffee', 'all', 'near'],
+      ['kj-near-homesfresh.jpg', 'Homes Fresh grocer', 'Pasar raya Homes Fresh', 'all', 'near'],
+      ['kj-near-mumin.jpg', 'Mumin', 'Mumin', 'all', 'near'],
+      ['kj-near-laundry.jpg', 'WashUpp self-service laundry', 'Dobi layan diri WashUpp', 'all', 'near']
+    ],
+    facilities: [
+      { ic: 'pool', t: { en: 'Swimming pool', ms: 'Kolam renang' }, where: 'Level 6', hours: '7:00 AM – 10:00 PM', notes: { en: 'Proper swimwear · shower first · children supervised at all times · no running or unsafe diving.', ms: 'Pakaian renang sesuai · mandi dahulu · kanak-kanak diawasi setiap masa · jangan berlari atau terjun.' } },
+      { ic: 'kid', t: { en: 'Playground', ms: 'Taman permainan' }, where: 'Level 6', hours: '7:00 AM – 10:00 PM', notes: { en: 'Children must be supervised by a parent/guardian. No pets.', ms: 'Kanak-kanak mesti diawasi ibu bapa/penjaga. Tiada haiwan.' } },
+      { ic: 'moon', t: { en: 'Surau / prayer room', ms: 'Surau' }, where: 'Level 6', hours: '—', notes: { en: 'Please keep it clean. Bring your access card.', ms: 'Sila jaga kebersihan. Bawa kad akses.' } },
+      { ic: 'sun', t: { en: 'Sky Garden', ms: 'Sky Garden' }, where: 'Level 27', hours: { en: 'Subject to building access', ms: 'Tertakluk akses bangunan' }, notes: { en: 'Access subject to management policy.', ms: 'Akses tertakluk polisi pengurusan.' } }
+    ],
+    facilityNote: { en: 'Always bring your access card. Hours and access follow building-management notices.', ms: 'Bawa kad akses setiap kali. Waktu dan akses tertakluk notis pengurusan bangunan.' },
+    wifi: { network: 'AdrielAyra', en: 'Password is shared privately once your check-in is approved (or scan the Wi-Fi QR at the unit entrance).', ms: 'Kata laluan dikongsi secara peribadi selepas check-in diluluskan (atau imbas QR Wi-Fi di pintu masuk unit).' },
+    parking: {
+      type: 'resident',
+      summary: { en: '1 complimentary resident parking bay on Level 5 (bay number shared after approval).', ms: '1 petak parking resident percuma di Tingkat 5 (nombor petak dikongsi selepas kelulusan).' },
+      points: [
+        { en: 'First arrival by car: show the Visitor QR (your host sends it on WhatsApp) at the guardhouse, Visitor lane.', ms: 'Ketibaan pertama dengan kereta: tunjuk Visitor QR (host hantar melalui WhatsApp) di pondok guard, lorong Visitor.' },
+        { en: 'Visitor parking: use any available Visitor bay, or the visitor bay the guard recommends.', ms: 'Parking visitor: guna mana-mana petak Visitor yang kosong, atau petak visitor yang disyorkan oleh guard.' },
+        { en: 'Visitor Level 1 is for temporary parking only while collecting the access card — not overnight.', ms: 'Visitor Tingkat 1 untuk parking sementara semasa ambil kad akses sahaja — bukan overnight.' },
+        { en: 'Extra car? Declare it first. Overnight visitor parking needs prior management approval at Level 6 and is not guaranteed.', ms: 'Kereta tambahan? Maklumkan dahulu. Parking visitor overnight perlu kelulusan pengurusan di Tingkat 6 dan tidak dijamin.' },
+        { en: 'Save the Visitor QR from WhatsApp and this guide — signal can be weak in the car park and lift.', ms: 'Simpan Visitor QR dari WhatsApp dan panduan ini — line telefon mungkin lemah di parking dan lif.' }
+      ]
+    },
+    visitorPassInfo: { en: 'The Visitor QR is issued by building management through your host — not by this app. Your host needs: full name, plate number, car model and colour.', ms: 'Visitor QR dikeluarkan oleh pengurusan bangunan melalui host — bukan oleh aplikasi ini. Host perlukan: nama penuh, nombor plat, jenis dan warna kereta.' },
+    checkinSummary: [
+      { en: 'Show Visitor QR to the guard', ms: 'Tunjuk Visitor QR kepada guard' },
+      { en: 'Park at any free Visitor bay (or as the guard advises)', ms: 'Parking di petak Visitor yang kosong (atau ikut nasihat guard)' },
+      { en: 'Collect access card at Block B Mail Room (L1)', ms: 'Ambil kad akses di Mail Room Blok B (T1)' },
+      { en: 'Exit Visitor, re-enter via Resident lane', ms: 'Keluar Visitor, masuk semula ikut lorong Resident' },
+      { en: 'Park at Level 5, take lift to Level 8', ms: 'Parking di Tingkat 5, naik lif ke Tingkat 8' }
+    ],
+    checkinSteps: [
+      { t: { en: 'Before you leave', ms: 'Sebelum bertolak' }, d: { en: 'Confirm dates with host. Arrive after 3:00 PM unless early check-in is approved. Your host sends the Visitor QR on WhatsApp — keep it ready.', ms: 'Sahkan tarikh dengan host. Tiba selepas 3:00 petang kecuali check-in awal diluluskan. Host akan hantar Visitor QR melalui WhatsApp — sediakan.' } },
+      { t: { en: 'Guardhouse · Visitor lane', ms: 'Pondok guard · lorong Visitor' }, d: { en: 'Arrive at Canopy Hills @ Residensi Rimbun. Enter via the VISITOR lane and show your Visitor QR.', ms: 'Tiba di Canopy Hills @ Residensi Rimbun. Masuk ikut lorong VISITOR dan tunjuk Visitor QR.' }, video: 'wiRI6faw5-A', img: 'assets/guide/kj-visitor-l1.jpg' },
+      { t: { en: 'Temporary park · Visitor L1', ms: 'Parking sementara · Visitor T1' }, d: { en: 'Park at any available Visitor bay, or the visitor bay the guard recommends. This is temporary, only to collect the card.', ms: 'Parking di mana-mana petak Visitor yang kosong, atau petak visitor yang disyorkan oleh guard. Ini sementara, untuk ambil kad sahaja.' } },
+      { t: { en: 'Mail Room Block B (Level 1)', ms: 'Mail Room Blok B (Tingkat 1)' }, d: { en: 'Walk to the Mail Room labelled “Mail Room Block B”. Find your mailbox, enter the PIN slowly → press OK → turn the knob → take the access card → close until it locks.', ms: 'Jalan ke bilik “Mail Room Block B”. Cari mailbox anda, masukkan PIN perlahan-lahan → tekan OK → pusing tombol → ambil kad akses → tutup sehingga berkunci.' }, secret: ['mailbox_id', 'mailbox_pin'] },
+      { t: { en: 'Leave Visitor parking', ms: 'Keluar parking Visitor' }, d: { en: 'Return to your car with the card and exit via the Visitor EXIT route.', ms: 'Kembali ke kereta dengan kad dan keluar ikut laluan EXIT Visitor.' }, video: '8t1aZxwLDYQ' },
+      { t: { en: 'Resident lane → Level 5', ms: 'Lorong Resident → Tingkat 5' }, d: { en: 'Re-enter via the Resident lane. Hold the card to the reader on the left of the barrier, drive up slowly and park in your Level 5 bay.', ms: 'Masuk semula ikut lorong Resident. Dekatkan kad pada reader di kiri palang, naik perlahan dan parking di petak Tingkat 5.' }, video: '8t1aZxwLDYQ', img: 'assets/guide/kj-resident-l5.jpg', secret: ['parking_bay'] },
+      { t: { en: 'Lift to Level 8', ms: 'Lif ke Tingkat 8' }, d: { en: 'Tap the access card at the lift lobby door, and again inside the lift, then go to Level 8.', ms: 'Tap kad akses di pintu lobi lif, dan sekali lagi dalam lif, kemudian naik ke Tingkat 8.' } },
+      { t: { en: 'Smart door', ms: 'Pintu pintar' }, d: { en: 'Press the BELL icon first → wait for the digits to light up → enter your door PIN followed by #.', ms: 'Tekan ikon LOCENG dahulu → tunggu nombor digital menyala → masukkan PIN pintu diikuti #.' }, secret: ['unit_number', 'door_pin'] }
+    ],
+    lockTip: { en: 'Leaving or locking the door? Simply lift the door handle UP — the safety lock engages automatically.', ms: 'Nak keluar atau kunci rumah? Tarik pemegang pintu ke ATAS sahaja — kunci keselamatan akan aktif terus.' },
+    ehailingSteps: [
+      { t: { en: 'Drop-off at the guardhouse', ms: 'Turun di pondok guard' }, d: { en: 'Ask the driver for Residensi Rimbun, Canopy Hills. Get off at the guardhouse and tell security you are a SafeHauss guest (Block B).', ms: 'Minta pemandu ke Residensi Rimbun, Canopy Hills. Turun di pondok guard dan maklumkan anda tetamu SafeHauss (Blok B).' }, video: 'Sj_1OgEiPt8' },
+      { t: { en: 'Walk to Block B, Level 1', ms: 'Jalan ke Blok B, Tingkat 1' }, d: { en: 'Follow the walkway to the Block B lift lobby on Level 1.', ms: 'Ikut laluan pejalan kaki ke lobi lif Blok B di Tingkat 1.' } },
+      { t: { en: 'Mail Room Block B', ms: 'Mail Room Blok B' }, d: { en: 'Open your mailbox: PIN slowly → OK → turn LEFT to open → take the access card → turn RIGHT to relock.', ms: 'Buka mailbox: PIN perlahan → OK → pusing KIRI untuk buka → ambil kad akses → pusing KANAN untuk kunci semula.' }, secret: ['mailbox_id', 'mailbox_pin'] },
+      { t: { en: 'Lift to Level 8', ms: 'Lif ke Tingkat 8' }, d: { en: 'Tap the card at the lift-lobby door and again inside the lift, then press 8.', ms: 'Tap kad di pintu lobi lif dan sekali lagi dalam lif, kemudian tekan 8.' } },
+      { t: { en: 'Smart door', ms: 'Pintu pintar' }, d: { en: 'Press the BELL icon → wait for the digits to light up → enter your door PIN + #.', ms: 'Tekan ikon LOCENG → tunggu nombor menyala → masukkan PIN pintu + #.' }, secret: ['unit_number', 'door_pin'] }
+    ],
+    ehailing: { en: 'Get dropped off outside the residence entrance and follow the walking route to Block B. No vehicle QR needed — the host will guide you to the Mail Room.', ms: 'Turun di luar pintu masuk residence dan ikut laluan pejalan kaki ke Blok B. Visitor QR kereta tidak diperlukan — host akan bantu panduan ke Mail Room.' },
+    checkoutBefore: [
+      { en: 'Collect all belongings (beds, wardrobe, bathroom, chargers, fridge).', ms: 'Kumpul semua barang (katil, almari, bilik air, pengecas, peti sejuk).' },
+      { en: 'Wash used dishes and cups.', ms: 'Basuh pinggan dan cawan yang digunakan.' },
+      { en: 'Tie rubbish bags and dispose of them in the Refuse Room (middle door of three on the residence level).', ms: 'Ikat sampah dan buang di Refuse Room (pintu tengah antara tiga pintu di aras kediaman).' },
+      { en: 'Switch off aircond, lights, water heater; close taps and windows.', ms: 'Matikan aircond, lampu, water heater; tutup paip dan tingkap.' },
+      { en: 'Lock the door (lift the handle up) and keep the access card with you.', ms: 'Kunci pintu (tarik pemegang ke atas) dan simpan kad akses bersama.' }
+    ],
+    checkoutRoute: [
+      { en: 'Take your car from Resident Parking Level 5.', ms: 'Ambil kereta di Resident Parking Tingkat 5.' },
+      { en: 'Drive down and park temporarily at Visitor Level 1. Do NOT return the card while the car is still at L5.', ms: 'Turun dan parking sementara di Visitor Tingkat 1. JANGAN pulangkan kad semasa kereta masih di T5.' },
+      { en: 'Walk to Block B Mail Room and return the card to your mailbox.', ms: 'Jalan ke Mail Room Blok B dan pulangkan kad ke mailbox anda.' },
+      { en: 'Close the mailbox and take a photo as proof.', ms: 'Tutup mailbox dan ambil gambar sebagai bukti.' },
+      { en: 'Return to your car and exit via the Visitor gate — the guard opens the barrier manually.', ms: 'Kembali ke kereta dan keluar ikut gate Visitor — guard akan buka palang secara manual.' }
+    ],
+    videos: [
+      { id: 'wiRI6faw5-A', no: '01', g: 'arrive', mode: 'car', t: { en: 'Self check-in by car', ms: 'Check-in kereta sendiri' } },
+      { id: '8t1aZxwLDYQ', no: '02', g: 'arrive', mode: 'car', t: { en: 'Visitor parking → Resident parking', ms: 'Parking Visitor → Parking Resident' } },
+      { id: 'Sj_1OgEiPt8', no: '03', g: 'arrive', mode: 'ehailing', short: true, t: { en: 'Self check-in by taxi / e-hailing', ms: 'Check-in teksi / e-hailing' } },
+      { id: 'h_lMM3YoZvs', no: '04', g: 'checkout', mode: 'all', short: true, t: { en: 'Refuse room location', ms: 'Lokasi bilik sampah' } },
+      { id: 'rqveOit2N8c', no: '05', g: 'checkout', mode: 'car', t: { en: 'Self checkout by car', ms: 'Checkout kereta sendiri' } },
+      { id: 'dr77CX0Wyrk', no: '06', g: 'checkout', mode: 'ehailing', short: true, t: { en: 'Self checkout by Grab / e-hailing', ms: 'Checkout Grab / e-hailing' } },
+      { id: 'TNQ9j2p5Tz0', no: '07', g: 'house', mode: 'all', short: true, t: { en: 'Level 6: pool & facilities', ms: 'Tingkat 6: kolam & kemudahan' } },
+      { id: 'TNZNH8U51Zw', no: '08', g: 'house', mode: 'all', short: true, t: { en: 'Rooftop L27 · Sky Garden', ms: 'Rooftop T27 · Sky Garden' } }
+    ],
+    rules: [
+      { ic: 'nosmoke', en: 'No smoking or vaping', ms: 'Dilarang merokok & vape' },
+      { ic: 'paw', en: 'No pets', ms: 'Tiada haiwan peliharaan' },
+      { ic: 'party', en: 'No parties or noisy gatherings', ms: 'Tiada parti / perhimpunan bising' },
+      { ic: 'ban', en: 'No alcohol, durian or strong-odour food', ms: 'Tiada alkohol, durian atau makanan berbau kuat' },
+      { ic: 'moon', en: 'Quiet hours 10 PM – 8 AM', ms: 'Waktu senyap 10 malam – 8 pagi' },
+      { ic: 'bulb', en: 'Switch off lights, TV & AC when not in use', ms: 'Tutup lampu, TV & aircond bila tidak digunakan' },
+      { ic: 'trash', en: 'Dispose of rubbish in designated bins', ms: 'Buang sampah di tempat disediakan' },
+      { ic: 'sofa', en: 'Handle items with care; don’t move furniture without permission', ms: 'Jaga barang; jangan alih perabot tanpa izin' },
+      { ic: 'users', en: 'Maximum 5 guests — strictly enforced', ms: 'Maksimum 5 tetamu — dikuatkuasakan' },
+      { ic: 'kid', en: 'Supervise children at the pool & playground', ms: 'Awasi kanak-kanak di kolam & taman permainan' },
+      { ic: 'clock', en: 'Check out by 11:00 AM', ms: 'Checkout sebelum 11:00 pagi' }
+    ],
+    refundDays: 3
+  },
+
+  kk: {
+    id: 'kk', short: 'Sutera Bay',
+    name: 'SafeHauss @ Sutera Bay',
+    area: { en: 'Sadong Jaya, Kota Kinabalu, Sabah', ms: 'Sadong Jaya, Kota Kinabalu, Sabah' },
+    tz: 'Asia/Kuching',
+    locationPublic: { en: 'Tower A · Level 10', ms: 'Tower A · Tingkat 10' },
+    maps: 'https://maps.app.goo.gl/dY5bj2EKNeamYUkg6?g_st=ic',
+    waze: 'https://waze.com/ul?q=' + encodeURIComponent('Sutera Bay Tower A Kota Kinabalu') + '&navigate=yes',
+    hero: 'assets/photos/kk-lobby.jpg',
+    address: 'Sutera Bay, Tower A, Kota Kinabalu, Sabah',
+    dropoff: { en: 'Drop-off: “Sutera Bay, Tower A main lobby”.', ms: 'Turun di: “Sutera Bay, lobi utama Tower A”.' },
+    homeTips: [
+      { ic: 'door', t: { en: 'Your space only', ms: 'Ruang anda sahaja' }, d: { en: 'Room 1 & Room 2 share the main entrance but each has its own door.', ms: 'Room 1 & Room 2 kongsi pintu utama, setiap satu ada pintu sendiri.' } },
+      { ic: 'sun', t: { en: 'Aircond', ms: 'Aircond' }, d: { en: 'Use COOL mode and switch off when you go out.', ms: 'Guna mod COOL dan matikan bila keluar.' } },
+      { ic: 'key', t: { en: 'Cards & keys', ms: 'Kad & kunci' }, d: { en: 'Keep all cards & keys with you — the lift needs the card.', ms: 'Simpan semua kad & kunci — lif perlukan kad.' } },
+      { ic: 'cook', t: { en: 'Kitchenette', ms: 'Kitchenette' }, d: { en: 'Never leave cooking unattended. Wash used items before checkout.', ms: 'Jangan tinggal masakan tanpa pengawasan. Basuh barang sebelum checkout.' } },
+      { ic: 'trash', t: { en: 'Rubbish', ms: 'Sampah' }, d: { en: 'Tie bags; nothing left in the corridor.', ms: 'Ikat beg sampah; jangan tinggal di koridor.' } }
+    ],
+    checkIn: '3:00 PM', checkOut: '11:00 AM',
+    support: { en: 'Host support 9:00 AM – 9:00 PM', ms: 'Bantuan host 9:00 pagi – 9:00 malam' },
+    whatsapp: '60177699017',
+    youtube: 'https://www.youtube.com/@safehauss.101',
+    review: null,
+    units: {
+      room1: { label: { en: 'Room 1 · Studio', ms: 'Room 1 · Studio' }, max: 3, card: 'ROOM 1',
+        beds: [{ en: '1 queen + 1 single', ms: '1 queen + 1 single' }], deposit: 100,
+        airbnb: 'https://airbnb.com/h/safehauss-suterabay-room1', hero: 'assets/photos/kk-room1.jpg' },
+      room2: { label: { en: 'Room 2 · Family apartment', ms: 'Room 2 · Apartment keluarga' }, max: 4, card: 'ROOM 2',
+        beds: [{ en: 'Bedroom: 1 queen', ms: 'Bilik: 1 queen' }, { en: 'Living area: 2 singles', ms: 'Ruang tamu: 2 single' }], deposit: 100,
+        airbnb: 'https://airbnb.com/h/safehauss-suterabay-room2', hero: 'assets/photos/kk-room2-living.jpg' },
+      entire: { label: { en: 'Entire Home · both spaces', ms: 'Seluruh Rumah · kedua-dua ruang' }, max: 7, card: 'MASTER ROOM',
+        beds: [{ en: '2 queens + 3 singles (5 beds)', ms: '2 queen + 3 single (5 katil)' }], deposit: 100,
+        airbnb: 'https://airbnb.com/h/safehauss-suterabay-entirehome', hero: 'assets/photos/kk-exterior-1.jpg' }
+    },
+    dualKey: { en: 'Dual-key home: Room 1 and Room 2 share one main entrance, but each has its own door. There is no internal connecting door. Stay only within your booked space.', ms: 'Rumah dual-key: Room 1 dan Room 2 berkongsi pintu masuk utama, tetapi setiap satu ada pintu sendiri. Tiada pintu dalaman yang menyambung. Gunakan ruang yang ditempah sahaja.' },
+    highlights: [
+      { ic: 'pool', en: 'Shared pool · Level 5', ms: 'Kolam berkongsi · Tingkat 5' },
+      { ic: 'wifi', en: 'Open Wi-Fi on Level 10', ms: 'Wi-Fi terbuka di Tingkat 10' },
+      { ic: 'cook', en: 'Kitchenette, fridge, microwave', ms: 'Kitchenette, peti sejuk, microwave' },
+      { ic: 'car', en: 'Paid building parking', ms: 'Parking bangunan berbayar' },
+      { ic: 'key', en: 'Self check-in', ms: 'Self check-in' },
+      { ic: 'view', en: 'City & river view', ms: 'Pemandangan bandar & sungai' }
+    ],
+    gallery: [
+      ['kk-room1.jpg', 'Room 1 · Studio beds', 'Room 1 · Katil studio', 'room1', 'unit'],
+      ['kk-r1-beds-window.jpg', 'Room 1 · beds by the window', 'Room 1 · katil tepi tingkap', 'room1', 'unit'],
+      ['kk-r1-beds-tv.jpg', 'Room 1 · beds & TV', 'Room 1 · katil & TV', 'room1', 'unit'],
+      ['kk-r1-night.jpg', 'Room 1 · at night', 'Room 1 · waktu malam', 'room1', 'unit'],
+      ['kk-room1-kitchen.jpg', 'Room 1 · Kitchenette', 'Room 1 · Kitchenette', 'room1', 'unit'],
+      ['kk-r1-bathroom.jpg', 'Room 1 · bathroom', 'Room 1 · bilik air', 'room1', 'unit'],
+      ['kk-r1-bathroom-2.jpg', 'Room 1 · bathroom & sink', 'Room 1 · bilik air & sinki', 'room1', 'unit'],
+      ['kk-room2-living.jpg', 'Room 2 · Living area (2 singles)', 'Room 2 · Ruang tamu (2 single)', 'room2', 'unit'],
+      ['kk-r2-beds-window.jpg', 'Room 2 · single beds by the window', 'Room 2 · katil single tepi tingkap', 'room2', 'unit'],
+      ['kk-r2-single-beds.jpg', 'Room 2 · single beds', 'Room 2 · katil single', 'room2', 'unit'],
+      ['kk-r2-living-tv.jpg', 'Room 2 · Smart TV', 'Room 2 · Smart TV', 'room2', 'unit'],
+      ['kk-r2-overview-kitchen.jpg', 'Room 2 · view to the entrance', 'Room 2 · pandangan ke pintu', 'room2', 'unit'],
+      ['kk-room2-bedroom.jpg', 'Room 2 · Queen bedroom', 'Room 2 · Bilik queen', 'room2', 'unit'],
+      ['kk-r2-bedroom-window.jpg', 'Room 2 · bedroom window', 'Room 2 · tingkap bilik', 'room2', 'unit'],
+      ['kk-r2-bed-detail.jpg', 'Room 2 · fresh linen', 'Room 2 · cadar bersih', 'room2', 'unit'],
+      ['kk-room2-dining.jpg', 'Room 2 · Dining', 'Room 2 · Ruang makan', 'room2', 'unit'],
+      ['kk-room2-kitchen.jpg', 'Room 2 · Kitchenette', 'Room 2 · Kitchenette', 'room2', 'unit'],
+      ['kk-r2-kitchenette.jpg', 'Room 2 · kitchenette appliances', 'Room 2 · peralatan kitchenette', 'room2', 'unit'],
+      ['kk-r2-bathroom.jpg', 'Room 2 · bathroom', 'Room 2 · bilik air', 'room2', 'unit'],
+      ['kk-r2-bathroom-2.jpg', 'Room 2 · bathroom & sink', 'Room 2 · bilik air & sinki', 'room2', 'unit'],
+      ['kk-view.jpg', 'City & river view', 'Pemandangan bandar & sungai', 'all', 'unit'],
+      ['kk-view-city.jpg', 'View · city & sea', 'Pemandangan · bandar & laut', 'all', 'unit'],
+      ['kk-view-river.jpg', 'View · river & bridge', 'Pemandangan · sungai & jambatan', 'all', 'unit'],
+      ['kk-pool.jpg', 'Shared pool · Level 5', 'Kolam berkongsi · Tingkat 5', 'all', 'fac'],
+      ['kk-pool-garden.jpg', 'Pool garden', 'Taman kolam', 'all', 'fac'],
+      ['kk-lobby.jpg', 'Tower A lobby', 'Lobi Tower A', 'all', 'bld'],
+      ['kk-exterior-1.jpg', 'Sutera Bay building', 'Bangunan Sutera Bay', 'all', 'bld'],
+      ['kk-exterior-2.jpg', 'Sutera Bay · another view', 'Sutera Bay · sudut lain', 'all', 'bld'],
+      ['kk-atm.jpg', 'ATM in the building', 'ATM dalam bangunan', 'all', 'bld'],
+      ['../guide/kk-step1-lobby-left.jpg', 'Step 1 · Lobby → turn LEFT', 'Langkah 1 · Lobi → belok KIRI', 'all', 'bld'],
+      ['../guide/kk-step3-cards.jpg', 'Step 3 · Card labels', 'Langkah 3 · Label kad', 'all', 'bld'],
+      ['../guide/kk-step4-lift.jpg', 'Step 4 · Lobby → RIGHT to lift', 'Langkah 4 · Lobi → KANAN ke lif', 'all', 'bld'],
+      ['kk-near-citisuper.jpg', 'CitiSuper 24h convenience store', 'Kedai serbaneka CitiSuper 24 jam', 'all', 'near'],
+      ['kk-near-secretrecipe.jpg', 'Secret Recipe café', 'Kafe Secret Recipe', 'all', 'near'],
+      ['kk-near-laundry.jpg', 'Self-service laundry', 'Dobi layan diri', 'all', 'near'],
+      ['kk-near-laundry-2.jpg', 'MyDobi 24h coin laundry', 'Dobi syiling MyDobi 24 jam', 'all', 'near']
+    ],
+    facilities: [
+      { ic: 'pool', t: { en: 'Shared swimming pool', ms: 'Kolam renang berkongsi' }, where: 'Level 5', hours: { en: '9:00 AM – 9:00 PM · closed Monday', ms: '9:00 pagi – 9:00 malam · tutup Isnin' }, notes: { en: 'Shared with residents. Proper swimwear, supervise children, follow management notices. Hours may change during maintenance.', ms: 'Dikongsi dengan penghuni. Pakaian renang sesuai, awasi kanak-kanak, patuhi notis pengurusan. Waktu boleh berubah semasa penyelenggaraan.' } },
+      { ic: 'wifi', t: { en: 'Open Wi-Fi', ms: 'Wi-Fi terbuka' }, where: 'Level 10', hours: '24h', notes: { en: 'Open Wi-Fi for Level 10. Open your phone’s Wi-Fi settings and choose the open network available on Level 10.', ms: 'Wi-Fi terbuka untuk Tingkat 10. Buka tetapan Wi-Fi telefon dan pilih rangkaian terbuka di Tingkat 10.' } }
+    ],
+    facilityNote: { en: 'Hours, rates and access follow current building-management rules. On-site signs always prevail.', ms: 'Waktu, kadar dan akses tertakluk peraturan semasa pengurusan. Papan tanda di lokasi sentiasa diutamakan.' },
+    wifi: { network: { en: 'Open Wi-Fi · Level 10', ms: 'Wi-Fi terbuka · Tingkat 10' }, en: 'No password needed for the open Level 10 network. If unsure which network, WhatsApp the host.', ms: 'Tiada kata laluan untuk rangkaian terbuka Tingkat 10. Jika tidak pasti, WhatsApp host.' },
+    parking: {
+      type: 'paid',
+      summary: { en: 'No dedicated or free parking bay. Paid parking is available inside the Sutera Bay building, subject to availability.', ms: 'Tiada petak parking khas atau percuma. Parking berbayar tersedia dalam bangunan Sutera Bay, tertakluk kekosongan.' },
+      rates: [
+        { en: 'First 15 minutes', ms: '15 minit pertama', v: { en: 'FREE', ms: 'PERCUMA' } },
+        { en: 'First 2 hours', ms: '2 jam pertama', v: 'RM2.00' },
+        { en: 'Each additional hour', ms: 'Setiap jam berikutnya', v: 'RM1.00' }
+      ],
+      points: [
+        { en: 'Parking fees are separate from your accommodation charges.', ms: 'Bayaran parking berasingan daripada caj penginapan.' },
+        { en: 'Alternative: ground-floor shop-lot parking, subject to space and council signs.', ms: 'Alternatif: parking kedai di aras bawah, tertakluk ruang dan papan tanda Majlis.' },
+        { en: 'Parking at shop lots overnight? Move your car before business hours to avoid possible DBKK fines.', ms: 'Parking di kedai semalaman? Alihkan kereta sebelum waktu perniagaan untuk elak saman DBKK.' },
+        { en: 'Never park in restricted areas. Follow parking signs and local regulations.', ms: 'Jangan parking di kawasan larangan. Patuhi papan tanda dan peraturan tempatan.' }
+      ]
+    },
+    checkinSummary: [
+      { en: 'Enter Tower A main lobby', ms: 'Masuk lobi utama Tower A' },
+      { en: 'Turn LEFT to the mailbox area', ms: 'Belok KIRI ke kawasan mailbox' },
+      { en: 'Open mailbox, take ONE card for your booking', ms: 'Buka mailbox, ambil SATU kad ikut tempahan' },
+      { en: 'Back to lobby, go RIGHT to the lifts', ms: 'Kembali ke lobi, ikut KANAN ke lif' },
+      { en: 'Tap card first, then press 10', ms: 'Tap kad dahulu, kemudian tekan 10' }
+    ],
+    checkinSteps: [
+      { t: { en: 'Enter Tower A lobby', ms: 'Masuk lobi Tower A' }, d: { en: 'When you arrive at Sutera Bay, enter through the main lobby of Tower A.', ms: 'Apabila tiba di Sutera Bay, masuk melalui lobi utama Tower A.' }, img: 'assets/guide/kk-step1-lobby-left.jpg' },
+      { t: { en: 'Turn LEFT to the mailboxes', ms: 'Belok KIRI ke mailbox' }, d: { en: 'Inside the lobby, the mailbox area is on your left. Follow the arrow in the photo.', ms: 'Dalam lobi, kawasan mailbox di sebelah kiri. Ikut arah anak panah dalam gambar.' } },
+      { t: { en: 'Open your mailbox', ms: 'Buka mailbox anda' }, d: { en: 'Find your mailbox label. Enter the PIN slowly, one digit at a time → press OK → turn the knob.', ms: 'Cari label mailbox anda. Masukkan PIN perlahan-lahan, satu demi satu → tekan OK → pusing tombol.' }, secret: ['mailbox_id', 'mailbox_pin'] },
+      { t: { en: 'Take the RIGHT card', ms: 'Ambil kad yang BETUL' }, d: { en: 'Take ONLY the card labelled for your booking, plus its keys. Leave the other cards. Close the mailbox neatly.', ms: 'Ambil kad berlabel ikut tempahan SAHAJA, berserta kunci. Tinggalkan kad lain. Tutup semula mailbox dengan kemas.' }, img: 'assets/guide/kk-step3-cards.jpg', card: true },
+      { t: { en: 'Back to lobby · go RIGHT', ms: 'Kembali ke lobi · ikut KANAN' }, d: { en: 'Walk back to the lobby; the lifts are on the right side.', ms: 'Patah balik ke lobi; kawasan lif di sebelah kanan.' }, img: 'assets/guide/kk-step4-lift.jpg' },
+      { t: { en: 'Tap card, then press 10', ms: 'Tap kad, kemudian tekan 10' }, d: { en: 'In the lift, tap the access card on the reader FIRST. After it beeps, press Level 10.', ms: 'Dalam lif, tap kad akses pada reader DAHULU. Selepas dikesan, tekan Tingkat 10.' } },
+      { t: { en: 'Enter your booked space only', ms: 'Masuk ruang yang ditempah sahaja' }, d: { en: 'Find your unit door on Level 10 and use the keys provided. Room 1 → Room 1 only. Room 2 → Room 2 only. Entire Home → both spaces.', ms: 'Cari pintu unit di Tingkat 10 dan guna kunci yang dibekalkan. Room 1 → Room 1 sahaja. Room 2 → Room 2 sahaja. Seluruh Rumah → kedua-dua ruang.' }, secret: ['unit_number'] }
+    ],
+    ehailing: { en: 'Ask your driver for “Sutera Bay, Tower A main lobby”. From the drop-off, walk straight into the Tower A lobby and follow the steps.', ms: 'Minta pemandu hantar ke “Sutera Bay, lobi utama Tower A”. Dari tempat turun, terus masuk lobi Tower A dan ikut langkah.' },
+    checkoutBefore: [
+      { en: 'Check beds, wardrobe, bathroom, chargers and kitchen — nothing left behind.', ms: 'Periksa katil, almari, bilik air, pengecas dan dapur — tiada barang tertinggal.' },
+      { en: 'Wash dishes/cookware, tie rubbish and dispose of it in the permitted area (not the corridor).', ms: 'Basuh pinggan/peralatan, ikat sampah dan buang di tempat dibenarkan (bukan koridor).' },
+      { en: 'Switch off lights, aircond, taps and appliances. Close windows and lock doors.', ms: 'Tutup lampu, aircond, paip dan peralatan elektrik. Tutup tingkap dan kunci pintu.' },
+      { en: 'Keep ALL cards & keys until you finish using the lift.', ms: 'Bawa SEMUA kad & kunci sehingga selesai menggunakan lif.' }
+    ],
+    checkoutRoute: [
+      { en: 'Take the lift down to the lobby with your cards and keys.', ms: 'Turun lif ke lobi bersama kad dan kunci.' },
+      { en: 'Go to your mailbox, enter the PIN slowly → OK → turn the knob.', ms: 'Pergi ke mailbox, masukkan PIN perlahan → OK → pusing tombol.' },
+      { en: 'Return your card and ALL keys for your booking.', ms: 'Pulangkan kad dan SEMUA kunci tempahan anda.' },
+      { en: 'Take a photo of the card & keys inside the mailbox.', ms: 'Ambil gambar kad & kunci di dalam mailbox.' },
+      { en: 'Upload it here (or WhatsApp the host) with “Checked out”.', ms: 'Muat naik di sini (atau WhatsApp host) bersama “Dah checkout”.' }
+    ],
+    videos: [],
+    rules: [
+      { ic: 'nosmoke', en: 'No smoking or vaping', ms: 'Dilarang merokok & vape' },
+      { ic: 'ban', en: 'No alcohol and no parties', ms: 'Tiada alkohol dan tiada parti' },
+      { ic: 'paw', en: 'No pets', ms: 'Tiada haiwan peliharaan' },
+      { ic: 'moon', en: 'Quiet hours 10 PM – 8 AM', ms: 'Waktu senyap 10 malam – 8 pagi' },
+      { ic: 'cook', en: 'Cook safely; never leave cooking unattended', ms: 'Masak dengan selamat; jangan tinggalkan tanpa pengawasan' },
+      { ic: 'trash', en: 'Tie rubbish; nothing left in the corridor', ms: 'Ikat sampah; jangan tinggal di koridor' },
+      { ic: 'key', en: 'Protect cards, keys and privacy', ms: 'Jaga kad, kunci dan privasi' },
+      { ic: 'door', en: 'Stay within your booked space only', ms: 'Gunakan ruang yang ditempah sahaja' },
+      { ic: 'users', en: 'Max: Room 1 = 3 · Room 2 = 4 · Entire = 7', ms: 'Maks: Room 1 = 3 · Room 2 = 4 · Seluruh = 7' },
+      { ic: 'clock', en: 'Check out by 11:00 AM', ms: 'Checkout sebelum 11:00 pagi' }
+    ],
+    refundDays: 3
+  }
+};
+
+
+/* ---------------- Nearby places (opens Google Maps search; no distances claimed — owner to verify list) ---------------- */
+SH.NEARBY = {
+  kj: [
+    { ic: 'cook', t: { en: 'Good food', ms: 'Makanan best' }, items: [
+      { n: 'Sate Kajang Haji Samuri', d: { en: 'The famous Kajang satay', ms: 'Sate Kajang yang terkenal' } },
+      { n: 'Restoran Kajang 2', q: 'restoran sedap Kajang 2', d: { en: 'Highly rated restaurants nearby', ms: 'Restoran rating tinggi berhampiran' } },
+      { n: 'Kafe Kajang 2', q: 'cafe near Kajang 2 Selangor', d: { en: 'Cafés for breakfast & coffee', ms: 'Kafe untuk sarapan & kopi' } }
+    ] },
+    { ic: 'book', t: { en: 'Universities', ms: 'Universiti' }, items: [
+      { n: 'University of Nottingham Malaysia', d: { en: 'Semenyih campus', ms: 'Kampus Semenyih' } },
+      { n: 'Universiti Tenaga Nasional (UNITEN)', q: 'UNITEN Putrajaya Campus Kajang', d: { en: 'Putrajaya campus, Kajang', ms: 'Kampus Putrajaya, Kajang' } },
+      { n: 'Universiti Kebangsaan Malaysia (UKM)', q: 'Universiti Kebangsaan Malaysia Bangi', d: { en: 'Bangi', ms: 'Bangi' } },
+      { n: 'New Era University College', q: 'New Era University College Kajang', d: { en: 'Kajang', ms: 'Kajang' } }
+    ] },
+    { ic: 'star', t: { en: 'Shopping & places', ms: 'Beli-belah & tempat menarik' }, items: [
+      { n: 'Plaza Metro Kajang', d: { en: 'Kajang town centre', ms: 'Pusat bandar Kajang' } },
+      { n: 'MRT Kajang', q: 'MRT Kajang station', d: { en: 'Train into Kuala Lumpur', ms: 'Tren ke Kuala Lumpur' } },
+      { n: 'Putrajaya', q: 'Masjid Putra Putrajaya', d: { en: 'Lakes, bridges & Putra Mosque', ms: 'Tasik, jambatan & Masjid Putra' } }
+    ] },
+    { ic: 'shield', t: { en: 'Health', ms: 'Kesihatan' }, items: [
+      { n: 'Hospital Kajang', d: { en: 'Government hospital · emergency 999', ms: 'Hospital kerajaan · kecemasan 999' } },
+      { n: 'Klinik & farmasi', q: 'klinik farmasi berhampiran Kajang 2', d: { en: 'Clinics & pharmacies nearby', ms: 'Klinik & farmasi berhampiran' } }
+    ] }
+  ],
+  kk: [
+    { ic: 'cook', t: { en: 'Good food', ms: 'Makanan best' }, items: [
+      { n: 'Welcome Seafood Restaurant', q: 'Welcome Seafood Restaurant Kota Kinabalu', d: { en: 'Popular live-seafood restaurant', ms: 'Restoran makanan laut popular' } },
+      { n: 'Pasar Malam Kota Kinabalu', q: 'Kota Kinabalu night market waterfront', d: { en: 'Waterfront night market · grilled seafood', ms: 'Pasar malam tepi laut · makanan laut bakar' } },
+      { n: 'Restoran sekitar Sutera Bay', q: 'restaurant near Sutera Bay Kota Kinabalu', d: { en: 'Highly rated restaurants nearby', ms: 'Restoran rating tinggi berhampiran' } }
+    ] },
+    { ic: 'book', t: { en: 'Universities', ms: 'Universiti' }, items: [
+      { n: 'Universiti Malaysia Sabah (UMS)', q: 'Universiti Malaysia Sabah', d: { en: 'Main campus, Kota Kinabalu', ms: 'Kampus utama, Kota Kinabalu' } }
+    ] },
+    { ic: 'star', t: { en: 'Shopping & places', ms: 'Beli-belah & tempat menarik' }, items: [
+      { n: 'Imago Shopping Mall', q: 'Imago Shopping Mall Kota Kinabalu', d: { en: 'Large mall', ms: 'Pusat beli-belah besar' } },
+      { n: 'Suria Sabah', q: 'Suria Sabah Shopping Mall', d: { en: 'City-centre mall', ms: 'Pusat beli-belah pusat bandar' } },
+      { n: 'Gaya Street Sunday Market', q: 'Gaya Street Sunday Market Kota Kinabalu', d: { en: 'Sunday mornings', ms: 'Pagi Ahad' } },
+      { n: 'Tanjung Aru Beach', q: 'Tanjung Aru Beach Kota Kinabalu', d: { en: 'Sunset beach', ms: 'Pantai matahari terbenam' } },
+      { n: 'Jesselton Point', q: 'Jesselton Point Ferry Terminal', d: { en: 'Boats to the island park', ms: 'Bot ke taman pulau' } },
+      { n: 'Signal Hill Observatory', q: 'Signal Hill Observatory Kota Kinabalu', d: { en: 'City view', ms: 'Pemandangan bandar' } }
+    ] },
+    { ic: 'shield', t: { en: 'Health', ms: 'Kesihatan' }, items: [
+      { n: 'Queen Elizabeth Hospital', q: 'Queen Elizabeth Hospital Kota Kinabalu', d: { en: 'Government hospital · emergency 999', ms: 'Hospital kerajaan · kecemasan 999' } },
+      { n: 'Klinik & farmasi', q: 'pharmacy near Sutera Bay Kota Kinabalu', d: { en: 'Clinics & pharmacies nearby', ms: 'Klinik & farmasi berhampiran' } }
+    ] }
+  ]
+};
+/* quick "near me" searches around each home */
+SH.NEARBY_SEARCH = [
+  { ic: 'cook', q: 'restaurants', t: { en: 'Restaurants', ms: 'Restoran' } },
+  { ic: 'sun', q: 'cafe', t: { en: 'Cafés', ms: 'Kafe' } },
+  { ic: 'moon', q: 'masjid', t: { en: 'Mosques', ms: 'Masjid' } },
+  { ic: 'shield', q: 'pharmacy', t: { en: 'Pharmacy', ms: 'Farmasi' } },
+  { ic: 'grid', q: 'convenience store', t: { en: '24h shop', ms: 'Kedai 24 jam' } },
+  { ic: 'car', q: 'petrol station', t: { en: 'Petrol', ms: 'Stesen minyak' } }
+];
+SH.mapsSearch = (q) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+
+/* Direct nightly rates — editable in Host → Settings. Weekend = Fri & Sat nights.
+   Kajang 2 confirmed by owner; Sutera Bay values are examples until confirmed. */
+SH.RATES = {
+  kk: { room1: { wd: 120, we: 140 }, room2: { wd: 220, we: 250 }, entire: { wd: 320, we: 340 } },
+  kj: { kj: { wd: 170, we: 180 } } // Kajang 2 direct rate (owner-confirmed)
+};
+
+/* OTA reference rates (estimate only — the real platform amount varies with fees & promos, host keys it in) */
+SH.OTA_RATES = {
+  kj: { kj: { wd: 179, we: 206 } },
+  kk: { room1: { wd: null, we: null }, room2: { wd: null, we: null }, entire: { wd: null, we: null } }
+};
+
+SH.CHANNELS = {
+  direct: { en: 'Direct', ms: 'Terus', deposit: true, externalReg: true },
+  airbnb: { en: 'Airbnb', ms: 'Airbnb', deposit: false, externalReg: false },
+  agoda: { en: 'Agoda', ms: 'Agoda', deposit: false, externalReg: false },
+  booking: { en: 'Booking.com', ms: 'Booking.com', deposit: false, externalReg: false }
+};
+
+/* ---------------- FAQ ---------------- */
+SH.FAQ = {
+  common: [
+    { q: { en: 'My card doesn’t work in the lift', ms: 'Kad tak berfungsi dalam lif' }, a: { en: 'Tap the card on the reader FIRST, wait for the beep, then press the floor. Still failing? WhatsApp the host — don’t use another card.', ms: 'Tap kad pada reader DAHULU, tunggu bunyi, kemudian tekan tingkat. Masih gagal? WhatsApp host — jangan guna kad lain.' } },
+    { q: { en: 'The mailbox won’t open', ms: 'Mailbox tak boleh dibuka' }, a: { en: 'Check the label is yours. Enter the PIN slowly, one digit at a time, press OK, then turn the knob. If it still fails, stop and WhatsApp the host.', ms: 'Pastikan label betul. Masukkan PIN perlahan-lahan, satu demi satu, tekan OK, kemudian pusing tombol. Jika masih gagal, berhenti dan WhatsApp host.' } },
+    { q: { en: 'Can I check in early or check out late?', ms: 'Boleh check-in awal atau checkout lewat?' }, a: { en: 'Standard: check-in from 3:00 PM, checkout by 11:00 AM. Send your requested time — we check availability and the cleaning schedule. Any charge is confirmed before approval.', ms: 'Biasa: check-in mulai 3:00 petang, checkout sebelum 11:00 pagi. Kongsi waktu yang diminta — kami semak kekosongan dan jadual pembersihan. Sebarang caj dimaklumkan sebelum disahkan.' } },
+    { q: { en: 'I left something behind', ms: 'Ada barang tertinggal' }, a: { en: 'WhatsApp the host with a description. We’ll check during inspection and arrange collection or courier (at guest cost).', ms: 'WhatsApp host dengan butiran barang. Kami semak semasa pemeriksaan dan atur pengambilan atau pos (kos tetamu).' } },
+    { q: { en: 'Emergency', ms: 'Kecemasan' }, a: { en: 'For life-safety emergencies call 999 immediately and follow the building’s emergency signs. Then inform the host.', ms: 'Untuk kecemasan melibatkan nyawa, hubungi 999 segera dan ikut papan tanda kecemasan bangunan. Kemudian maklumkan host.' } }
+  ],
+  kj: [
+    { q: { en: 'The guard won’t let me in', ms: 'Guard tak benarkan masuk' }, a: { en: 'Use the VISITOR lane and show the Visitor QR the host sent. No QR yet? Make sure your vehicle details were submitted, then WhatsApp the host.', ms: 'Guna lorong VISITOR dan tunjuk Visitor QR dari host. Belum dapat QR? Pastikan maklumat kenderaan dihantar, kemudian WhatsApp host.' } },
+    { q: { en: 'We have a second car', ms: 'Kami ada kereta kedua' }, a: { en: 'Declare it in registration. Overnight visitor parking needs management approval at Level 6 and is not guaranteed.', ms: 'Maklumkan dalam pendaftaran. Parking visitor overnight perlu kelulusan pengurusan di Tingkat 6 dan tidak dijamin.' } },
+    { q: { en: 'Where is the refuse room?', ms: 'Di mana bilik sampah?' }, a: { en: 'On the residence level, it’s the middle door of three. Watch video 04.', ms: 'Di aras kediaman, pintu tengah antara tiga pintu. Tonton video 04.' } }
+  ],
+  kk: [
+    { q: { en: 'Which card do I take?', ms: 'Kad mana perlu diambil?' }, a: { en: 'Only the card for your booking: ROOM 1, ROOM 2 or MASTER ROOM (Entire Home). Leave the others.', ms: 'Kad tempahan anda sahaja: ROOM 1, ROOM 2 atau MASTER ROOM (Seluruh Rumah). Tinggalkan yang lain.' } },
+    { q: { en: 'The key won’t open the door', ms: 'Kunci tak boleh buka pintu' }, a: { en: 'Confirm you’re at Tower A, Level 10, at your unit, using the correct key. Never force the lock — WhatsApp the host.', ms: 'Pastikan anda di Tower A, Tingkat 10, di unit betul, guna kunci yang betul. Jangan paksa kunci — WhatsApp host.' } },
+    { q: { en: 'Is the pool open?', ms: 'Kolam dibuka?' }, a: { en: 'Level 5, 9 AM – 9 PM, closed Mondays. Management notices prevail.', ms: 'Tingkat 5, 9 pagi – 9 malam, tutup Isnin. Notis pengurusan diutamakan.' } }
+  ]
+};
+
+/* ---------------- Gamified journey labels ---------------- */
+SH.JOURNEY = [
+  { k: 'booked', ic: 'calendar', en: 'Booked', ms: 'Ditempah' },
+  { k: 'ready', ic: 'clipboard', en: 'Guest details ready', ms: 'Maklumat lengkap' },
+  { k: 'access', ic: 'key', en: 'Check-in access', ms: 'Akses check-in' },
+  { k: 'out', ic: 'door', en: 'Checked out', ms: 'Checkout' },
+  { k: 'settled', ic: 'wallet', en: 'Deposit settled', ms: 'Deposit selesai' }
+];
+
+SH.PAY_STATES = {
+  na: { cls: 'neutral', en: 'Not applicable', ms: 'Tidak berkenaan' },
+  not_required: { cls: 'neutral', en: 'Not required', ms: 'Tidak diperlukan' },
+  awaiting: { cls: 'warn', en: 'Awaiting payment', ms: 'Menunggu bayaran' },
+  proof: { cls: 'warn', en: 'Proof submitted — pending verification', ms: 'Bukti dihantar — menunggu pengesahan' },
+  verified: { cls: 'ok', en: 'Verified', ms: 'Disahkan' },
+  refund_pending: { cls: 'info', en: 'Refund pending', ms: 'Bayaran balik dalam proses' },
+  refunded: { cls: 'ok', en: 'Refunded', ms: 'Telah dipulangkan' },
+  rejected: { cls: 'bad', en: 'Proof rejected — please resend', ms: 'Bukti ditolak — sila hantar semula' }
+};
+SH.ACCESS_STATES = {
+  locked: { cls: 'warn', ic: 'lock', en: 'Locked — awaiting host approval', ms: 'Dikunci — menunggu kelulusan host' },
+  scheduled: { cls: 'info', ic: 'clock', en: 'Approved — releases at 3:00 PM on arrival day', ms: 'Diluluskan — dibuka 3:00 petang hari ketibaan' },
+  approved: { cls: 'ok', ic: 'unlock', en: 'Approved — access available', ms: 'Diluluskan — akses tersedia' },
+  denied: { cls: 'bad', ic: 'x', en: 'Not approved — contact host', ms: 'Tidak diluluskan — hubungi host' },
+  revoked: { cls: 'bad', ic: 'lock', en: 'Revoked after checkout', ms: 'Ditarik balik selepas checkout' },
+  expired: { cls: 'bad', ic: 'lock', en: 'Expired (11:00 PM on checkout day)', ms: 'Tamat (11:00 malam hari checkout)' }
+};
+
+/* ---------------- Needs host confirmation ---------------- */
+SH.CONFIRM = [
+  { s: 'open', en: 'Nearby places list (food, universities, malls, hospitals) is a starting suggestion — please check and add your own favourites.', ms: 'Senarai tempat berdekatan (makanan, universiti, pusat beli-belah, hospital) ialah cadangan awal — sila semak dan tambah kegemaran anda.' },
+  { s: 'done', en: 'Kajang 2 max occupancy = 5 guests (confirmed, enforced in booking validation).', ms: 'Kapasiti maksimum Kajang 2 = 5 tetamu (disahkan, dikuatkuasa dalam validasi tempahan).' },
+  { s: 'done', en: 'Sutera Bay security deposit = RM100 for Room 1, Room 2 and Entire Home (confirmed).', ms: 'Deposit Sutera Bay = RM100 untuk Room 1, Room 2 dan Seluruh Rumah (disahkan).' },
+  { s: 'open', en: 'Sutera Bay PDF v1.1 page 9 still says “Room 1 RM50” — update the guest PDF to RM100.', ms: 'PDF Sutera Bay v1.1 halaman 9 masih tulis “Room 1 RM50” — kemas kini PDF tetamu kepada RM100.' },
+  { s: 'open', en: 'Kajang mailbox PIN: the check-in & checkout PDFs show a different digit count from the latest WhatsApp script. Per rule, the latest official check-in PDF prevails — please re-confirm before Phase 2. (Value never stored in this demo.)', ms: 'PIN mailbox Kajang: PDF check-in & checkout menunjukkan bilangan digit berbeza daripada skrip WhatsApp terkini. Mengikut peraturan, PDF check-in rasmi terkini diutamakan — sila sahkan semula sebelum Fasa 2. (Nilai tidak disimpan dalam demo ini.)' },
+  { s: 'open', en: 'Current guest PDFs contain live PINs / Wi-Fi password / bay number. Create sanitized guest versions before linking any PDF publicly.', ms: 'PDF tetamu semasa mengandungi PIN / kata laluan Wi-Fi / nombor petak. Sediakan versi tetamu yang disanitasi sebelum pautan PDF dikongsi awam.' },
+  { s: 'done', en: 'Sutera Bay video & Google review link are not available yet — both are hidden for now (KK Airbnb guests are still asked to review in Airbnb).', ms: 'Video Sutera Bay & pautan Google review belum ada — kedua-duanya disembunyikan buat masa ini (tetamu Airbnb KK masih diminta ulasan di Airbnb).' },
+  { s: 'open', en: 'Waze buttons use a name search (no invented coordinates). Test drop-off accuracy for both homes.', ms: 'Butang Waze guna carian nama (tiada koordinat rekaan). Uji ketepatan lokasi untuk kedua-dua rumah.' },
+  { s: 'open', en: 'Verify live facility hours with management (KK pool L5 closed Mon; Kajang L6 hours; Sky Garden L27 access).', ms: 'Sahkan waktu kemudahan dengan pengurusan (kolam KK T5 tutup Isnin; waktu T6 Kajang; akses Sky Garden T27).' },
+  { s: 'done', en: 'Kajang 2 rates set: direct RM170 weekday / RM180 weekend; OTA reference RM179 / RM206 (estimate only — host keys in the actual platform amount). Editable in Settings.', ms: 'Kadar Kajang 2 ditetapkan: terus RM170 hari biasa / RM180 hujung minggu; rujukan OTA RM179 / RM206 (anggaran sahaja — host masukkan jumlah sebenar platform). Boleh diubah di Tetapan.' },
+  { s: 'open', en: 'DuitNow QR: cropped from the owner-supplied image (not regenerated). It stays a blurred preview for guests until Phase 2 approval.', ms: 'QR DuitNow: dipotong daripada imej pemilik (tidak dijana semula). Kekal kabur untuk tetamu sehingga kelulusan Fasa 2.' },
+  { s: 'open', en: 'Old Kajang YouTube links (VIDEO 01–05 in the earlier scripts) are private or removed. The demo uses the 8 public videos from @safehauss.101. Update any WhatsApp scripts still using the old links.', ms: 'Pautan YouTube lama Kajang (VIDEO 01–05 dalam skrip awal) adalah private atau telah dibuang. Demo guna 8 video public dari @safehauss.101. Kemas kini skrip WhatsApp yang masih guna pautan lama.' },
+  { s: 'done', en: 'Guests use one WhatsApp number for both homes: the main host number.', ms: 'Tetamu guna satu nombor WhatsApp untuk kedua-dua rumah: nombor host utama.' },
+  { s: 'open', en: 'Deposit / off-platform registration for Airbnb & Agoda guests — verify platform policy before enabling.', ms: 'Deposit / pendaftaran luar platform untuk tetamu Airbnb & Agoda — sahkan polisi platform sebelum diaktifkan.' }
+];
