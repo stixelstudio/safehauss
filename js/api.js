@@ -13,7 +13,7 @@
 
   const SS = window.sessionStorage, K_T = 'sh7_t', K_S = 'sh7_sess';
   const TIMEOUT_MS = 25000;
-  const READ_ONLY = /^(ping|guest\.get|guest\.access|host\.me|host\.dashboard|bk\.(list|get|quote)|settings\.get|audit\.list|pay\.file|notice\.list|ical\.get)$/;
+  const READ_ONLY = /^(ping|guest\.get|guest\.access|guest\.qr|host\.me|host\.boot|host\.dashboard|bk\.(list|get|quote)|settings\.get|audit\.list|pay\.file|notice\.list|ical\.get)$/;
 
   class ApiError extends Error { constructor(code, msg, data) { super(msg || code); this.code = code; this.data = data; } }
 

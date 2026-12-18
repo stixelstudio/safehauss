@@ -33,47 +33,35 @@
     if (acc === 'approved') {
       const exp = SH.fmtDate(B.checkOut) + ' · ' + SH.fmtTime('23:00');
       const wm = `${esc(B.guest.pref)} · ${B.id} · ${SH.fmtNow()}`;
-      return `<div class="vault" data-vault aria-live="polite">
+      return `<div class="vault show" data-vault aria-live="polite">
         <div class="vault-h">${icon('shield', 'sm')}<b>${L('Private details', 'Maklumat peribadi')}</b>${SH.chip('ok', L('Approved', 'Diluluskan'))}</div>
-        <dl>${keys.map((k) => { const v = DEMO_VAL[k], live = GV.live && GV.SECRET_MAP[k]; return `<dt>${fieldLabel(k)}</dt><dd><span class="mask">••••••</span><span class="val"${live ? ` data-k="${k}"` : ''}>${live ? '' : typeof v === 'function' ? v() : v}</span></dd>`; }).join('')}</dl>
-        <button type="button" class="btn primary block hold" data-hold>${icon('view', 'sm')}<span>${L('Press & hold to view', 'Tekan & tahan untuk lihat')}</span></button>
+        <dl>${keys.map((k) => { const v = DEMO_VAL[k], live = GV.live && GV.SECRET_MAP[k], sv = live && GV.secrets ? GV.secrets[GV.SECRET_MAP[k]] : null; return `<dt>${fieldLabel(k)}</dt><dd class="${k === 'wifi_password' ? 'big mono' : ''}"><span class="val"${live ? ` data-k="${k}"` : ''}>${live ? (GV.secrets ? esc(sv || '—') : L('Loading…', 'Memuatkan…')) : typeof v === 'function' ? v() : v}</span></dd>`; }).join('')}</dl>
         <p class="tiny muted" style="margin-top:8px">${icon('nosmoke', 'sm')} ${L(`Please don’t screenshot or share. Available until ${exp}.`, `Jangan screenshot atau kongsi. Boleh dilihat sehingga ${exp}.`)} ${GV.live ? L('Each view is recorded.', 'Setiap paparan direkod.') : `<b>${L('DEMO values', 'Nilai DEMO')}</b> — ${L('real details come from the secure server in Phase 2.', 'nilai sebenar datang dari server selamat dalam Fasa 2.')}`}</p>
         <div class="wm" aria-hidden="true">${Array(8).fill(`<span>${wm}</span>`).join('')}</div></div>`;
     }
     const why = ['expired', 'revoked'].includes(acc) ? L('Hidden again after checkout (ends 11:00 PM on checkout day)', 'Disembunyikan semula selepas checkout (tamat 11:00 malam hari checkout)') : L('Locked until your host verifies your booking', 'Dikunci sehingga host sahkan tempahan anda');
     return `<div class="locked">${icon('lock')}<div class="small"><b>${names}</b><div class="muted">${why}</div></div></div>`;
   };
-  /* reveal only while pressed; hide on release, after 8 s, or when the app goes to background (app switcher snapshot) */
-  (function vaultGuard() {
-    let timer, pressed = false;
-    /* live mode: values are fetched from the server on each press and wiped from the page on release */
-    const wipe = () => document.querySelectorAll('.vault .val[data-k]').forEach((el) => { el.textContent = ''; });
-    const hideAll = () => { pressed = false; clearTimeout(timer); document.querySelectorAll('.vault.show').forEach((v) => v.classList.remove('show')); if (GV.live) wipe(); };
-    const reveal = (v) => { v.classList.add('show'); timer = setTimeout(hideAll, 8000); };
-    const show = (btn) => {
-      const v = btn.closest('.vault'); if (!v) return; hideAll(); pressed = true;
-      if (!GV.live) return reveal(v);
-      const lbl = btn.querySelector('span'), old = lbl ? lbl.textContent : '';
-      v.classList.add('busy'); if (lbl) lbl.textContent = L('Loading… keep holding', 'Memuatkan… terus tahan');
-      SH.api.reveal().then((r) => {
-        if (!pressed) return;
-        v.querySelectorAll('.val[data-k]').forEach((el) => { el.textContent = r.items[GV.SECRET_MAP[el.dataset.k]] || '—'; });
-        reveal(v);
-      }).catch((e) => {
+  /* live: fetch the private details once (only when approved) and fill every box on the page.
+     Kept in memory for this tab only; never stored. Copy is blocked and the box blurs when the app is in the background. */
+  GV.fillSecrets = () => {
+    if (!GV.live || !document.querySelector('.vault .val[data-k]')) return;
+    const fill = () => document.querySelectorAll('.vault .val[data-k]').forEach((el) => { el.textContent = (GV.secrets && GV.secrets[GV.SECRET_MAP[el.dataset.k]]) || '—'; });
+    if (GV.secrets) return fill();
+    if (GV._secretsBusy) return;
+    GV._secretsBusy = true;
+    SH.api.reveal().then((r) => { GV.secrets = r.items || {}; fill(); })
+      .catch((e) => {
         SH.toast(GV.errText(e), 'bad');
         if (e.code === 'LOCKED' || e.code === 'EXPIRED') GV.refresh().then(() => GV.render(false)).catch(() => { });
-      }).finally(() => { v.classList.remove('busy'); if (lbl) lbl.textContent = old; });
-    };
-    document.addEventListener('pointerdown', (e) => { const h = e.target.closest('[data-hold]'); if (h) { e.preventDefault(); show(h); } });
-    ['pointerup', 'pointercancel', 'dragstart'].forEach((ev) => document.addEventListener(ev, hideAll));
-    document.addEventListener('keydown', (e) => { const h = e.target.closest && e.target.closest('[data-hold]'); if (h && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); show(h); } });
-    document.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') hideAll(); });
+      }).finally(() => { GV._secretsBusy = false; });
+  };
+  (function vaultGuard() {
     document.addEventListener('contextmenu', (e) => { if (e.target.closest('.vault')) e.preventDefault(); });
-    document.addEventListener('copy', (e) => { if (document.querySelector('.vault.show') || (e.target.closest && e.target.closest('.vault'))) e.preventDefault(); });
-    document.addEventListener('visibilitychange', () => { hideAll(); document.body.classList.toggle('sh-away', document.hidden); });
-    window.addEventListener('blur', () => { hideAll(); document.body.classList.add('sh-away'); });
+    document.addEventListener('copy', (e) => { if (e.target.closest && e.target.closest('.vault')) e.preventDefault(); });
+    document.addEventListener('visibilitychange', () => document.body.classList.toggle('sh-away', document.hidden));
+    window.addEventListener('blur', () => document.body.classList.add('sh-away'));
     window.addEventListener('focus', () => document.body.classList.remove('sh-away'));
-    window.addEventListener('beforeprint', hideAll);
   })();
 
   /* ---------- where is the guest in the stay? ---------- */
@@ -136,11 +124,14 @@
     const head = `<div class="row spread wrapf" style="margin-bottom:10px"><div><div class="eyebrow">${L('Refundable security deposit', 'Deposit keselamatan (dipulangkan)')}</div><div class="amount" style="font-size:30px">${SH.rm(B.deposit.amount)}</div></div>${SH.payChip(st)}</div>`;
     if (['verified', 'refund_pending', 'refunded'].includes(st)) return head + `<div class="notice ok">${icon('checkc')}<div class="small"><b>${L('Deposit verified by host', 'Deposit disahkan host')}</b>${L(`Refunded within ${GV.P().refundDays} days after checkout & inspection.`, `Dipulangkan dalam ${GV.P().refundDays} hari selepas checkout & pemeriksaan.`)}</div></div>`;
     if (st === 'proof') return head + `<div class="notice warn">${icon('clock')}<div class="small"><b>${L('Proof received — waiting for host', 'Bukti diterima — menunggu host')}</b>${L('Uploaded does not mean paid until the host verifies it.', '“Dimuat naik” bukan bermaksud dibayar sehingga host sahkan.')}</div></div>`;
-    return head + `
+    const due = SH.myTime(B.checkIn, B.ciTime || '15:00'), late = SH.nowMs() >= due;
+    const dueTxt = `${SH.fmtDate(B.checkIn)} · ${SH.fmtTime(B.ciTime || '15:00')}`;
+    const dueBox = `<div class="notice ${late ? 'bad' : 'warn'}" style="margin-bottom:12px">${icon('clock')}<div class="small" style="flex:1"><b>${late ? L('Deposit is overdue — please pay now', 'Deposit sudah lewat — sila bayar sekarang') : L('Pay the deposit before check-in', 'Bayar deposit sebelum check-in')}</b>${dueTxt}${late ? '' : `<div style="margin-top:8px">${SH.countdown(due)}</div>`}</div></div>`;
+    return head + dueBox + `
       ${st === 'rejected' ? `<div class="notice bad" style="margin-bottom:12px">${icon('alert')}<div class="small"><b>${L('Proof rejected', 'Bukti ditolak')}</b>${L('Please upload a clearer receipt.', 'Sila muat naik resit yang lebih jelas.')}</div></div>` : ''}
       ${GV.live ? '' : `<div class="notice warn" style="margin-bottom:12px">${icon('info')}<div class="small"><b>DEMO — ${L('NO PAYMENT REQUIRED', 'TIADA BAYARAN DIPERLUKAN')}</b>${L('In the real app the host’s DuitNow QR appears here. This demo shows a blurred placeholder only.', 'Dalam app sebenar QR DuitNow host dipaparkan di sini. Demo ini hanya tunjuk contoh kabur.')}</div></div>`}
       <div class="grid g2 collapse" style="align-items:center">
-        ${GV.live ? `<div class="qr-box"><img src="assets/brand/duitnow-qr-live.png" alt="DuitNow QR" style="width:100%;height:auto" onerror="this.replaceWith(Object.assign(document.createElement('p'),{className:'small muted',textContent:'${L('Host will send the DuitNow QR on WhatsApp', 'Host akan hantar QR DuitNow di WhatsApp')}'}))"></div>` : `<div class="qr-box redacted">${SH.fakeQR('deposit-' + B.id)}<div class="ov">DEMO<br>${L('NO PAYMENT REQUIRED', 'TIADA BAYARAN DIPERLUKAN')}</div></div>`}
+        ${GV.live ? `<div class="qr-box" id="depQr" aria-live="polite"><p class="small muted" style="text-align:center;padding:12px">${L('Loading QR…', 'Memuatkan QR…')}</p></div>` : `<div class="qr-box redacted">${SH.fakeQR('deposit-' + B.id)}<div class="ov">DEMO<br>${L('NO PAYMENT REQUIRED', 'TIADA BAYARAN DIPERLUKAN')}</div></div>`}
         <div><ul class="perks"><li>${L('Use reference', 'Guna rujukan')} <b>${B.id}</b></li><li>${L(`Refunded ≤ ${GV.P().refundDays} days after checkout`, `Dipulangkan ≤ ${GV.P().refundDays} hari selepas checkout`)}</li><li>${L('Host verifies before it counts as paid', 'Host sahkan sebelum dikira dibayar')}</li></ul>
         <button class="btn soft sm" type="button" data-copy="${B.id}">${icon('copy', 'sm')}${L('Copy reference', 'Salin rujukan')}</button></div>
       </div>
@@ -174,6 +165,8 @@
     GV.bindCommon();
     (GV.binds[GV.view] || (() => { }))();
     SH.nameTables && SH.nameTables($('#main'));
+    GV.fillSecrets && GV.fillSecrets();
+    GV.fillQr && GV.fillQr();
     SH.tick();
     if (scroll) window.scrollTo(0, 0);
   };

@@ -12,7 +12,7 @@
     const B = GV.B, acc = SH.accessNow(B), T = SH.times(B);
     const txt = {
       locked: L('Private codes unlock after the host approves your check-in (registration and deposit done).', 'Kod peribadi dibuka selepas host luluskan check-in (pendaftaran & deposit lengkap).'),
-      approved: L('Approved! Your private check-in details are now shown in the steps below (press & hold to view). They stay available until 11:00 PM on checkout day.', 'Diluluskan! Maklumat check-in peribadi kini dipaparkan dalam langkah di bawah (tekan & tahan untuk lihat). Ia kekal sehingga 11:00 malam hari checkout.'),
+      approved: L('Approved! Your private check-in details are now shown in the steps below. They stay available until 11:00 PM on checkout day.', 'Diluluskan! Maklumat check-in peribadi kini dipaparkan dalam langkah di bawah. Ia kekal sehingga 11:00 malam hari checkout.'),
       denied: L('Please contact the host.', 'Sila hubungi host.'),
       revoked: L('Access ended after checkout. Thank you!', 'Akses tamat selepas checkout. Terima kasih!'),
       expired: L('Access ended at 11:00 PM on checkout day.', 'Akses tamat 11:00 malam hari checkout.')

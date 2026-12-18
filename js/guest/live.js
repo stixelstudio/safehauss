@@ -1,8 +1,8 @@
 /* SafeHauss Journey — Guest app LIVE mode (Phase 2).
    Active only when js/api.js has an API_URL and the page is not opened with ?demo=1.
    The booking comes from the server through the guest's private link; actions are sent to the server.
-   Nothing live is written to localStorage, and private access details are fetched only while
-   the guest presses & holds (see vaultGuard in base.js). */
+   Nothing live is written to localStorage, and private access details are fetched once the host has
+   approved access (GV.fillSecrets in base.js) and kept in memory only. */
 (function () {
   const { L, icon, esc, $ } = SH;
   GV.live = !!(SH.api && SH.api.live());
@@ -55,12 +55,27 @@
     };
   };
 
-  GV.refresh = async () => {
-    const g = await SH.api.guest('guest.get');
+  GV.apply = (g) => {
     GV.srv = g;
+    if (g.access !== 'approved') GV.secrets = null;
     GV.B = GV.fromServer(g);
     SH.state = { v: 3, bookings: [GV.B], blocks: [], issues: [], expenses: [], history: [], settings: {}, docs: g.docs || [] };
     return GV.B;
+  };
+  GV.refresh = async () => GV.apply(await SH.api.guest('guest.get'));
+
+  /* deposit DuitNow QR from the server (the host's private Drive file) — once per page */
+  GV.fillQr = () => {
+    const box = document.getElementById('depQr'); if (!box) return;
+    const show = () => {
+      if (GV.qr) box.innerHTML = `<img src="data:${GV.qr.mime};base64,${GV.qr.b64}" alt="DuitNow QR" style="width:100%;height:auto;border-radius:12px"><a class="btn soft sm block" style="margin-top:8px" download="SafeHauss-DuitNow-QR.png" href="data:${GV.qr.mime};base64,${GV.qr.b64}">${icon('image', 'sm')}${L('Save QR', 'Simpan QR')}</a>`;
+      else box.innerHTML = `<p class="small muted" style="text-align:center;padding:12px">${L('Host will send the DuitNow QR on WhatsApp', 'Host akan hantar QR DuitNow di WhatsApp')}</p>`;
+    };
+    if (GV.qr !== undefined) return show();
+    if (GV._qrBusy) return;
+    GV._qrBusy = true;
+    SH.api.guest('guest.qr').then((r) => { GV.qr = r.qr || null; }).catch(() => { GV.qr = null; })
+      .finally(() => { GV._qrBusy = false; const b = document.getElementById('depQr'); if (b) GV.fillQr(); });
   };
 
   const upload = (f) => (f && f.file ? SH.api.fileToUpload(f.file) : Promise.resolve(undefined));
@@ -89,11 +104,14 @@
         case 'review': action = 'guest.review'; body = { stars: d.stars, text: d.text || '' }; break;
         default: return;
       }
-      await SH.api.guest(action, body);
+      document.body.classList.add('g-busy');
+      const r = await SH.api.guest(action, Object.assign({}, body, { sync: 1 }));
+      if (r && r.sync) { GV.apply(r.sync); document.body.classList.remove('g-busy'); GV.render(false); return; } // fresh data came with the reply
     } catch (e) {
       SH.toast(errText(e), 'bad');
     }
     try { await GV.refresh(); } catch (e) { /* keep what is on screen */ }
+    document.body.classList.remove('g-busy');
     GV.render(false);
   };
 

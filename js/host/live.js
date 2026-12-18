@@ -48,15 +48,34 @@
   }
 
   /* ---------- load everything from the server ---------- */
-  H.reload = async () => {
-    const own = H.me.role === 'owner', today = SH.myToday();
-    const [list, dash, set, aud, dl] = await Promise.all([
-      SH.api.host('bk.list', { from: SH.addIso(today, -800), to: SH.addIso(today, 400) }),
-      SH.api.host('host.dashboard'),
-      own ? SH.api.host('settings.get') : Promise.resolve(null),
-      own ? SH.api.host('audit.list', { action: 'settings.set', limit: 100 }) : Promise.resolve(null),
-      own ? SH.api.host('doc.list') : Promise.resolve(null)
-    ]);
+  /* Each call to Apps Script costs ~2 s, so:
+     - full (start-up, settings): ONE call "host.boot" (older servers: the 5 separate calls)
+     - after an action: the action's own reply carries the fresh data ("sync"), so no extra call
+     - otherwise: bookings + dashboard only (settings, audit and documents are kept) */
+  const range = () => { const today = SH.myToday(); return { from: SH.addIso(today, -800), to: SH.addIso(today, 400) }; };
+  H.range = range;
+  H.reload = async (full = true, pre = null) => {
+    const today = SH.myToday();
+    let list, dash, set = null, aud = null, dl = null;
+    if (pre) { list = pre.list; dash = pre.dash; dl = pre.docs ? { docs: pre.docs } : null; }
+    else if (full) {
+      try {
+        const r = await SH.api.host('host.boot', { sync: range() });
+        H.me = r.me; list = r.sync.list; dash = r.sync.dash; dl = r.sync.docs ? { docs: r.sync.docs } : null; set = r.settings || null; aud = r.audit || null;
+      } catch (e) {
+        if (e.code !== 'NOT_FOUND') throw e; // older server without host.boot
+        if (!H.me) H.me = await SH.api.host('host.me');
+        const own = H.me.role === 'owner';
+        [list, dash, set, aud, dl] = await Promise.all([
+          SH.api.host('bk.list', range()), SH.api.host('host.dashboard'),
+          own ? SH.api.host('settings.get') : Promise.resolve(null),
+          own ? SH.api.host('audit.list', { action: 'settings.set', limit: 100 }) : Promise.resolve(null),
+          own ? SH.api.host('doc.list') : Promise.resolve(null)
+        ]);
+      }
+    } else {
+      [list, dash] = await Promise.all([SH.api.host('bk.list', range()), SH.api.host('host.dashboard')]);
+    }
     const extra = { payments: dash.payments || [], refunds: dash.refunds || [], requests: dash.requests || [] };
     const old = SH.state || {};
     const st = {
@@ -72,8 +91,8 @@
         const b = list.bookings.find((x) => x.id === r.booking_id) || { prop: 'kj', unit: 'kj' };
         return { id: r.id, prop: b.prop, unit: b.unit, en: r.detail, ms: r.detail, cat: 'other', sev: 'warn', open: true, from: r.booking_id, photo: r.has_photo ? 'photo' : null, at: r.created_at };
       }),
-      expenses: old.live ? old.expenses : [], history: [], docs: dl ? dl.docs : [],
-      settings: {}, priceAudit: aud ? aud.items.map((x) => ({ at: x.at, path: x.detail && x.detail.key, from: x.detail && x.detail.from, to: x.detail && x.detail.to })).reverse() : []
+      expenses: old.live ? old.expenses : [], history: [], docs: dl ? dl.docs : (old.docs || []),
+      settings: old.live ? old.settings : {}, priceAudit: aud ? aud.items.map((x) => ({ at: x.at, path: x.detail && x.detail.key, from: x.detail && x.detail.from, to: x.detail && x.detail.to })).reverse() : (old.priceAudit || [])
     };
     if (set) {
       const s = set.settings;
@@ -96,17 +115,19 @@
   }[e && e.code] || (e && e.message) || L('Something went wrong', 'Ada masalah'));
   H.errText = errText;
   H.run = async (action, body, okMsg, after) => {
+    const full = /^settings\./.test(action);
+    document.body.classList.add('h-busy');
     try {
-      const r = await SH.api.host(action, body);
-      await H.reload();
+      const r = await SH.api.host(action, full ? body : Object.assign({}, body, { sync: range() }));
       SH.toast(okMsg || L('Saved', 'Disimpan'), 'ok');
+      await H.reload(full, r && r.sync ? r.sync : null);
       H.render(); if (after) after(r);
       return r;
     } catch (e) {
       SH.toast(errText(e), 'bad');
       if (e.code === 'AUTH') H.showSignIn();
       return null;
-    }
+    } finally { document.body.classList.remove('h-busy'); }
   };
   const localOnly = () => setTimeout(() => SH.toast(L('Shown here only — not saved to the server yet', 'Dipapar di sini sahaja — belum disimpan ke server'), 'warn'), 60);
 
@@ -244,6 +265,6 @@
   H.boot = async () => {
     document.title = 'SafeHauss · Host';
     if (!SH.api.session()) return H.showSignIn();
-    try { H.me = await SH.api.host('host.me'); await start(); } catch (e) { H.showSignIn(); }
+    H.me = null; await start(); // host.boot checks the session and loads everything in one call
   };
 })();

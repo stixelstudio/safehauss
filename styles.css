@@ -529,23 +529,23 @@ details.acc .acc-b{padding:0 16px 16px;color:var(--ink-2);font-size:14.5px}
 .near-list a .tiny{display:block}
 .near-list a>svg{color:var(--mocha-500);flex:none}
 
-/* protected details (anti-screenshot deterrents: hold-to-view, watermark, blur when app is in background) */
+/* protected details (shown once approved; deterrents: watermark, no copy, blur when app is in background) */
 .vault{position:relative;overflow:hidden;border-radius:18px;padding:14px;background:linear-gradient(160deg,#F3F8F4,#FFFFFF);border:1px solid #CFE3D5;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .vault-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .vault-h .chip{margin-left:auto}
 .vault dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0 0 12px;font-size:14px}
 .vault dt{color:var(--muted)}
 .vault dd{margin:0;text-align:right;font-weight:800;letter-spacing:.06em;font-variant-numeric:tabular-nums}
-.vault .val{display:none}
-.vault.show .val{display:inline}
-.vault.show .mask{display:none}
-.vault .hold{touch-action:none}
-.vault.show .hold{background:var(--sage-700,#2F6B4F)}
+.vault .val{display:inline}
+/* Wi-Fi name & password: bigger, typewriter-style letters so l / I / 1 and O / 0 are easy to tell apart */
+.mono{font-family:'Courier New',Courier,ui-monospace,'SFMono-Regular',Menlo,monospace;font-weight:700;letter-spacing:.02em}
+dd.big,.vault dd.big{font-size:22px;line-height:1.25;word-break:break-all}
+.vault dd.big{grid-column:1/-1;text-align:left;padding:8px 12px;margin-top:2px;background:#fff;border:1px dashed #CFE3D5;border-radius:12px}
 .vault .wm{position:absolute;inset:-40%;display:none;flex-wrap:wrap;gap:26px 40px;align-content:center;justify-content:center;transform:rotate(-24deg);pointer-events:none;z-index:2}
 .vault .wm span{font-size:12px;font-weight:800;color:rgba(47,38,32,.13);white-space:nowrap}
 .vault.show .wm{display:flex}
 body.sh-away .vault{filter:blur(8px)}
-@media print{.vault .val{display:none!important}.vault .mask{display:inline!important}}
+@media print{.vault .val{visibility:hidden!important}}
 
 /* price breakdown */
 .pb{display:grid;gap:2px;font-size:14px}
@@ -561,8 +561,6 @@ body.sh-away .vault{filter:blur(8px)}
 .pb-row.total span{color:var(--ink);font-weight:800}
 .pb-row.total b{font-size:19px}
 .pb-note{margin:2px 0 4px}
-/* live mode: waiting for the server while the guest holds the button */
-.vault.busy [data-hold]{opacity:.75;cursor:progress}
 
 /* =========================================================
    V8.1 REFINEMENT LAYER
@@ -771,3 +769,8 @@ html.dark .h-bnav a{color:#C9B8A8}
 html.dark .h-bnav a[aria-current=page]{background:#F3E6D7;color:#2F2620}
 html.dark .stepper .st.done b,html.dark .dp-g button.s,html.dark .dp-g button.e,html.dark .flow li.now .fi,html.dark .steps-v .n{background:#F3E6D7;border-color:#F3E6D7;color:#2F2620}
 html.dark .stepper .st.on b{color:var(--ink)}
+
+/* live: thin progress bar while a change is sent to the server */
+body.h-busy::before,body.g-busy::before{content:'';position:fixed;top:0;left:0;right:0;height:3px;z-index:9999;background:linear-gradient(90deg,transparent,#2F6B4F,transparent);background-size:40% 100%;background-repeat:no-repeat;animation:shbusy 1s linear infinite}
+@keyframes shbusy{from{background-position:-40% 0}to{background-position:140% 0}}
+@media (prefers-reduced-motion:reduce){body.h-busy::before,body.g-busy::before{animation:none;background:#2F6B4F;opacity:.5}}

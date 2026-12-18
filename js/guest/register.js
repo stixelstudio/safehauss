@@ -33,6 +33,7 @@
       <div class="field" data-f="eta" style="margin-top:16px"><span class="label">${L('Estimated arrival time', 'Anggaran waktu tiba')} · ${SH.fmtDate(B.checkIn)}</span><span class="hint">${L('Check-in is from 3:00 PM. Tap one.', 'Check-in dari 3:00 petang. Tekan satu.')}</span>
         ${SH.chips('eta', SH.slots('15:00', '23:00', 60).map((v) => ({ v, label: SH.fmtTime(v) })).concat([{ v: 'unsure', label: L('Not sure yet', 'Belum pasti') }]), d.eta)}<span class="err">${L('Please choose a time', 'Sila pilih waktu')}</span>
         <span class="hint">${L('Need earlier than 3 PM? Request it in Help.', 'Perlu lebih awal dari 3 ptg? Minta di Bantuan.')}</span></div>
+      ${!kj ? `<div class="notice info" style="margin-top:16px">${icon('parking')}<div class="small"><b>${L('Paid building parking', 'Parking bangunan berbayar')}</b>${L('No car details needed. First 2 hours RM2, then RM1/hour.', 'Tiada maklumat kereta diperlukan. 2 jam pertama RM2, kemudian RM1/jam.')}</div></div>` : `
       <div class="field" data-f="tr" style="margin-top:16px"><span class="label">${L('How are you coming?', 'Datang dengan apa?')}</span>
         ${SH.chips('tr', [{ v: 'car', ic: 'car', label: L('Own car', 'Kereta sendiri') }, { v: 'ehailing', ic: 'taxi', label: L('Grab / taxi', 'Grab / teksi') }], d.transport)}<span class="err">${L('Please choose one', 'Sila pilih satu')}</span></div>
       ${d.transport === 'car' ? `
@@ -42,7 +43,7 @@
           ${d.vehicles.slice(0, d.carCount).map(veh).join('')}
           <datalist id="carModels">${SH.CAR_MODELS.map((m) => `<option value="${m}">`).join('')}</datalist>`
           : `<div class="notice info" style="margin-top:10px">${icon('parking')}<div class="small"><b>${L('Paid building parking', 'Parking bangunan berbayar')}</b>${L('No car details needed. First 2 hours RM2, then RM1/hour.', 'Tiada maklumat kereta diperlukan. 2 jam pertama RM2, kemudian RM1/jam.')}</div></div>`}` : ''}
-      ${d.transport === 'ehailing' ? `<div class="notice info" style="margin-top:10px">${icon('taxi')}<div class="small"><b>${L('Drop-off point', 'Lokasi turun')}</b>${t(GV.P().dropoff)}</div></div>` : ''}
+      ${d.transport === 'ehailing' ? `<div class="notice info" style="margin-top:10px">${icon('taxi')}<div class="small"><b>${L('Drop-off point', 'Lokasi turun')}</b>${t(GV.P().dropoff)}</div></div>` : ''}`}
       <div class="field" style="margin-top:16px"><label for="r_note">${L('Anything we should know? (optional)', 'Ada apa-apa perlu kami tahu? (pilihan)')}</label><textarea class="input" id="r_note" rows="2" placeholder="${L('e.g. travelling with a baby', 'cth. bawa bayi')}">${esc(d.note)}</textarea></div>
       <div class="row flow-act"><button class="btn primary lg block" id="r0next">${L('Save & continue', 'Simpan & teruskan')}${icon('right', 'sm')}</button></div>`;
   }
@@ -61,7 +62,7 @@
     const B = GV.B;
     if (!B.deposit.required) return `<div style="text-align:center;padding:10px 0"><img src="assets/mascot/thanks.webp" alt="" width="120" height="120" style="margin:0 auto"><h2 style="margin-top:10px">${L('Registration complete!', 'Pendaftaran lengkap!')}</h2><p class="small muted" style="margin-top:6px">${L(`No deposit is collected for ${t(SH.CHANNELS[B.channel])} bookings.`, `Tiada deposit untuk tempahan ${t(SH.CHANNELS[B.channel])}.`)}</p></div>
       <button class="btn primary lg block" data-go="arrive" style="margin-top:14px">${L('See how to get there', 'Lihat cara ke sana')}${icon('right', 'sm')}</button>`;
-    return GV.depositHTML() + `<div class="row flow-act"><button class="btn ghost" id="r2back">${icon('left', 'sm')}${L('Back', 'Kembali')}</button>${SH.depositOk(B) || B.deposit.state === 'proof' ? `<button class="btn primary lg" style="flex:1" data-go="home">${L('Done', 'Selesai')}${icon('check', 'sm')}</button>` : `<button class="btn ghost" style="flex:1" data-go="home">${L('Pay later', 'Bayar kemudian')}</button>`}</div>`;
+    return GV.depositHTML() + `<div class="row flow-act"><button class="btn ghost" id="r2back">${icon('left', 'sm')}${L('Back', 'Kembali')}</button>${SH.depositOk(B) || B.deposit.state === 'proof' ? `<button class="btn primary lg" style="flex:1" data-go="home">${L('Done', 'Selesai')}${icon('check', 'sm')}</button>` : `<button class="btn ghost" style="flex:1;flex-direction:column;gap:0;line-height:1.2" data-go="home"><span>${L('Continue for now', 'Teruskan dahulu')}</span><span class="tiny muted" style="font-weight:600">${L('Pay before', 'Bayar sebelum')} ${SH.fmtDate(B.checkIn)}, ${SH.fmtTime(B.ciTime || '15:00')}</span></button>`}</div>`;
   }
 
   GV.pages.register = () => {
@@ -77,7 +78,7 @@
       $('#r0next').onclick = () => {
         read(); const d = draft(); let ok = true, first = null;
         const mark = (f, bad) => { const el = $(`[data-f="${f}"]`); if (!el) return; el.classList.toggle('invalid', bad); if (bad) { ok = false; first = first || el; } };
-        mark('eta', !d.eta); mark('tr', !d.transport);
+        mark('eta', !d.eta); if (B.prop === 'kj') mark('tr', !d.transport);
         if (d.transport === 'car' && B.prop === 'kj') d.vehicles.slice(0, d.carCount).forEach((v, i) => { mark('driver' + i, !v.driver); mark('plate' + i, !PLATE.test(v.plate)); mark('model' + i, !v.model); mark('color' + i, !v.color); });
         if (!ok) { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); SH.toast(L('Please complete the highlighted parts', 'Sila lengkapkan bahagian bertanda'), 'bad'); return; }
         B.guest.pref = d.pref || B.guest.pref; B.reg.eta = d.eta; B.reg.note = d.note; B.reg.transport = d.transport;

@@ -16,8 +16,8 @@
     const B = GV.B, P = GV.P(), U = GV.U();
     const hv = P.videos.filter((v) => v.g === 'house');
     const wifi = B.prop === 'kj'
-      ? `<dl class="kv"><dt>${L('Network', 'Rangkaian')}</dt><dd>${esc(P.wifi.network)}</dd></dl><div style="margin-top:10px">${GV.secretBox(['wifi_password'])}</div><p class="tiny muted" style="margin-top:8px">${t(P.wifi)}</p>`
-      : `<dl class="kv"><dt>${L('Network', 'Rangkaian')}</dt><dd>${t(P.wifi.network)}</dd><dt>${L('Password', 'Kata laluan')}</dt><dd>${L('None (open)', 'Tiada (terbuka)')}</dd></dl><p class="tiny muted" style="margin-top:8px">${t(P.wifi)}</p>`;
+      ? `<dl class="kv"><dt>${L('Network', 'Rangkaian')}</dt><dd class="big mono">${esc(P.wifi.network)}</dd></dl><div style="margin-top:10px">${GV.secretBox(['wifi_password'])}</div><p class="tiny muted" style="margin-top:8px">${t(P.wifi)}</p>`
+      : `<dl class="kv"><dt>${L('Network', 'Rangkaian')}</dt><dd class="big mono">${t(P.wifi.network)}</dd><dt>${L('Password', 'Kata laluan')}</dt><dd>${L('None (open)', 'Tiada (terbuka)')}</dd></dl><p class="tiny muted" style="margin-top:8px">${t(P.wifi)}</p>`;
     const nb = (SH.NEARBY[B.prop] || []).length, all = GV.gallery(), cat = GV.galCat || 'all', inCat = cat === 'all' ? all.length : all.filter((g) => g.cat === cat).length, lim = GV.galAll ? 0 : 12;
     const jump = [['hs-wifi', 'wifi', 'Wi-Fi'], ['hs-tips', 'info', L('Tips', 'Tip')], ['hs-beds', 'bed', L('Beds', 'Katil')], ['hs-fac', 'pool', L('Facilities', 'Kemudahan')], ['hs-rules', 'book', L('Rules', 'Peraturan')], nb ? ['nearby', 'map', L('Nearby', 'Sekitar')] : null, ['hs-photos', 'image', L('Photos', 'Gambar')]].filter(Boolean);
     return `${GV.pageHead(L('Inside the home', 'Dalam rumah'), L('House info & tips', 'Info & tip rumah'), 'welcome')}
