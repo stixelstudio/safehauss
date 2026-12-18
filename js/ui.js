@@ -260,7 +260,10 @@
   SH.demoBar = (extra = '') => `<div class="demo-bar" role="region" aria-label="${SH.L('Demo mode', 'Mod demo')}"><b>DEMO</b><span>${SH.L('Fictional data · no real payments, codes or bookings', 'Data rekaan · tiada bayaran, kod atau tempahan sebenar')}</span>${SH.clockOffset ? `<span>🕒 ${SH.fmtNow()} (MYT)</span>` : ''}${extra}<button type="button" data-reset>${SH.L('Reset demo', 'Set semula demo')}</button></div>`;
   document.addEventListener('click', (e) => { if (e.target.closest('[data-reset]')) { if (confirm(SH.L('Reset all demo data?', 'Set semula semua data demo?'))) SH.reset(); } });
   SH.langToggle = () => `<div class="lang" role="group" aria-label="Language / Bahasa"><button type="button" data-lang="ms" aria-pressed="${SH.lang === 'ms'}">BM</button><button type="button" data-lang="en" aria-pressed="${SH.lang === 'en'}">EN</button></div>`;
-  SH.wa = (num, msg) => `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+  /* api.whatsapp.com/send keeps emoji intact (the wa.me redirect turns them into � on some devices) */
+  SH.wa = (num, msg) => `https://api.whatsapp.com/send?${num ? 'phone=' + String(num).replace(/\D/g, '') + '&' : ''}text=${encodeURIComponent(msg)}`;
+  SH.waFix = (url) => { const m = /^https:\/\/wa\.me\/(\d*)\?text=(.*)$/.exec(url || ''); return m ? `https://api.whatsapp.com/send?${m[1] ? 'phone=' + m[1] + '&' : ''}text=${m[2]}` : url; };
+  SH.liveLinks = SH.liveLinks || {}; // guest links made in this tab (memory only, never stored)
 
   /* Host-only door for index.html and host.html (DEMO).
      A demo door only — anyone can read this file, so it is NOT security. In LIVE mode the host signs in

@@ -13,7 +13,7 @@
       name: b.guest.pref, full: b.guest.full, prop: p.name, short: p.short, unit: SH.t(u.label), card: u.card || '',
       in: SH.fmtDate(b.checkIn, { y: 1 }), out: SH.fmtDate(b.checkOut, { y: 1 }), n: SH.nights(b.checkIn, b.checkOut), pax: SH.guests(b), max: u.max,
       rent: SH.rm(b.rent), dep: SH.rm(b.deposit.amount || u.deposit), total: SH.rm((b.rent || 0) - (b.discount || 0) + (b.deposit.required ? b.deposit.amount : 0)),
-      link: b.live ? '[PAUTAN TETAMU — tekan "Jana & hantar pautan tetamu" dalam tempahan]' : location.origin + location.pathname.replace(/[^/]*$/, '') + 'guest.html?' + (SH.API_URL ? 'demo=1&' : '') + 'b=' + b.token, maps: p.maps, waze: p.waze,
+      link: b.live ? (SH.liveLinks[b.id] || '[PAUTAN TETAMU — tekan "Jana pautan" di atas]') : location.origin + location.pathname.replace(/[^/]*$/, '') + 'guest.html?' + (SH.API_URL ? 'demo=1&' : '') + 'b=' + b.token, maps: p.maps, waze: p.waze,
       refundAmt: SH.rm(b.deposit.refundAmount ?? b.deposit.amount), refundRef: b.deposit.refundRef || '[ISI RUJUKAN]', airbnb: u.airbnb || p.airbnb, review: p.review
     };
   };

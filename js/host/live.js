@@ -116,6 +116,7 @@
     switch (a) {
       case 'copylink':
         H.run('bk.link', { id: b.id }, L('New guest link created', 'Pautan tetamu baharu dijana'), (r) => {
+          SH.liveLinks[b.id] = r.url; r.wa = SH.waFix(r.wa);
           const s = SH.sheet(L('Guest link', 'Pautan tetamu') + ' · ' + esc(b.guest.pref), `<div class="stack">
             <div class="notice warn">${icon('shield')}<div class="small">${L('Shown only once. Send it to this guest only — the previous link no longer works.', 'Dipapar sekali sahaja. Hantar kepada tetamu ini sahaja — pautan sebelum ini tidak berfungsi lagi.')}</div></div>
             <input class="input" readonly value="${esc(r.url)}" id="lkUrl" style="font-size:13px">

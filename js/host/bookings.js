@@ -243,11 +243,20 @@
     const draw = () => {
       const txt = SH.renderTpl(tpl, b, S.tplLang);
       const s = SH.sheet(`${T(tpl.t)} · <span class="muted">${esc(b.guest.pref)}</span>`, `<div class="stack"><div class="row spread wrapf"><div class="seg" role="group" aria-label="${L('Message language', 'Bahasa mesej')}"><button type="button" data-tl="ms" aria-pressed="${S.tplLang === 'ms'}">BM</button><button type="button" data-tl="en" aria-pressed="${S.tplLang === 'en'}">EN</button></div><button class="btn ghost sm" data-back>${icon('left', 'sm')}${L('Back to booking', 'Kembali ke tempahan')}</button></div>
+        ${H.isLive && b.live && tpl.k !== 'inquiry' && SH.renderTpl(tpl, Object.assign({}, b, { live: false, token: '§LINK§' }), S.tplLang).includes('§LINK§') ? (SH.liveLinks[b.id] ? `<div class="notice ok">${icon('check')}<div class="small">${L('Private guest link added to the message. Send it to this guest only.', 'Pautan peribadi tetamu dimasukkan dalam mesej. Hantar kepada tetamu ini sahaja.')}</div></div>` : `<div class="notice warn">${icon('send')}<div class="small"><b>${L('This message needs the guest link', 'Mesej ini perlukan pautan tetamu')}</b><br>${L('Making a new link stops any older link for this booking.', 'Pautan baharu akan membatalkan pautan lama untuk tempahan ini.')}</div><button class="btn primary sm" type="button" data-mklink2>${L('Create link', 'Jana pautan')}</button></div>`) : ''}
         <div class="tpl" id="tplTxt" tabindex="0">${esc(txt)}</div>
         <div class="notice info">${icon('shield')}<div class="small">${L('🔒 placeholders stay locked. Real codes are never in templates — Phase 2 sends them only through the approved guest link.', 'Ruang 🔒 kekal dikunci. Kod sebenar tidak ada dalam templat — Fasa 2 hanya hantar melalui pautan tetamu yang diluluskan.')}</div></div>
-        <div class="row wrapf" style="gap:8px"><button class="btn primary" data-cp>${icon('copy', 'sm')}${L('Copy message', 'Salin mesej')}</button><a class="btn sage" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">${SH.waIcon('sm')}${L('Open WhatsApp', 'Buka WhatsApp')}</a></div>
+        <div class="row wrapf" style="gap:8px"><button class="btn primary" data-cp>${icon('copy', 'sm')}${L('Copy message', 'Salin mesej')}</button><a class="btn sage" href="${SH.wa(b.guest.phone || '', txt)}" target="_blank" rel="noopener">${SH.waIcon('sm')}${L('Open WhatsApp', 'Buka WhatsApp')}</a></div>
         <p class="tiny muted">${L('Demo: WhatsApp opens with the text only — you choose the contact and press send yourself.', 'Demo: WhatsApp dibuka dengan teks sahaja — anda pilih kenalan dan tekan hantar sendiri.')}</p></div>`, { wide: true });
-      s.onclick = (e) => { const tl = e.target.closest('[data-tl]'); if (tl) { S.tplLang = tl.dataset.tl; draw(); } if (e.target.closest('[data-cp]')) SH.copy(txt); if (e.target.closest('[data-back]')) openBk(b.id); };
+      s.onclick = async (e) => {
+        const tl = e.target.closest('[data-tl]'); if (tl) { S.tplLang = tl.dataset.tl; draw(); } if (e.target.closest('[data-cp]')) SH.copy(txt); if (e.target.closest('[data-back]')) openBk(b.id);
+        const mk = e.target.closest('[data-mklink2]');
+        if (mk) {
+          mk.disabled = true; mk.textContent = L('Creating…', 'Menjana…');
+          try { const r = await SH.api.host('bk.link', { id: b.id }); SH.liveLinks[b.id] = r.url; SH.toast(L('Guest link added', 'Pautan tetamu dimasukkan'), 'ok'); draw(); }
+          catch (err) { SH.toast(H.errText ? H.errText(err) : L('Something went wrong', 'Ada masalah'), 'bad'); mk.disabled = false; mk.textContent = L('Create link', 'Jana pautan'); }
+        }
+      };
     };
     draw();
   }
