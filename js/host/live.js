@@ -217,8 +217,21 @@
   };
   async function start() {
     $('#hBody').innerHTML = `<p class="small muted" style="text-align:center;margin-top:60px">${L('Loading…', 'Memuatkan…')}</p>`;
-    await H.reload();
-    H.parseHash(); H.render();
+    try {
+      await H.reload();
+      H.parseHash(); H.render();
+    } catch (e) {
+      console.error('SafeHauss start failed', e);
+      if (e && e.code === 'AUTH') return H.showSignIn();
+      const detail = (e && e.code ? e.code + ' · ' : '') + (e && e.message ? e.message : String(e));
+      $('#hBody').innerHTML = `<div style="max-width:460px;margin:60px auto;text-align:center" class="card">
+        <h2>${L('Could not load your data', 'Gagal memuatkan data')}</h2>
+        <p class="small muted" style="margin:6px 0 10px">${esc(errText(e))}</p>
+        <p class="tiny muted" style="margin-bottom:14px">${L('Details', 'Butiran')}: <code>${esc(detail)}</code></p>
+        <div class="row" style="gap:8px;justify-content:center"><button class="btn primary" type="button" id="liveRetry">${L('Try again', 'Cuba lagi')}</button><button class="btn ghost" type="button" id="liveOut2">${L('Sign out', 'Log keluar')}</button></div></div>`;
+      $('#liveRetry').onclick = () => start();
+      $('#liveOut2').onclick = () => SH.api.signOut().then(() => location.reload());
+    }
   }
   H.boot = async () => {
     document.title = 'SafeHauss · Host';

@@ -25,7 +25,7 @@
       // text/plain = "simple" request → no CORS preflight (Apps Script cannot answer OPTIONS)
       const r = await fetch(SH.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow', cache: 'no-store', credentials: 'omit', signal: ctl.signal });
       if (!r.ok) throw new ApiError('SERVER', 'HTTP ' + r.status);
-      return await r.json();
+      try { return await r.json(); } catch (e) { throw new ApiError('SERVER', 'Bad response from server (not JSON)'); }
     } finally { clearTimeout(timer); }
   }
 
