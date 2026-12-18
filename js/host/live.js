@@ -115,13 +115,20 @@
     const reopen = () => H.openBk(b.id, true);
     switch (a) {
       case 'copylink':
-        H.run('bk.link', { id: b.id }, L('New guest link created', 'Pautan tetamu baharu dijana'), (r) => {
+        { const bt = document.querySelector('#sh-sheet [data-a="copylink"]'); if (bt) { bt.disabled = true; bt.textContent = L('Creating link…', 'Menjana pautan…'); } }
+        /* show the link as soon as the server answers (no full reload: a new link changes nothing else on screen) */
+        SH.api.host('bk.link', { id: b.id }).then((r) => {
+          SH.toast(L('New guest link created', 'Pautan tetamu baharu dijana'), 'ok');
           SH.liveLinks[b.id] = r.url; r.wa = SH.waFix(r.wa);
           const s = SH.sheet(L('Guest link', 'Pautan tetamu') + ' · ' + esc(b.guest.pref), `<div class="stack">
             <div class="notice warn">${icon('shield')}<div class="small">${L('Shown only once. Send it to this guest only — the previous link no longer works.', 'Dipapar sekali sahaja. Hantar kepada tetamu ini sahaja — pautan sebelum ini tidak berfungsi lagi.')}</div></div>
             <input class="input" readonly value="${esc(r.url)}" id="lkUrl" style="font-size:13px">
             <div class="row wrapf" style="gap:8px"><button class="btn primary" id="lkCp">${icon('copy', 'sm')}${L('Copy', 'Salin')}</button><a class="btn sage" href="${esc(r.wa)}" target="_blank" rel="noopener">${SH.waIcon('sm')}WhatsApp</a></div></div>`);
           s.querySelector('#lkCp').onclick = () => SH.copy(r.url);
+        }).catch((e) => {
+          SH.toast(errText(e), 'bad');
+          if (e.code === 'AUTH') return H.showSignIn();
+          reopen();
         });
         return true;
       case 'dep_ok':
