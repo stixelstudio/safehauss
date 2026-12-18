@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#FFFFFF">
-<title>SafeHauss Journey V8.2 · Demo</title>
+<title>SafeHauss Journey V8.3 · Demo</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/brand/safehauss-mark.png">
 <link rel="apple-touch-icon" href="assets/brand/icon-192.png">
@@ -45,7 +45,7 @@
     const open = SH.CONFIRM.filter((c) => c.s === 'open').length;
     document.getElementById('demoBar').innerHTML = SH.demoBar();
     document.getElementById('main').innerHTML = `
-      <div class="row spread" style="padding-top:16px"><span class="chip demo">V8.2 · DEMO</span>${SH.langToggle()}</div>
+      <div class="row spread" style="padding-top:16px"><span class="chip demo">V8.3 · DEMO</span>${SH.langToggle()}</div>
       <header class="ix-hero">
         <div><img class="logo" src="assets/brand/safehauss-logo.png" alt="SafeHauss" width="135" height="56">
           <h1>SafeHauss Journey</h1>
@@ -61,7 +61,7 @@
       <section class="ix-sec" aria-labelledby="hH"><header><div><h2 id="hH">${L('Host workspace', 'Ruang kerja host')}</h2><p class="small muted">${L('Jump straight to a module.', 'Terus ke modul.')}</p></div></header>
         <div class="ix-groups">${groups.map(([t, items]) => `<section><h3>${t()}</h3>${items.map(([k, ic, d]) => `<a href="host.html?demo=1#${k}">${icon(ic)}<span>${d()}</span></a>`).join('')}</section>`).join('')}</div></section>
       <section class="ix-sec"><div class="notice neutral">${icon('flag')}<div><b>${L('Before going live', 'Sebelum guna sebenar')}</b>${L(`${open} items still need the host's confirmation. Production uses the private Google Sheet backend with Google sign-in for the host and a private link per guest.`, `${open} perkara masih perlu pengesahan host. Versi sebenar menggunakan backend Google Sheet peribadi dengan log masuk Google untuk host dan pautan peribadi untuk setiap tetamu.`)} <a href="host.html?demo=1#settings">${L('View list', 'Lihat senarai')}</a></div></div></section>
-      <footer class="ix-foot tiny muted"><span>SafeHauss — Stay. Chill. Repeat.</span><span>Journey V8.2 · ${L('demo', 'demo')}</span></footer>`;
+      <footer class="ix-foot tiny muted"><span>SafeHauss — Stay. Chill. Repeat.</span><span>Journey V8.3 · ${L('demo', 'demo')}</span></footer>`;
   }
   render();
   document.addEventListener('sh:lang', render);
