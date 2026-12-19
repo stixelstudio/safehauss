@@ -131,6 +131,32 @@
   };
   const localOnly = () => setTimeout(() => SH.toast(L('Shown here only — not saved to the server yet', 'Dipapar di sini sahaja — belum disimpan ke server'), 'warn'), 60);
 
+  /* the WhatsApp message that carries a new guest link (always BM, like the guest messages) */
+  const msDate = (iso) => SH.parse(iso).toLocaleDateString('ms-MY', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const msTime = (hm) => { const [h, m] = String(hm || '').split(':').map(Number); if (isNaN(h)) return ''; const w = h < 12 ? 'pagi' : h < 14 ? 'tengah hari' : h < 19 ? 'petang' : 'malam'; return `${h % 12 || 12}:${String(m || 0).padStart(2, '0')} ${w}`; };
+  H.linkMsg = (b, url) => {
+    const P = SH.PROPS[b.prop], u = P.units[b.unit], n = SH.nights(b.checkIn, b.checkOut);
+    const place = P.name + (b.prop === 'kk' && u ? ` (${u.label.ms})` : '');
+    const dep = b.channel === 'direct' && b.deposit && b.deposit.required && b.deposit.amount > 0;
+    return [
+      `🏡 *Salam ${b.guest.pref || ''}, selamat datang ke SafeHauss!*`, '',
+      `Terima kasih kerana menempah *${place}*. Kami tak sabar menyambut anda 😊`, '',
+      `📅 *Check-in:* ${msDate(b.checkIn)}, ${msTime(b.ciTime || '15:00')}`,
+      `🧳 *Check-out:* ${msDate(b.checkOut)}, ${msTime(b.coTime || '11:00')}`,
+      `🌙 ${n} malam · 👥 ${b.adults} tetamu`, '',
+      '🔗 *Pautan tetamu peribadi anda:*', url, '',
+      '✅ *Apa perlu dibuat:*',
+      '1️⃣ Buka pautan di atas',
+      '2️⃣ Isi maklumat penting & setuju peraturan rumah',
+      ...(dep ? [`3️⃣ Bayar deposit RM${b.deposit.amount} sebelum check-in (QR dalam pautan)`] : []),
+      `${dep ? '4️⃣' : '3️⃣'} Info masuk rumah (mailbox, PIN & Wi-Fi) akan dipaparkan selepas host sahkan`, '',
+      '🔒 Pautan ini khas untuk anda — sila jangan kongsi.',
+      '💬 Ada soalan? Balas sahaja mesej ini.', '',
+      'Jumpa nanti! 🌿',
+      '— SafeHauss'
+    ].join('\n');
+  };
+
   /* booking sheet actions (bookings.js act) — return true when handled here */
   H.liveAct = (b, a, v) => {
     const reopen = () => H.openBk(b.id, true);
@@ -140,7 +166,7 @@
         /* show the link as soon as the server answers (no full reload: a new link changes nothing else on screen) */
         SH.api.host('bk.link', { id: b.id }).then((r) => {
           SH.toast(L('New guest link created', 'Pautan tetamu baharu dijana'), 'ok');
-          SH.liveLinks[b.id] = r.url; r.wa = SH.waFix(r.wa);
+          SH.liveLinks[b.id] = r.url; r.wa = SH.wa(b.guest.phone || '', H.linkMsg(b, r.url));
           const s = SH.sheet(L('Guest link', 'Pautan tetamu') + ' · ' + esc(b.guest.pref), `<div class="stack">
             <div class="notice warn">${icon('shield')}<div class="small">${L('Shown only once. Send it to this guest only — the previous link no longer works.', 'Dipapar sekali sahaja. Hantar kepada tetamu ini sahaja — pautan sebelum ini tidak berfungsi lagi.')}</div></div>
             <input class="input" readonly value="${esc(r.url)}" id="lkUrl" style="font-size:13px">

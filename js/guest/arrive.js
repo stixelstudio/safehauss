@@ -25,13 +25,25 @@
   const doneKey = () => 'sh_steps_' + GV.B.id + '_' + GV.mode();
   GV.stepsDone = () => { try { return JSON.parse(sessionStorage.getItem(doneKey()) || '[]'); } catch (e) { return []; } };
   const setDone = (a) => { try { sessionStorage.setItem(doneKey(), JSON.stringify(a)); } catch (e) { } };
+  /* Sutera Bay: show the three card labels, the booked one highlighted, the others dimmed */
+  const CARDS = [['room1', 'ROOM 1', ['3 pax studio', 'Studio 3 pax']], ['room2', 'ROOM 2', ['4 pax family apartment', 'Apartment keluarga 4 pax']], ['entire', 'MASTER ROOM', ['Entire house, 7 pax', 'Seluruh rumah 7 pax']]];
+  GV.cardPick = () => {
+    const mine = GV.B.unit;
+    return `<div class="cardpick" role="group" aria-label="${L('Which card to take', 'Kad yang perlu diambil')}">
+      <p class="cp-h">${icon('key', 'sm')}${L('Take ONLY this card:', 'Ambil kad INI SAHAJA:')}</p>
+      ${CARDS.map(([u, lab, sub]) => u === mine
+        ? `<div class="cp cp-${u} on"><span class="cp-ic">${icon('check', 'sm')}</span><span><b>${lab}</b><small>${L(...sub)} · ${L('YOUR booking', 'tempahan ANDA')}</small></span></div>`
+        : `<div class="cp cp-${u} off" aria-hidden="true"><span class="cp-ic">${icon('x', 'sm')}</span><span><b>${lab}</b><small>${L('not yours — leave it', 'bukan anda — tinggalkan')}</small></span></div>`).join('')}
+    </div>`;
+  };
+
   function stepsList(arr) {
     const done = GV.stepsDone(), next = arr.findIndex((_, i) => !done.includes(i)), appr = SH.accessNow(GV.B) === 'approved';
     return `<div class="stp-prog"><div class="progress" aria-hidden="true"><i style="width:${done.length / arr.length * 100}%"></i></div><span class="tiny muted" aria-live="polite">${done.length}/${arr.length} ${L('done', 'selesai')}</span>${done.length ? `<button type="button" class="linkish tiny" data-stpreset>${L('Reset', 'Set semula')}</button>` : ''}</div>
     <ol class="steps-v stepd">${arr.map((s, i) => {
       const v = s.video ? SH.video(GV.B.prop, s.video) : null, ok = done.includes(i);
       return `<li class="${ok ? 'ok' : ''}"><details ${i === next || (appr && s.secret && !ok) ? 'open' : ''}><summary><span class="n">${ok ? icon('check', 'sm') : i + 1}</span><b>${t(s.t)}</b>${icon('chevron', 'sm')}</summary><div class="stp-b"><p class="small" style="color:var(--ink-2)">${t(s.d)}</p>
-        ${s.card ? `<p class="small" style="margin-top:6px">${icon('key', 'sm')} ${L('Your card label:', 'Label kad anda:')} <b>${GV.U().card}</b></p>` : ''}
+        ${s.card ? GV.cardPick() : ''}
         ${s.img ? `<button type="button" data-img="${s.img}" data-cap="${esc(t(s.t))}" style="border:0;padding:0;margin-top:8px;border-radius:14px;overflow:hidden;width:100%;max-width:280px;cursor:zoom-in;display:block">${SH.pic(s.img, { alt: t(s.t), sizes: '280px', style: 'aspect-ratio:4/3;object-fit:cover;width:100%' })}</button>` : ''}
         ${v ? `<a class="btn soft sm" style="margin-top:8px" href="${SH.ytUrl(v)}" target="_blank" rel="noopener">${icon('youtube', 'sm')}${L('Video', 'Video')}: ${esc(t(v.t))}</a>` : ''}
         ${s.secret ? `<div style="margin-top:8px">${GV.secretBox(s.secret)}</div>` : ''}
@@ -115,7 +127,7 @@
         <div class="a-body fade-in">
           ${s.img ? `<div class="a-img">${SH.pic(s.img, { alt: t(s.t), style: 'width:100%;height:100%;object-fit:cover' })}</div>` : `<div class="a-img ph">${icon(i === steps.length - 1 ? 'door' : 'map', 'xl')}</div>`}
           <div class="eyebrow">${L('Step', 'Langkah')} ${i + 1}</div><h2>${t(s.t)}</h2><p class="d">${t(s.d)}</p>
-          ${s.card ? `<p style="margin-top:10px;font-size:16px">${icon('key', 'sm')} ${L('Take card:', 'Ambil kad:')} <b>${GV.U().card}</b></p>` : ''}
+          ${s.card ? GV.cardPick() : ''}
           ${v ? `<div style="margin-top:14px">${SH.vrow(v)}</div>` : ''}
           ${s.secret ? `<div style="margin-top:14px">${GV.secretBox(s.secret)}</div>` : ''}
           ${!approved ? `<div class="notice warn" style="margin-top:14px">${icon('info')}<div class="small">${L('Preview mode — private codes appear only after access is approved.', 'Mod pratonton — kod peribadi hanya selepas akses diluluskan.')}</div></div>` : ''}
