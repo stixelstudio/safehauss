@@ -118,16 +118,21 @@ SH.PROPS = {
       summary: { en: '1 complimentary resident parking bay on Level 5 (bay number shared after approval).', ms: '1 petak parking resident percuma di Tingkat 5 (nombor petak dikongsi selepas kelulusan).' },
       points: [
         { en: 'First arrival by car: show the Visitor QR (your host sends it on WhatsApp) at the guardhouse, Visitor lane.', ms: 'Ketibaan pertama dengan kereta: tunjuk Visitor QR (host hantar melalui WhatsApp) di pondok guard, lorong Visitor.' },
-        { en: 'Visitor parking: use any available Visitor bay, or the visitor bay the guard recommends.', ms: 'Parking visitor: guna mana-mana petak Visitor yang kosong, atau petak visitor yang disyorkan oleh guard.' },
+        { en: 'Visitor parking (check-in and overnight extra car): Only use bays marked VISITOR, in the Block B area (the wall and pillar signs show B or A). Skip any VISITOR bay that has a RESERVED sign above it.', ms: 'Parking Visitor (masa check-in dan kereta tambahan overnight): Guna petak bertanda VISITOR sahaja, di kawasan Blok B (papan di dinding dan tiang tunjuk B atau A). Elak petak VISITOR yang ada papan RESERVED di atasnya.' },
         { en: 'Visitor Level 1 is for temporary parking only while collecting the access card — not overnight.', ms: 'Visitor Tingkat 1 untuk parking sementara semasa ambil kad akses sahaja — bukan overnight.' },
         { en: 'Extra car? Tell your host at least 3 days before arrival. Your host registers the overnight Visitor parking for you — you do not need to go to management.', ms: 'Kereta tambahan? Maklumkan host sekurang-kurangnya 3 hari sebelum tiba. Host akan daftarkan parking Visitor overnight untuk anda — anda tidak perlu ke pengurusan.' },
         { en: 'Save the Visitor QR from WhatsApp and this guide — signal can be weak in the car park and lift.', ms: 'Simpan Visitor QR dari WhatsApp dan panduan ini — line telefon mungkin lemah di parking dan lif.' }
+      ],
+      route: [
+        { n: 'V1', img: 'assets/guide/kj-vp-1-ok.jpg', t: { en: 'Park only in bays marked VISITOR', ms: 'Parking hanya di petak bertanda VISITOR' } },
+        { n: 'V2', bad: true, img: 'assets/guide/kj-vp-2-reserved.jpg', t: { en: 'VISITOR bay with a RESERVED sign above: do NOT park', ms: 'Petak VISITOR dengan papan RESERVED di atas: JANGAN parking' } },
+        { n: 'V3', img: 'assets/guide/kj-vp-3-ok.jpg', t: { en: 'VISITOR bay with no RESERVED sign: OK', ms: 'Petak VISITOR tanpa papan RESERVED: boleh' } }
       ]
     },
     visitorPassInfo: { en: 'The Visitor QR is issued by building management through your host — not by this app. Your host needs: full name, plate number, car model and colour.', ms: 'Visitor QR dikeluarkan oleh pengurusan bangunan melalui host — bukan oleh aplikasi ini. Host perlukan: nama penuh, nombor plat, jenis dan warna kereta.' },
     checkinSummary: [
       { en: 'Show Visitor QR to the guard', ms: 'Tunjuk Visitor QR kepada guard' },
-      { en: 'Park at any free Visitor bay (or as the guard advises)', ms: 'Parking di petak Visitor yang kosong (atau ikut nasihat guard)' },
+      { en: 'Park in a VISITOR bay in Block B, never one marked RESERVED', ms: 'Parking di petak VISITOR Blok B, bukan yang ada papan RESERVED' },
       { en: 'Collect access card at Block B Mail Room (L1)', ms: 'Ambil kad akses di Mail Room Blok B (T1)' },
       { en: 'Exit Visitor, re-enter via Resident lane', ms: 'Keluar Visitor, masuk semula ikut lorong Resident' },
       { en: 'Level 5: follow the photo route to your bay in Block B', ms: 'Tingkat 5: ikut laluan bergambar ke lot anda di Blok B' },
@@ -136,7 +141,12 @@ SH.PROPS = {
     checkinSteps: [
       { t: { en: 'Before you leave', ms: 'Sebelum bertolak' }, d: { en: 'Confirm dates with host. Arrive after 3:00 PM unless early check-in is approved. Your host sends the Visitor QR on WhatsApp — keep it ready.', ms: 'Sahkan tarikh dengan host. Tiba selepas 3:00 petang kecuali check-in awal diluluskan. Host akan hantar Visitor QR melalui WhatsApp — sediakan.' } },
       { t: { en: 'Guardhouse · Visitor lane', ms: 'Pondok guard · lorong Visitor' }, d: { en: 'Arrive at Canopy Hills @ Residensi Rimbun. Enter via the VISITOR lane and show your Visitor QR.', ms: 'Tiba di Canopy Hills @ Residensi Rimbun. Masuk ikut lorong VISITOR dan tunjuk Visitor QR.' }, video: 'wiRI6faw5-A', img: 'assets/guide/kj-visitor-l1.jpg' },
-      { t: { en: 'Temporary park · Visitor L1', ms: 'Parking sementara · Visitor T1' }, d: { en: 'The guard will show you the Visitor parking (also at Block B) and the Mail Room. Park there temporarily, only to collect the card.', ms: 'Guard akan tunjukkan parking Visitor (juga di Blok B) dan Mail Room. Parking di situ sementara, untuk ambil kad sahaja.' } },
+      { t: { en: 'Temporary park · Visitor L1', ms: 'Parking sementara · Visitor T1' }, d: { en: 'The guard will show you the Visitor parking (also at Block B) and the Mail Room. Park there temporarily, only to collect the card. Only use bays marked VISITOR, in the Block B area (the wall and pillar signs show B or A). Skip any VISITOR bay that has a RESERVED sign above it.', ms: 'Guard akan tunjukkan parking Visitor (juga di Blok B) dan Mail Room. Parking di situ sementara, untuk ambil kad sahaja. Guna petak bertanda VISITOR sahaja, di kawasan Blok B (papan di dinding dan tiang tunjuk B atau A). Elak petak VISITOR yang ada papan RESERVED di atasnya.' },
+        route: [
+          { n: 'V1', img: 'assets/guide/kj-vp-1-ok.jpg', t: { en: 'Park only in bays marked VISITOR', ms: 'Parking hanya di petak bertanda VISITOR' } },
+          { n: 'V2', bad: true, img: 'assets/guide/kj-vp-2-reserved.jpg', t: { en: 'VISITOR bay with a RESERVED sign above: do NOT park', ms: 'Petak VISITOR dengan papan RESERVED di atas: JANGAN parking' } },
+          { n: 'V3', img: 'assets/guide/kj-vp-3-ok.jpg', t: { en: 'VISITOR bay with no RESERVED sign: OK', ms: 'Petak VISITOR tanpa papan RESERVED: boleh' } }
+        ] },
       { t: { en: 'Mail Room Block B (Level 1)', ms: 'Mail Room Blok B (Tingkat 1)' }, d: { en: 'Walk into “Mail Room Block B” and go LEFT. Your mailbox is the only one with a black digital keypad (the others have normal key locks). Enter the PIN slowly → press OK → turn the knob → take the access card → close until it locks.', ms: 'Masuk ke “Mail Room Block B” dan pergi ke KIRI. Mailbox anda satu-satunya yang berkunci digital hitam (yang lain kunci biasa). Masukkan PIN perlahan-lahan → tekan OK → pusing tombol → ambil kad akses → tutup sehingga berkunci.' },
         route: [
           { n: 'M1', img: 'assets/guide/kj-mr-1-entrance.jpg', t: { en: 'Mail Room Block B entrance (by the Visitor bays)', ms: 'Pintu masuk Mail Room Blok B (sebelah parking Visitor)' } },
@@ -526,7 +536,7 @@ SH.FAQ = {
   ],
   kj: [
     { q: { en: 'The guard won’t let me in', ms: 'Guard tak benarkan masuk' }, a: { en: 'Use the VISITOR lane and show the Visitor QR the host sent. No QR yet? Make sure your vehicle details were submitted, then WhatsApp the host.', ms: 'Guna lorong VISITOR dan tunjuk Visitor QR dari host. Belum dapat QR? Pastikan maklumat kenderaan dihantar, kemudian WhatsApp host.' } },
-    { q: { en: 'We have a second car', ms: 'Kami ada kereta kedua' }, a: { en: 'Declare it in registration and tell your host at least 3 days before arrival. Your host registers the overnight Visitor parking for you.', ms: 'Maklumkan dalam pendaftaran dan beritahu host sekurang-kurangnya 3 hari sebelum tiba. Host akan daftarkan parking Visitor overnight untuk anda.' } },
+    { q: { en: 'We have a second car', ms: 'Kami ada kereta kedua' }, a: { en: 'Declare it in registration and tell your host at least 3 days before arrival. Your host registers the overnight Visitor parking for you. Park the extra car only in a VISITOR bay in Block B without a RESERVED sign.', ms: 'Maklumkan dalam pendaftaran dan beritahu host sekurang-kurangnya 3 hari sebelum tiba. Host akan daftarkan parking Visitor overnight untuk anda. Parking kereta tambahan hanya di petak VISITOR Blok B yang tiada papan RESERVED.' } },
     { q: { en: 'Where is the refuse room?', ms: 'Di mana bilik sampah?' }, a: { en: 'On the residence level, it’s the middle door of three. Watch video 04.', ms: 'Di aras kediaman, pintu tengah antara tiga pintu. Tonton video 04.' } }
   ],
   kk: [

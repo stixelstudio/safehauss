@@ -60,6 +60,7 @@
     const body = `<p class="small">${t(pk.summary)}</p>
       ${pk.rates ? `<div class="table-wrap" tabindex="0" role="region" aria-label="Jadual / Table" style="margin-top:10px"><table class="table"><tbody>${pk.rates.map((r) => `<tr><td>${t(r)}</td><td style="text-align:right;font-weight:700">${t(r.v)}</td></tr>`).join('')}</tbody></table></div>` : ''}
       <ul class="list" style="margin-top:6px">${pk.points.map((p) => `<li class="small">${icon('check', 'sm')}<span>${t(p)}</span></li>`).join('')}</ul>
+      ${pk.route ? GV.routeStrip(pk.route) : ''}
       ${GV.B.prop === 'kj' ? `<div style="margin-top:6px">${GV.secretBox(['parking_bay'])}</div>` : ''}`;
     return GV.card(GV.h('parking', L('Parking', 'Parking')), body);
   }
