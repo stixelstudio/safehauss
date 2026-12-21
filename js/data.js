@@ -33,6 +33,9 @@ SH.PROPS = {
     waze: 'https://waze.com/ul?q=' + encodeURIComponent('Residensi Rimbun Canopy Hills Kajang') + '&navigate=yes',
     hero: 'assets/photos/kj-living.jpg',
     address: 'Residensi Rimbun @ Canopy Hills, Kajang 2, Selangor',
+    foodOrder: {
+      riderNote: { en: 'Please deliver to the LOADING BAY (RESIDENCE), Level 1 (Visitor parking level). Riders cannot go up — I will come down to collect. Please call/message me when you arrive.', ms: 'Sila hantar ke LOADING BAY (RESIDENCE), Tingkat 1 (aras parking Visitor). Rider tidak boleh naik — saya akan turun ambil. Sila call/mesej bila sampai.' }
+    },
     dropoff: { en: 'Drop-off: Residensi Rimbun guardhouse (Canopy Hills). Tell security you are a SafeHauss guest, Block B.', ms: 'Turun di: pondok guard Residensi Rimbun (Canopy Hills). Maklumkan guard anda tetamu SafeHauss, Blok B.' },
     homeTips: [
       { ic: 'sun', t: { en: 'Aircond', ms: 'Aircond' }, d: { en: 'COOL mode (snowflake). Living 24°C · master 19–21°C. Switch off when you go out.', ms: 'Mod COOL (ikon salji). Ruang tamu 24°C · bilik utama 19–21°C. Matikan bila keluar.' } },
@@ -219,7 +222,10 @@ SH.PROPS = {
         img: ['assets/guide/kj-home-pantry.jpg'] },
       { ic: 'lock', t: { en: 'Housekeeping-only areas', ms: 'Kawasan housekeeping sahaja' },
         d: { en: 'The mop and cleaning area, the cabinet under the TV and the drawers in the master-bedroom wardrobe are for housekeeping only. Please don’t store your things there. Hangers and the iron are for you to use.', ms: 'Kawasan mop dan barang pencuci, kabinet bawah TV dan laci almari bilik utama adalah untuk housekeeping sahaja. Sila jangan simpan barang anda di situ. Penyangkut baju dan seterika boleh digunakan.' },
-        img: ['assets/guide/kj-hk-tools.jpg', 'assets/guide/kj-hk-tv.jpg', 'assets/guide/kj-hk-wardrobe.jpg'] }
+        img: ['assets/guide/kj-hk-tools.jpg', 'assets/guide/kj-hk-tv.jpg', 'assets/guide/kj-hk-wardrobe.jpg'] },
+      { ic: 'cook', t: { en: 'Food delivery & parcel pickup', ms: 'Ambil food delivery & parcel' },
+        d: { en: 'Riders are NOT allowed to come up to the unit — you must come down to collect. Orders are left at the LOADING BAY (RESIDENCE) on Level 1, the same level as the Visitor parking: walk towards the front, in the direction of the apartment exit. There is a section for parcels and a section for food delivery, watched by the guard.', ms: 'Rider TIDAK dibenarkan naik ke unit — tetamu perlu turun sendiri untuk ambil. Pesanan diletak di LOADING BAY (RESIDENCE) Tingkat 1, aras sama dengan parking Visitor: jalan ke depan menghala ke exit apartment. Ada ruang untuk parcel dan ruang untuk food delivery, dijaga oleh guard.' },
+        img: ['assets/guide/kj-food-1-bay.jpg', 'assets/guide/kj-food-2-pickup.jpg'] }
     ],
     care: {
       intro: { en: 'Please treat the home like your own. These are the things that matter most to us — and to the next guest.', ms: 'Sila jaga rumah seperti rumah sendiri. Inilah perkara paling penting untuk kami — dan untuk tetamu seterusnya.' },

@@ -183,6 +183,11 @@
         ${x.img ? thumbs(x.img, t(x.t)) : ''}
         ${v ? `<a class="btn soft sm" style="margin-top:8px" href="${SH.ytUrl(v)}" target="_blank" rel="noopener">${icon('youtube', 'sm')}${L('Video', 'Video')}: ${esc(t(v.t))}</a>` : ''}
         ${x.report ? `<a class="btn sage sm" style="margin-top:8px" href="${GV.wa(L('Hi, I need to report something in the home (photo attached):', 'Hai, saya nak maklumkan sesuatu dalam rumah (gambar dilampirkan):'))}" target="_blank" rel="noopener">${SH.waIcon('sm')}${L('Report to host', 'Maklum kepada host')}</a>` : ''}</div></li>`; }).join('')}</ol>`;
+  GV.foodOrderHTML = () => { const P = GV.P(), F = P.foodOrder, cp = (v) => `<button class="btn soft sm" type="button" data-copy="${esc(v)}">${icon('copy', 'sm')}${L('Copy', 'Salin')}</button>`, row = (lb, v) => `<li><div style="min-width:0;flex:1"><span class="tiny muted">${lb}</span><b class="small" style="display:block">${esc(v)}</b></div>${cp(v)}</li>`;
+    return GV.card(GV.h('cook', L('Ordering food? Fill in the app like this', 'Order makanan? Isi dalam app begini')), `<p class="small muted">${L('For Grab, Foodpanda, ShopeeFood and similar apps. Tap Copy and paste into the app.', 'Untuk GrabFood, Foodpanda, ShopeeFood dan lain-lain. Tekan Salin dan tampal dalam app.')}</p>
+      <ul class="list" style="margin-top:10px">${row(L('Address', 'Alamat'), P.address)}${row(L('Note to rider', 'Nota untuk rider'), t(F.riderNote))}</ul>
+      <div class="grid g2" style="margin-top:12px"><a class="btn primary sm" href="${P.maps}" target="_blank" rel="noopener">${icon('map', 'sm')}${L('Open pin (Maps)', 'Buka pin (Maps)')}</a>${cp(P.maps)}</div>
+      <p class="tiny muted" style="margin-top:8px">${L('Set the pin at Residensi Rimbun, Canopy Hills. When the rider arrives, go down to the Loading Bay on Level 1.', 'Letak pin di Residensi Rimbun, Canopy Hills. Bila rider sampai, turun ke Loading Bay Tingkat 1.')}</p>`); };
   GV.homeGuideHTML = () => GV.card(GV.h('home', L('Where things are & how to use them', 'Di mana & cara guna')), `<p class="small muted">${L('Tap a photo to enlarge it.', 'Tekan gambar untuk besarkan.')}</p>${GV.photoList(GV.P().homeGuide)}`);
   GV.careHTML = () => {
     const C = GV.P().care;
