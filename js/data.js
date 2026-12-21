@@ -142,6 +142,27 @@ SH.PROPS = {
       { t: { en: 'Lift to Level 8', ms: 'Lif ke Tingkat 8' }, d: { en: 'Tap the access card at the lift lobby door, and again inside the lift, then go to Level 8.', ms: 'Tap kad akses di pintu lobi lif, dan sekali lagi dalam lif, kemudian naik ke Tingkat 8.' } },
       { t: { en: 'Smart door', ms: 'Pintu pintar' }, d: { en: 'Press the BELL icon first → wait for the digits to light up → enter your door PIN followed by #.', ms: 'Tekan ikon LOCENG dahulu → tunggu nombor digital menyala → masukkan PIN pintu diikuti #.' }, secret: ['unit_number', 'door_pin'] }
     ],
+    care: {
+      intro: { en: 'Please treat the home like your own. These are the things that matter most to us — and to the next guest.', ms: 'Sila jaga rumah seperti rumah sendiri. Inilah perkara paling penting untuk kami — dan untuk tetamu seterusnya.' },
+      items: [
+        { ic: 'trash', t: { en: 'Food waste & takeaway packaging', ms: 'Sisa & bungkusan makanan' },
+          d: { en: 'All food — wet or dry — plus Grab / fast-food bags, boxes and bottles: tie them up and take them to the Refuse Room next to the unit (middle door of three). Do not keep them inside overnight — the home gets ants, cockroaches and sticky floors very quickly.', ms: 'Semua makanan — basah atau kering — serta beg, kotak dan botol Grab / fast food: ikat dan bawa ke Refuse Room di sebelah rumah (pintu tengah antara tiga pintu). Jangan simpan dalam rumah semalaman — rumah cepat bersemut, berlipas dan lantai melekit.' },
+          img: ['assets/guide/kj-care-food.jpg', 'assets/guide/kj-refuse-room.jpg'], video: 'h_lMM3YoZvs' },
+        { ic: 'bed', t: { en: 'Mattresses, pillows & furniture', ms: 'Tilam, bantal & perabot' },
+          d: { en: 'Before checkout, put the extra mattress, pillows, blankets and any moved furniture back where they were. Please don’t rehang or cover curtains and doors with your own cloths.', ms: 'Sebelum checkout, kembalikan tilam tambahan, bantal, selimut dan perabot yang dialih ke tempat asal. Jangan ubah atau tutup langsir dan pintu dengan kain sendiri.' },
+          img: ['assets/guide/kj-care-bedroom.jpg', 'assets/guide/kj-care-living.jpg', 'assets/guide/kj-care-room2.jpg'] },
+        { ic: 'bath', t: { en: 'Used sheets & towels', ms: 'Cadar & tuala kotor' },
+          d: { en: 'Gather them and leave them on the bed. NEVER leave them in the bathroom or on a wet floor — they turn yellow, smell musty and cannot be used again.', ms: 'Kumpul dan letak di atas katil. JANGAN letak dalam bilik air atau atas lantai basah — cadar jadi kuning, berbau kepam dan tidak boleh digunakan semula.' },
+          img: ['assets/guide/kj-care-linen-bath.jpg', 'assets/guide/kj-care-sheet.jpg'] },
+        { ic: 'broom', t: { en: 'Housekeeping tools', ms: 'Alat housekeeping' },
+          d: { en: 'The mop, vacuum, cloths and trolley are for housekeeping. If you use them, clean them and put them back neatly where you found them.', ms: 'Mop, vakum, kain lap dan troli disediakan untuk housekeeping. Jika anda gunakan, bersihkan dan simpan semula dengan kemas di tempat asal.' },
+          img: ['assets/guide/kj-care-tools.jpg'] },
+        { ic: 'alert', t: { en: 'Damage or stains? Tell us right away', ms: 'Kerosakan atau kotoran? Maklum segera' },
+          d: { en: 'A stained sheet, something broken or not working — WhatsApp the host as soon as possible, with a photo. Accidents happen and we understand. What is NOT reported and found at inspection has a high chance of being deducted from the deposit.', ms: 'Cadar terkena noda, barang pecah atau tidak berfungsi — WhatsApp host secepat mungkin bersama gambar. Kemalangan biasa berlaku dan kami faham. Yang TIDAK dimaklumkan dan dijumpai semasa pemeriksaan berisiko tinggi dipotong daripada deposit.' },
+          report: true }
+      ],
+      deposit: { en: 'A home left very messy, food waste not thrown away, dirty linen left in the bathroom or unreported damage may lead to cleaning or repair charges, deducted from your deposit.', ms: 'Rumah yang ditinggalkan sangat bersepah, sisa makanan tidak dibuang, cadar kotor dalam bilik air atau kerosakan yang tidak dimaklumkan boleh dikenakan caj cucian atau pembaikan, dipotong daripada deposit anda.' }
+    },
     lockTip: { en: 'Leaving or locking the door? Simply lift the door handle UP — the safety lock engages automatically.', ms: 'Nak keluar atau kunci rumah? Tarik pemegang pintu ke ATAS sahaja — kunci keselamatan akan aktif terus.' },
     ehailingSteps: [
       { t: { en: 'Drop-off at the guardhouse', ms: 'Turun di pondok guard' }, d: { en: 'Ask the driver for Residensi Rimbun, Canopy Hills. Get off at the guardhouse and tell security you are a SafeHauss guest (Block B).', ms: 'Minta pemandu ke Residensi Rimbun, Canopy Hills. Turun di pondok guard dan maklumkan anda tetamu SafeHauss (Blok B).' }, video: 'Sj_1OgEiPt8' },
@@ -154,7 +175,11 @@ SH.PROPS = {
     checkoutBefore: [
       { en: 'Collect all belongings (beds, wardrobe, bathroom, chargers, fridge).', ms: 'Kumpul semua barang (katil, almari, bilik air, pengecas, peti sejuk).' },
       { en: 'Wash used dishes and cups.', ms: 'Basuh pinggan dan cawan yang digunakan.' },
-      { en: 'Tie rubbish bags and dispose of them in the Refuse Room (middle door of three on the residence level).', ms: 'Ikat sampah dan buang di Refuse Room (pintu tengah antara tiga pintu di aras kediaman).' },
+      { en: 'Tie ALL rubbish and food waste (incl. takeaway packaging) and take it to the Refuse Room next to the unit (middle door of three).', ms: 'Ikat SEMUA sampah dan sisa makanan (termasuk bungkusan Grab) dan bawa ke Refuse Room sebelah rumah (pintu tengah antara tiga pintu).' },
+      { en: 'Put mattresses, pillows, blankets and furniture back where they were.', ms: 'Kemas semula tilam, bantal, selimut dan perabot ke kedudukan asal.' },
+      { en: 'Leave used sheets and towels on the bed — not in the bathroom.', ms: 'Letak cadar dan tuala kotor di atas katil — bukan dalam bilik air.' },
+      { en: 'Used the mop, vacuum or cloths? Put them back neatly.', ms: 'Guna mop, vakum atau kain lap? Simpan semula dengan kemas.' },
+      { en: 'Anything broken or stained? WhatsApp the host before you leave.', ms: 'Ada yang rosak atau kotor? WhatsApp host sebelum keluar.' },
       { en: 'Switch off aircond, lights, water heater; close taps and windows.', ms: 'Matikan aircond, lampu, water heater; tutup paip dan tingkap.' },
       { en: 'Lock the door (lift the handle up) and keep the access card with you.', ms: 'Kunci pintu (tarik pemegang ke atas) dan simpan kad akses bersama.' }
     ],
@@ -182,7 +207,11 @@ SH.PROPS = {
       { ic: 'ban', en: 'No alcohol, durian or strong-odour food', ms: 'Tiada alkohol, durian atau makanan berbau kuat' },
       { ic: 'moon', en: 'Quiet hours 10 PM – 8 AM', ms: 'Waktu senyap 10 malam – 8 pagi' },
       { ic: 'bulb', en: 'Switch off lights, TV & AC when not in use', ms: 'Tutup lampu, TV & aircond bila tidak digunakan' },
-      { ic: 'trash', en: 'Dispose of rubbish in designated bins', ms: 'Buang sampah di tempat disediakan' },
+      { ic: 'trash', en: 'ALL food waste (wet or dry) and takeaway packaging goes to the Refuse Room next to the unit, the same day — see video 04', ms: 'SEMUA sisa makanan (basah atau kering) dan bungkusan Grab dibuang ke Refuse Room sebelah rumah pada hari yang sama — lihat video 04' },
+      { ic: 'bed', en: 'Put mattresses, pillows, blankets and furniture back where they were', ms: 'Kemas semula tilam, bantal, selimut dan perabot ke kedudukan asal' },
+      { ic: 'bath', en: 'Never leave used sheets or towels in the bathroom — leave them on the bed', ms: 'Jangan tinggal cadar atau tuala kotor dalam bilik air — letak atas katil' },
+      { ic: 'broom', en: 'Used the mop, vacuum or cloths? Clean them and put them back neatly', ms: 'Guna mop, vakum atau kain lap? Bersihkan dan simpan semula dengan kemas' },
+      { ic: 'alert', en: 'Damage or stained sheets? WhatsApp the host right away — unreported damage may be deducted from the deposit', ms: 'Ada kerosakan atau cadar kotor? WhatsApp host segera — kerosakan yang tidak dimaklumkan berisiko dipotong daripada deposit' },
       { ic: 'sofa', en: 'Handle items with care; don’t move furniture without permission', ms: 'Jaga barang; jangan alih perabot tanpa izin' },
       { ic: 'users', en: 'Maximum 5 guests — strictly enforced', ms: 'Maksimum 5 tetamu — dikuatkuasakan' },
       { ic: 'kid', en: 'Supervise children at the pool & playground', ms: 'Awasi kanak-kanak di kolam & taman permainan' },

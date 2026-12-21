@@ -54,6 +54,7 @@
     return `${eta}<p class="small muted">${L('Quick read — these keep the home safe and our neighbours happy.', 'Bacaan ringkas — untuk keselamatan rumah dan jiran.')}</p>
       <div class="rulegrid" style="margin-top:12px">${P.rules.map((r) => `<div>${icon(r.ic, 'sm')}<span>${t(r)}</span></div>`).join('')}</div>
       ${B.prop === 'kk' ? `<div class="notice info" style="margin-top:12px">${icon('door')}<div class="small">${t(P.dualKey)}</div></div>` : ''}
+      ${P.care ? `<div class="notice warn" style="margin-top:12px">${icon('wallet')}<div class="small"><b>${L('Please keep the home tidy', 'Sila jaga kekemasan rumah')}</b>${t(P.care.deposit)} ${L('Photo examples are in House → Caring for the home.', 'Contoh bergambar ada di Rumah → Jaga rumah.')}</div></div>` : ''}
       <label class="check ${B.reg.rules ? 'on' : ''}" id="ackLbl" style="margin-top:14px"><input type="checkbox" id="ack" ${B.reg.rules ? 'checked' : ''}><span class="small"><b>${L('I have read and agree to the house rules', 'Saya telah baca dan setuju dengan peraturan rumah')}</b>${GV.consentNote()}<br><span class="muted" id="ackAt">${B.reg.rulesAt ? L('Acknowledged ', 'Diakui ') + SH.fmtStamp(B.reg.rulesAt) : ''}</span></span></label>
       <div class="row flow-act"><button class="btn ghost" id="r1back">${icon('left', 'sm')}${L('Back', 'Kembali')}</button><button class="btn primary lg" style="flex:1" id="r1next">${L('Agree & continue', 'Setuju & teruskan')}${icon('right', 'sm')}</button></div>`;
   }
