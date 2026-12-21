@@ -33,7 +33,7 @@
       <div class="field" data-f="eta" style="margin-top:16px"><span class="label">${L('Estimated arrival time', 'Anggaran waktu tiba')} · ${SH.fmtDate(B.checkIn)}</span><span class="hint">${L('Check-in is from 3:00 PM. Tap one.', 'Check-in dari 3:00 petang. Tekan satu.')}</span>
         ${SH.chips('eta', SH.slots('15:00', '23:00', 60).map((v) => ({ v, label: SH.fmtTime(v) })).concat([{ v: 'unsure', label: L('Not sure yet', 'Belum pasti') }]), d.eta)}<span class="err">${L('Please choose a time', 'Sila pilih waktu')}</span>
         <span class="hint">${L('Need earlier than 3 PM? Request it in Help.', 'Perlu lebih awal dari 3 ptg? Minta di Bantuan.')}</span></div>
-      ${!kj ? `<div class="notice info" style="margin-top:16px">${icon('parking')}<div class="small"><b>${L('Paid building parking', 'Parking bangunan berbayar')}</b>${L('No car details needed. First 2 hours RM2, then RM1/hour.', 'Tiada maklumat kereta diperlukan. 2 jam pertama RM2, kemudian RM1/jam.')}</div></div>` : `
+      ${!kj ? `${GV.parkNotice({ style: 'margin-top:16px' })}` : `
       <div class="field" data-f="tr" style="margin-top:16px"><span class="label">${L('How are you coming?', 'Datang dengan apa?')}</span>
         ${SH.chips('tr', [{ v: 'car', ic: 'car', label: L('Own car', 'Kereta sendiri') }, { v: 'ehailing', ic: 'taxi', label: L('Grab / taxi', 'Grab / teksi') }], d.transport)}<span class="err">${L('Please choose one', 'Sila pilih satu')}</span></div>
       ${d.transport === 'car' ? `
@@ -42,7 +42,7 @@
           <p class="small muted" style="margin-top:10px">${icon('info', 'sm')} ${L('Needed for the management Visitor QR at the guardhouse.', 'Diperlukan untuk Visitor QR pengurusan di pondok guard.')}</p>
           ${d.vehicles.slice(0, d.carCount).map(veh).join('')}
           <datalist id="carModels">${SH.CAR_MODELS.map((m) => `<option value="${m}">`).join('')}</datalist>`
-          : `<div class="notice info" style="margin-top:10px">${icon('parking')}<div class="small"><b>${L('Paid building parking', 'Parking bangunan berbayar')}</b>${L('No car details needed. First 2 hours RM2, then RM1/hour.', 'Tiada maklumat kereta diperlukan. 2 jam pertama RM2, kemudian RM1/jam.')}</div></div>`}` : ''}
+          : `${GV.parkNotice({ style: 'margin-top:10px' })}`}` : ''}
       ${d.transport === 'ehailing' ? `<div class="notice info" style="margin-top:10px">${icon('taxi')}<div class="small"><b>${L('Drop-off point', 'Lokasi turun')}</b>${t(GV.P().dropoff)}</div></div>` : ''}`}
       <div class="field" style="margin-top:16px"><label for="r_note">${L('Anything we should know? (optional)', 'Ada apa-apa perlu kami tahu? (pilihan)')}</label><textarea class="input" id="r_note" rows="2" placeholder="${L('e.g. travelling with a baby', 'cth. bawa bayi')}">${esc(d.note)}</textarea></div>
       <div class="row flow-act"><button class="btn primary lg block" id="r0next">${L('Save & continue', 'Simpan & teruskan')}${icon('right', 'sm')}</button></div>`;

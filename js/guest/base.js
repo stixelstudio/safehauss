@@ -76,6 +76,9 @@
   };
   GV.needsRefund = () => GV.B.deposit.required && GV.B.deposit.state !== 'refunded' && GV.B.deposit.state !== 'na';
 
+  /* KK paid-parking rates as one short line, from P.parking.rates */
+  GV.parkRates = () => (GV.P().parking.rates || []).map((r) => `<span style="display:flex;justify-content:space-between;gap:10px;max-width:300px"><span>${t(r)}</span><span style="font-weight:800">${t(r.v)}</span></span>`).join('');
+  GV.parkNotice = (o = {}) => GV.B.prop === 'kk' ? `<div class="notice info"${o.style ? ` style="${o.style}"` : ''}>${icon('parking')}<div class="small"><b>${L('Paid building parking', 'Parking bangunan berbayar')}</b>${GV.parkRates()}<span style="display:block;margin-top:6px">${L('Park in any empty bay NOT marked RESERVED. No car details needed.', 'Parking di mana-mana petak kosong yang TIADA label RESERVED. Tiada maklumat kereta diperlukan.')}</span>${o.more ? `<div style="margin-top:8px"><button type="button" class="btn ghost sm" data-go="arrive">${L('Parking details', 'Butiran parking')}${icon('right', 'sm')}</button></div>` : ''}</div></div>` : '';
   /* videos for this booking: unit-tagged videos (KK room tours) show only for that unit, or for Entire home */
   GV.vids = () => (GV.P().videos || []).filter((v) => !v.unit || GV.B.unit === 'entire' || v.unit === GV.B.unit);
   /* ---------- gallery ---------- */

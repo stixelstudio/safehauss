@@ -536,7 +536,7 @@ SH.PROPS = {
       { ic: 'pool', en: 'Shared pool · Level 5', ms: 'Kolam berkongsi · Tingkat 5' },
       { ic: 'wifi', en: 'Open Wi-Fi on Level 10', ms: 'Wi-Fi terbuka di Tingkat 10' },
       { ic: 'cook', en: 'Kitchenette, fridge, microwave', ms: 'Kitchenette, peti sejuk, microwave' },
-      { ic: 'car', en: 'Paid building parking', ms: 'Parking bangunan berbayar' },
+      { ic: 'car', en: 'Paid parking · first 15 min free · RM2 first 2 h · RM1/h after', ms: 'Parking berbayar · 15 min pertama percuma · RM2 2 jam pertama · RM1/jam seterusnya' },
       { ic: 'key', en: 'Self check-in', ms: 'Self check-in' },
       { ic: 'view', en: 'City & river view', ms: 'Pemandangan bandar & sungai' }
     ],

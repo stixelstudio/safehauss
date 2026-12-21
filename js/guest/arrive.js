@@ -68,7 +68,8 @@
   GV.pages.arrive = () => {
     const B = GV.B, P = GV.P(), m = GV.mode(), ph = GV.phase(), acc = SH.accessNow(B);
     const vids = P.videos.filter((v) => v.g === 'arrive' && (v.mode === 'all' || v.mode === m));
-    const jump = [['ar-steps', 'list', L('Steps', 'Langkah')], m === 'car' ? ['ar-park', 'parking', 'Parking'] : null, vids.length ? ['ar-vid', 'play', L('Videos', 'Video')] : null, ['ar-access', 'key', L('Access', 'Akses')]].filter(Boolean);
+    const kkPark = B.prop === 'kk' && m === 'car';
+    const jump = [kkPark ? ['ar-park', 'parking', 'Parking'] : null, ['ar-steps', 'list', L('Steps', 'Langkah')], m === 'car' && !kkPark ? ['ar-park', 'parking', 'Parking'] : null, vids.length ? ['ar-vid', 'play', L('Videos', 'Video')] : null, ['ar-access', 'key', L('Access', 'Akses')]].filter(Boolean);
     return `${GV.pageHead(L('Getting there', 'Cara ke sana'), L('Location & self check-in', 'Lokasi & self check-in'), 'drive')}
     <nav class="jump" aria-label="${L('Jump to', 'Lompat ke')}">${jump.map(([id, ic, l]) => `<a href="#${id}" data-jump="${id}">${icon(ic, 'sm')}${l}</a>`).join('')}</nav>
     <div class="section"><section class="card deco tint sky fade-in">
@@ -98,13 +99,15 @@
       ${B.prop === 'kj' && m === 'car' ? `<p class="small" style="margin-top:10px;display:flex;gap:8px;align-items:flex-start;color:var(--ink-2)">${SH.waIcon('sm')}<span>${L('Your host sends the Visitor QR to you on WhatsApp. Show it at the guardhouse (Visitor lane).', 'Host akan hantar Visitor QR kepada anda melalui WhatsApp. Tunjuk di pondok guard (lorong Visitor).')}</span></p>` : ''}
     </section></div>
 
+    ${kkPark ? `<div class="section" id="ar-park">${parkingCard()}</div>` : ''}
+
     <div class="section" id="ar-access">${accessCard()}</div>
 
     ${vids.length ? `<div class="section" id="ar-vid"><div class="section-h"><h2>${L('Watch before you go', 'Tonton sebelum bertolak')}</h2></div><div class="vstack">${vids.map((v) => SH.vcard(v, { wide: true })).join('')}</div></div>` : ''}
 
     <div class="section" id="ar-steps">${GV.card(GV.h('list', L('Self check-in steps', 'Langkah self check-in'), `<span class="chip neutral">${GV.arriveSteps().length} ${L('steps', 'langkah')}</span>`), stepsList(GV.arriveSteps()))}</div>
     ${B.prop === 'kj' ? `<div class="section"><div class="notice neutral">${icon('key')}<div class="small"><b>${L('Locking the door', 'Kunci pintu')}</b>${t(P.lockTip)}</div></div></div>` : ''}
-    ${m === 'car' ? `<div class="section" id="ar-park">${parkingCard()}</div>` : ''}`;
+    ${m === 'car' && !kkPark ? `<div class="section" id="ar-park">${parkingCard()}</div>` : ''}`;
   };
   GV.binds.arrive = () => {
     $$('[data-mode]').forEach((b) => b.onclick = () => { GV.transport = b.dataset.mode; GV.render(false); });

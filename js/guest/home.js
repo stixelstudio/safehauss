@@ -87,6 +87,8 @@
       <a href="${GV.wa()}" target="_blank" rel="noopener"><span class="ico-bubble" style="background:#E3F6EA;color:#1B8B4B">${SH.waIcon()}</span>WhatsApp</a>
     </div></div>
 
+    ${B.prop === 'kk' ? `<div class="section">${GV.parkNotice({ more: true })}</div>` : ''}
+
     <div class="section">${GV.card(GV.h('flag', L('Your stay journey', 'Perjalanan penginapan')), flow())}</div>
 
     ${GV.myDocs()}
