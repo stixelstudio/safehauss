@@ -185,7 +185,18 @@ SH.PROPS = {
           { n: 14, img: 'assets/guide/kj-l5-14-lift-8.jpg', t: { en: 'Then press 8 — it lights up orange', ms: 'Kemudian tekan 8 → lampu oren menyala' } },
           { n: 'K', img: 'assets/guide/kj-exit-button.jpg', t: { en: 'Out to the car park (L1/L5): white DOOR EXIT → PULL. Not the blue button.', ms: 'Keluar ke parking (T1/T5): butang putih DOOR EXIT → TARIK. Bukan butang biru.' } }
         ] },
-      { t: { en: 'Smart door', ms: 'Pintu pintar' }, d: { en: 'Press the BELL icon first → wait for the digits to light up → enter your door PIN followed by #.', ms: 'Tekan ikon LOCENG dahulu → tunggu nombor digital menyala → masukkan PIN pintu diikuti #.' }, secret: ['unit_number', 'door_pin'] }
+      { t: { en: 'Level 8 → smart door', ms: 'Tingkat 8 → pintu pintar' }, d: { en: 'On Level 8, step out of the lift and go straight. At the end turn RIGHT and keep going straight, past the Refuse Room door on your right, until you find your unit number. At the smart lock, tap the CARD icon (just above the bell) → the digits light up → enter your door PIN, then #.', ms: 'Di Tingkat 8, keluar lif dan terus lurus. Di hujung belok KANAN dan terus lurus melepasi pintu Refuse Room di kanan, sehingga jumpa nombor unit anda. Pada kunci pintar, tekan ikon KAD (di atas loceng) → nombor menyala → masukkan PIN pintu, kemudian #.' },
+        route: [
+          { n: 'R1', img: 'assets/guide/kj-l8-1-lift.jpg', t: { en: 'Step out of the lift on L8 → go STRAIGHT', ms: 'Keluar lif T8 → terus LURUS' } },
+          { n: 'R2', img: 'assets/guide/kj-l8-2-right.jpg', t: { en: 'At the end → turn RIGHT', ms: 'Di hujung → belok KANAN' } },
+          { n: 'R3', img: 'assets/guide/kj-l8-3-straight.jpg', t: { en: 'Keep going STRAIGHT', ms: 'Terus LURUS' } },
+          { n: 'R4', img: 'assets/guide/kj-l8-4-refuse.jpg', t: { en: 'Refuse Room door on your RIGHT → keep going', ms: 'Pintu Refuse Room di KANAN → terus lurus' } },
+          { n: 'R5', img: 'assets/guide/kj-l8-5-corridor.jpg', t: { en: 'Straight on, look for your unit number', ms: 'Terus lurus, cari nombor unit anda' } },
+          { n: 'R6', img: 'assets/guide/kj-l8-6-unit.jpg', t: { en: 'Your unit door (number shown in Access)', ms: 'Pintu unit anda (nombor dalam Akses)' } },
+          { n: 'R7', img: 'assets/guide/kj-l8-7-lock.jpg', t: { en: 'Tap the CARD icon (just above the bell)', ms: 'Tekan ikon KAD (di atas loceng)' } },
+          { n: 'R8', img: 'assets/guide/kj-l8-8-keypad.jpg', t: { en: 'Digits light up → enter your PIN', ms: 'Nombor menyala → masukkan PIN' } },
+          { n: 'R9', img: 'assets/guide/kj-l8-9-open.jpg', t: { en: 'Green light → open the door', ms: 'Lampu HIJAU → buka pintu' } }
+        ], secret: ['unit_number', 'door_pin'] }
     ],
     homeGuide: [
       { ic: 'bulb', t: { en: 'Water heater', ms: 'Water heater' },
@@ -250,7 +261,18 @@ SH.PROPS = {
           { n: 'G3', img: 'assets/guide/kj-l1-3-lobby.jpg', t: { en: 'L1 lift lobby: normal lift, not the Fire Lift', ms: 'Lobi lif T1: lif biasa, elak Lif Bomba' } },
           { n: 'K', img: 'assets/guide/kj-exit-button.jpg', t: { en: 'Out to the car park (L1/L5): white DOOR EXIT → PULL. Not the blue button.', ms: 'Keluar ke parking (T1/T5): butang putih DOOR EXIT → TARIK. Bukan butang biru.' } }
         ] },
-      { t: { en: 'Smart door', ms: 'Pintu pintar' }, d: { en: 'Press the BELL icon → wait for the digits to light up → enter your door PIN + #.', ms: 'Tekan ikon LOCENG → tunggu nombor menyala → masukkan PIN pintu + #.' }, secret: ['unit_number', 'door_pin'] }
+      { t: { en: 'Level 8 → smart door', ms: 'Tingkat 8 → pintu pintar' }, d: { en: 'On Level 8, step out of the lift and go straight. At the end turn RIGHT and keep going straight, past the Refuse Room door on your right, until you find your unit number. At the smart lock, tap the CARD icon (just above the bell) → the digits light up → enter your door PIN, then #.', ms: 'Di Tingkat 8, keluar lif dan terus lurus. Di hujung belok KANAN dan terus lurus melepasi pintu Refuse Room di kanan, sehingga jumpa nombor unit anda. Pada kunci pintar, tekan ikon KAD (di atas loceng) → nombor menyala → masukkan PIN pintu, kemudian #.' },
+        route: [
+          { n: 'R1', img: 'assets/guide/kj-l8-1-lift.jpg', t: { en: 'Step out of the lift on L8 → go STRAIGHT', ms: 'Keluar lif T8 → terus LURUS' } },
+          { n: 'R2', img: 'assets/guide/kj-l8-2-right.jpg', t: { en: 'At the end → turn RIGHT', ms: 'Di hujung → belok KANAN' } },
+          { n: 'R3', img: 'assets/guide/kj-l8-3-straight.jpg', t: { en: 'Keep going STRAIGHT', ms: 'Terus LURUS' } },
+          { n: 'R4', img: 'assets/guide/kj-l8-4-refuse.jpg', t: { en: 'Refuse Room door on your RIGHT → keep going', ms: 'Pintu Refuse Room di KANAN → terus lurus' } },
+          { n: 'R5', img: 'assets/guide/kj-l8-5-corridor.jpg', t: { en: 'Straight on, look for your unit number', ms: 'Terus lurus, cari nombor unit anda' } },
+          { n: 'R6', img: 'assets/guide/kj-l8-6-unit.jpg', t: { en: 'Your unit door (number shown in Access)', ms: 'Pintu unit anda (nombor dalam Akses)' } },
+          { n: 'R7', img: 'assets/guide/kj-l8-7-lock.jpg', t: { en: 'Tap the CARD icon (just above the bell)', ms: 'Tekan ikon KAD (di atas loceng)' } },
+          { n: 'R8', img: 'assets/guide/kj-l8-8-keypad.jpg', t: { en: 'Digits light up → enter your PIN', ms: 'Nombor menyala → masukkan PIN' } },
+          { n: 'R9', img: 'assets/guide/kj-l8-9-open.jpg', t: { en: 'Green light → open the door', ms: 'Lampu HIJAU → buka pintu' } }
+        ], secret: ['unit_number', 'door_pin'] }
     ],
     ehailing: { en: 'Get dropped off outside the residence entrance and follow the walking route to Block B. No vehicle QR needed — the host will guide you to the Mail Room.', ms: 'Turun di luar pintu masuk residence dan ikut laluan pejalan kaki ke Blok B. Visitor QR kereta tidak diperlukan — host akan bantu panduan ke Mail Room.' },
     checkoutBefore: [
