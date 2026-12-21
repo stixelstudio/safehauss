@@ -505,6 +505,7 @@ SH.PROPS = {
     maps: 'https://maps.app.goo.gl/dY5bj2EKNeamYUkg6?g_st=ic',
     waze: 'https://waze.com/ul?q=' + encodeURIComponent('Sutera Bay Tower A Kota Kinabalu') + '&navigate=yes',
     hero: 'assets/photos/kk-lobby.jpg',
+    galleryHome: ['kk-room1.jpg', 'kk-r2-beds-dining.jpg', 'kk-room2-bedroom.jpg', 'kk-view.jpg', 'kk-pool-deck.jpg', 'kk-lobby.jpg', 'kk-r1-beds-window.jpg', 'kk-r2-kitchen-wide.jpg', 'kk-r1-night.jpg', 'kk-r2-living-day.jpg'],
     address: 'Sutera Bay, Tower A, Kota Kinabalu, Sabah',
     dropoff: { en: 'Drop-off: “Sutera Bay, Tower A main lobby”.', ms: 'Turun di: “Sutera Bay, lobi utama Tower A”.' },
     homeTips: [
@@ -544,10 +545,18 @@ SH.PROPS = {
       ['kk-r1-beds-window.jpg', 'Room 1 · beds by the window', 'Room 1 · katil tepi tingkap', 'room1', 'unit'],
       ['kk-r1-beds-tv.jpg', 'Room 1 · beds & TV', 'Room 1 · katil & TV', 'room1', 'unit'],
       ['kk-r1-night.jpg', 'Room 1 · at night', 'Room 1 · waktu malam', 'room1', 'unit'],
+      ['kk-r1-beds-ironing.jpg', 'Room 1 · beds, clothes rack & ironing board', 'Room 1 · katil, rak baju & papan seterika', 'room1', 'unit'],
       ['kk-room1-kitchen.jpg', 'Room 1 · Kitchenette', 'Room 1 · Kitchenette', 'room1', 'unit'],
       ['kk-r1-bathroom.jpg', 'Room 1 · bathroom', 'Room 1 · bilik air', 'room1', 'unit'],
       ['kk-r1-bathroom-2.jpg', 'Room 1 · bathroom & sink', 'Room 1 · bilik air & sinki', 'room1', 'unit'],
+      ['kk-r1-shower.jpg', 'Room 1 · shower with water heater', 'Room 1 · pancuran & pemanas air', 'room1', 'unit'],
       ['kk-room2-living.jpg', 'Room 2 · Living area (2 singles)', 'Room 2 · Ruang tamu (2 single)', 'room2', 'unit'],
+      ['kk-r2-beds-dining.jpg', 'Room 2 · single beds & dining table', 'Room 2 · katil single & meja makan', 'room2', 'unit'],
+      ['kk-r2-living-day.jpg', 'Room 2 · living area by day', 'Room 2 · ruang tamu waktu siang', 'room2', 'unit'],
+      ['kk-r2-dining-tv.jpg', 'Room 2 · dining table, TV & window', 'Room 2 · meja makan, TV & tingkap', 'room2', 'unit'],
+      ['kk-r2-beds-kitchen.jpg', 'Room 2 · from the beds to the kitchen', 'Room 2 · dari katil ke dapur', 'room2', 'unit'],
+      ['kk-r2-overview-warm.jpg', 'Room 2 · evening mood lighting', 'Room 2 · lampu suasana waktu malam', 'room2', 'unit'],
+      ['kk-r2-beds-warm.jpg', 'Room 2 · single beds, warm light', 'Room 2 · katil single, lampu hangat', 'room2', 'unit'],
       ['kk-r2-beds-window.jpg', 'Room 2 · single beds by the window', 'Room 2 · katil single tepi tingkap', 'room2', 'unit'],
       ['kk-r2-single-beds.jpg', 'Room 2 · single beds', 'Room 2 · katil single', 'room2', 'unit'],
       ['kk-r2-living-tv.jpg', 'Room 2 · Smart TV', 'Room 2 · Smart TV', 'room2', 'unit'],
@@ -555,9 +564,12 @@ SH.PROPS = {
       ['kk-room2-bedroom.jpg', 'Room 2 · Queen bedroom', 'Room 2 · Bilik queen', 'room2', 'unit'],
       ['kk-r2-bedroom-window.jpg', 'Room 2 · bedroom window', 'Room 2 · tingkap bilik', 'room2', 'unit'],
       ['kk-r2-bed-detail.jpg', 'Room 2 · fresh linen', 'Room 2 · cadar bersih', 'room2', 'unit'],
+      ['kk-r2-bedroom-night.jpg', 'Room 2 · queen bedroom at night', 'Room 2 · bilik queen waktu malam', 'room2', 'unit'],
       ['kk-room2-dining.jpg', 'Room 2 · Dining', 'Room 2 · Ruang makan', 'room2', 'unit'],
       ['kk-room2-kitchen.jpg', 'Room 2 · Kitchenette', 'Room 2 · Kitchenette', 'room2', 'unit'],
       ['kk-r2-kitchenette.jpg', 'Room 2 · kitchenette appliances', 'Room 2 · peralatan kitchenette', 'room2', 'unit'],
+      ['kk-r2-kitchen-wide.jpg', 'Room 2 · L-shaped kitchen, fridge & microwave', 'Room 2 · dapur L, peti sejuk & microwave', 'room2', 'unit'],
+      ['kk-r2-sink.jpg', 'Room 2 · sink, water filter & kettle', 'Room 2 · sinki, penapis air & cerek', 'room2', 'unit'],
       ['kk-r2-bathroom.jpg', 'Room 2 · bathroom', 'Room 2 · bilik air', 'room2', 'unit'],
       ['kk-r2-bathroom-2.jpg', 'Room 2 · bathroom & sink', 'Room 2 · bilik air & sinki', 'room2', 'unit'],
       ['kk-view.jpg', 'City & river view', 'Pemandangan bandar & sungai', 'all', 'unit'],
@@ -565,6 +577,7 @@ SH.PROPS = {
       ['kk-view-river.jpg', 'View · river & bridge', 'Pemandangan · sungai & jambatan', 'all', 'unit'],
       ['kk-pool.jpg', 'Shared pool · Level 5', 'Kolam berkongsi · Tingkat 5', 'all', 'fac'],
       ['kk-pool-garden.jpg', 'Pool garden', 'Taman kolam', 'all', 'fac'],
+      ['kk-pool-deck.jpg', 'Pool deck & shaded benches', 'Dek kolam & bangku berteduh', 'all', 'fac'],
       ['kk-lobby.jpg', 'Tower A lobby', 'Lobi Tower A', 'all', 'bld'],
       ['kk-exterior-1.jpg', 'Sutera Bay building', 'Bangunan Sutera Bay', 'all', 'bld'],
       ['kk-exterior-2.jpg', 'Sutera Bay · another view', 'Sutera Bay · sudut lain', 'all', 'bld'],
@@ -592,6 +605,7 @@ SH.PROPS = {
         { en: 'Each additional hour', ms: 'Setiap jam berikutnya', v: 'RM1.00' }
       ],
       points: [
+        { en: 'Park in any empty bay that is NOT marked RESERVED. No bay number needed.', ms: 'Parking di mana-mana petak kosong yang TIADA label RESERVED. Tiada nombor petak diperlukan.' },
         { en: 'Parking fees are separate from your accommodation charges.', ms: 'Bayaran parking berasingan daripada caj penginapan.' },
         { en: 'Alternative: ground-floor shop-lot parking, subject to space and council signs.', ms: 'Alternatif: parking kedai di aras bawah, tertakluk ruang dan papan tanda Majlis.' },
         { en: 'Parking at shop lots overnight? Move your car before business hours to avoid possible DBKK fines.', ms: 'Parking di kedai semalaman? Alihkan kereta sebelum waktu perniagaan untuk elak saman DBKK.' },
@@ -628,7 +642,10 @@ SH.PROPS = {
       { en: 'Take a photo of the card & keys inside the mailbox.', ms: 'Ambil gambar kad & kunci di dalam mailbox.' },
       { en: 'Upload it here (or WhatsApp the host) with “Checked out”.', ms: 'Muat naik di sini (atau WhatsApp host) bersama “Dah checkout”.' }
     ],
-    videos: [],
+    videos: [
+      { id: 'Memg7IbnD4U', no: '01', g: 'house', mode: 'all', unit: 'room1', short: true, t: { en: 'Room 1 · room tour', ms: 'Room 1 · lawatan bilik' } },
+      { id: 'h_rmujLgfPs', no: '02', g: 'house', mode: 'all', unit: 'room2', short: true, t: { en: 'Room 2 · room tour', ms: 'Room 2 · lawatan bilik' } }
+    ],
     rules: [
       { ic: 'nosmoke', en: 'No smoking or vaping', ms: 'Dilarang merokok & vape' },
       { ic: 'ban', en: 'No alcohol and no parties', ms: 'Tiada alkohol dan tiada parti' },

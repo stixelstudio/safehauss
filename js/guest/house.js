@@ -42,7 +42,7 @@
   };
   GV.pages.house = () => {
     const B = GV.B, P = GV.P(), U = GV.U();
-    const hv = P.videos.filter((v) => v.g === 'house');
+    const hv = GV.vids().filter((v) => v.g === 'house');
     const wifi = B.prop === 'kj'
       ? `<dl class="kv"><dt>${L('Network', 'Rangkaian')}</dt><dd class="big mono">${esc(P.wifi.network)}</dd></dl><div style="margin-top:10px">${GV.secretBox(['wifi_password'])}</div><p class="tiny muted" style="margin-top:8px">${t(P.wifi)}</p>`
       : `<dl class="kv"><dt>${L('Network', 'Rangkaian')}</dt><dd class="big mono">${t(P.wifi.network)}</dd><dt>${L('Password', 'Kata laluan')}</dt><dd>${L('None (open)', 'Tiada (terbuka)')}</dd></dl><p class="tiny muted" style="margin-top:8px">${t(P.wifi)}</p>`;
@@ -58,7 +58,7 @@
     ${P.foodOrder ? `<div class="section" id="hs-food">${GV.foodOrderHTML()}</div>` : ''}
     <div class="section" id="hs-beds">${GV.card(GV.h('bed', L('Beds', 'Katil')), `<div class="row wrapf" style="gap:8px">${U.beds.map((x) => `<span class="bed">${icon('bed', 'sm')}${t(x)}</span>`).join('')}<span class="bed">${icon('users', 'sm')}${L('Max', 'Maks')} ${U.max}</span></div>`)}</div>
     <div class="section" id="hs-fac">${GV.card(GV.h('pool', L('Facilities', 'Kemudahan')), `<ul class="list">${P.facilities.map((f) => `<li><span class="ico-bubble sage">${icon(f.ic)}</span><div style="min-width:0;flex:1"><b class="small">${t(f.t)}</b>${f.where && f.where !== '—' ? ` <span class="chip neutral" style="margin-left:4px">${f.where}</span>` : ''}${f.hours && t(f.hours) !== '—' ? `<div class="tiny muted" style="margin-top:2px">${icon('clock', 'sm')} ${t(f.hours)}</div>` : ''}<p class="small" style="margin-top:4px;color:var(--ink-2)">${t(f.notes)}</p></div></li>`).join('')}</ul>${P.facRoute ? `<b class="small" style="display:block;margin-top:10px">${L('How to get to the pool & playground (Level 6)', 'Cara ke kolam & taman permainan (Tingkat 6)')}</b>${GV.routeStrip(P.facRoute)}` : ''}${P.facExtra ? `<b class="small" style="display:block;margin-top:10px">${L('Showers, toilets & surau', 'Pancuran, tandas & surau')}</b>${GV.routeStrip(P.facExtra)}` : ''}<p class="tiny muted">${t(P.facilityNote)}</p>`)}</div>
-    ${hv.length ? `<div class="section"><div class="section-h"><h2>${L('Facility videos', 'Video kemudahan')}</h2></div><div class="vstack">${hv.map((v) => SH.vcard(v, { wide: true })).join('')}</div></div>` : ''}
+    ${hv.length ? `<div class="section"><div class="section-h"><h2>${hv.every((v) => v.unit) ? L('Room tour video', 'Video lawatan bilik') : L('Facility videos', 'Video kemudahan')}</h2></div><div class="vstack">${hv.map((v) => SH.vcard(v, { wide: true })).join('')}</div></div>` : ''}
     <div class="section" id="hs-rules">${GV.card(GV.h('book', L('House rules', 'Peraturan rumah')), `<div class="rulegrid">${P.rules.map((r) => `<div>${icon(r.ic, 'sm')}<span>${t(r)}</span></div>`).join('')}</div>`)}</div>
     ${P.care ? `<div class="section" id="hs-care">${GV.careHTML()}</div>` : ''}
     ${GV.nearbyHTML()}
