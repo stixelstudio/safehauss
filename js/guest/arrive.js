@@ -37,8 +37,8 @@
     </div>`;
   };
 
-  GV.routeStrip = (route) => `<div class="route-h tiny muted">${icon('map', 'sm')}${L('Photo route — swipe in order, tap to enlarge', 'Laluan bergambar — leret ikut nombor, tekan untuk besarkan')}</div>
-    <div class="route">${route.map((p, k) => `<button type="button" class="${p.bad ? 'bad' : ''}" data-img="${p.img}" data-cap="${esc((p.n || k + 1) + ' ' + t(p.t))}">${SH.pic(p.img, { alt: (p.n || k + 1) + ' ' + t(p.t), sizes: '240px', style: 'aspect-ratio:4/3;object-fit:cover;width:100%' })}<span><b>${p.n || k + 1}</b>${esc(t(p.t))}</span></button>`).join('')}</div>`;
+  GV.routeStrip = (route) => `<div class="route-h tiny muted">${icon('map', 'sm')}${L('Photo route — swipe in order, tap a photo to see it big', 'Laluan bergambar — leret ikut nombor, tekan gambar untuk lihat besar')}</div>
+    <div class="route">${route.map((p, k) => { const n = p.n || k + 1; return `<button type="button" class="${p.bad ? 'bad' : ''}" data-img="${p.img}" data-n="${esc(n)}" data-cap="${esc(t(p.t))}" aria-label="${esc(L('Step', 'Langkah') + ' ' + n + ': ' + t(p.t))}"><span class="r-pic">${SH.pic(p.img, { alt: n + ' ' + t(p.t), sizes: '260px', style: 'aspect-ratio:4/3;object-fit:cover;width:100%;display:block' })}<i class="r-zoom">${icon('search', 'sm')}</i></span><span class="r-txt"><b>${esc(n)}</b>${esc(t(p.t))}</span></button>`; }).join('')}</div>`;
 
   function stepsList(arr) {
     const done = GV.stepsDone(), next = arr.findIndex((_, i) => !done.includes(i)), appr = SH.accessNow(GV.B) === 'approved';
@@ -130,7 +130,7 @@
       el.setAttribute('aria-label', L('Arrival guide', 'Panduan ketibaan'));
       el.innerHTML = `<div class="a-top"><button class="icon-btn" data-x aria-label="${L('Close', 'Tutup')}">${icon('x')}</button><div class="progress" aria-hidden="true"><i style="width:${(i + 1) / steps.length * 100}%"></i></div><b class="small">${i + 1}/${steps.length}</b></div>
         <div class="a-body fade-in">
-          ${s.img || s.route ? `<div class="a-img">${SH.pic(s.img || s.route[0].img, { alt: t(s.t), style: 'width:100%;height:100%;object-fit:cover' })}</div>` : `<div class="a-img ph">${icon(i === steps.length - 1 ? 'door' : 'map', 'xl')}</div>`}
+          ${s.img || s.route ? `<button type="button" class="a-img" data-img="${s.img || s.route[0].img}" data-cap="${esc(t(s.t))}" data-n="${i + 1}" aria-label="${L('Enlarge photo', 'Besarkan gambar')}">${SH.pic(s.img || s.route[0].img, { alt: t(s.t), style: 'width:100%;height:100%;object-fit:cover' })}<i class="r-zoom">${icon('search', 'sm')}</i></button>` : `<div class="a-img ph">${icon(i === steps.length - 1 ? 'door' : 'map', 'xl')}</div>`}
           <div class="eyebrow">${L('Step', 'Langkah')} ${i + 1}</div><h2>${t(s.t)}</h2><p class="d">${t(s.d)}</p>
           ${s.card ? GV.cardPick() : ''}
           ${s.ig ? GV.igHTML(s.ig, t(s.t)) : ''}${s.route ? GV.routeStrip(s.route) : ''}
@@ -142,6 +142,7 @@
         </div>
         <div class="a-foot"><button class="btn ghost lg" data-prev ${i === 0 ? 'disabled' : ''}>${icon('left', 'sm')}${L('Back', 'Kembali')}</button>
         ${last ? (approved && !['checked_in', 'checkout_submitted', 'checked_out'].includes(B.stay) ? `<button class="btn sage lg" data-in>${icon('check', 'sm')}${L('I’m in!', 'Saya dah masuk!')}</button>` : `<button class="btn primary lg" data-x>${L('Finish', 'Selesai')}</button>`) : `<button class="btn primary lg" data-next>${L('Next', 'Seterusnya')}${icon('right', 'sm')}</button>`}</div>`;
+      GV.bindImgs(el);
       el.querySelectorAll('[data-x]').forEach((b) => b.onclick = close);
       const p = el.querySelector('[data-prev]'); if (p) p.onclick = () => { i--; draw(); };
       const n = el.querySelector('[data-next]'); if (n) n.onclick = () => { i++; draw(); el.querySelector('.a-body').scrollTop = 0; };
@@ -156,7 +157,7 @@
       el.querySelector('[data-x]').focus();
     };
     el.classList.add('on'); document.body.style.overflow = 'hidden'; draw();
-    el.onkeydown = (e) => { if (e.key === 'Escape') close(); };
+    el.onkeydown = (e) => { if (e.key === 'Escape' && !document.documentElement.classList.contains('lb-open')) close(); };
   };
 
   /* ---------- Visitor QR big screen (DEMO placeholder; real pass comes from management via host) ---------- */

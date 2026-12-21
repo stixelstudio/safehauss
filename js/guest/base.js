@@ -199,12 +199,23 @@
       <div class="notice warn" style="margin-top:12px">${icon('wallet')}<div class="small">${t(C.deposit)}</div></div>`);
   };
 
+  /* every photo opens big. Photos inside one .route strip open as a swipeable step-by-step set */
+  GV.bindImgs = (root) => {
+    const item = (b) => ({ src: SH.picPath(b.dataset.img, 1280), cap: b.dataset.cap || '', n: b.dataset.n, bad: b.classList.contains('bad') });
+    root.querySelectorAll('[data-img]').forEach((b) => b.onclick = () => {
+      const grp = b.closest('.route');
+      if (!grp) return SH.lightbox([item(b)], 0);
+      const all = [...grp.querySelectorAll('[data-img]')];
+      SH.lightbox(all.map(item), all.indexOf(b));
+    });
+  };
+
   GV.bindCommon = () => {
     $$('[data-go]').forEach((b) => b.onclick = (e) => { e.preventDefault(); GV.go(b.dataset.go, { step: b.dataset.step }); });
     const items = GV.gallery();
     $$('[data-lb]').forEach((b) => b.onclick = () => { const c = (b.closest('.gal') || {}).dataset?.cat || 'all', list = c === 'all' ? items : items.filter((g) => g.cat === c); SH.lightbox(list, Math.max(0, list.indexOf(items[+b.dataset.lb]))); });
     $$('[data-galcat]').forEach((b) => b.onclick = () => { GV.galCat = b.dataset.galcat; GV.render(false); const t = document.querySelector('.galtabs'); if (t) t.scrollIntoView({ block: 'nearest' }); });
-    $$('[data-img]').forEach((b) => b.onclick = () => SH.lightbox([{ src: SH.picPath(b.dataset.img, 1280), cap: b.dataset.cap || '' }], 0));
+    GV.bindImgs(document);
     $$('[data-copy]').forEach((b) => b.onclick = () => SH.copy(b.dataset.copy));
     $$('[data-pass]').forEach((b) => b.onclick = GV.confirmSheet);
     $$('[data-mydoc]').forEach((b) => b.onclick = () => GV.docSheet(b.dataset.mydoc));

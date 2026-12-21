@@ -111,25 +111,55 @@
   };
   SH.closeSheet = () => { const s = SH.$('#sh-sheet'); if (s && s.classList.contains('on')) { s.classList.remove('on'); SH.$('#sh-scrim').classList.remove('on'); lastFocus && lastFocus.focus && lastFocus.focus(); } };
 
-  /* lightbox */
+  /* lightbox — step-aware: items {src, cap, n?, bad?}. Big photo, step badge, big instruction, big prev/next, swipe, tap to zoom */
   SH.lightbox = (items, i) => {
     let lb = SH.$('#sh-lb');
+    const L = SH.L;
     if (!lb) {
       lb = document.createElement('div'); lb.id = 'sh-lb'; lb.className = 'lightbox'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true');
-      lb.innerHTML = `<button class="icon-btn close" aria-label="Close">${SH.icon('x')}</button><button class="nav prev" aria-label="Previous">${SH.icon('left')}</button><img alt=""><div class="cap"></div><div class="tiny" style="color:#bfae9f;margin-top:4px" data-count></div><button class="nav nxt" aria-label="Next">${SH.icon('right')}</button>`;
+      lb.innerHTML = `<div class="lb-top"><b class="lb-count" data-count aria-live="polite"></b><button class="icon-btn close" aria-label="${L('Close', 'Tutup')}">${SH.icon('x')}</button></div>
+        <div class="lb-stage"><img alt=""></div>
+        <div class="lb-info"><div class="lb-step"><span class="lb-n"></span><p class="cap"></p></div><p class="lb-hint">${L('Swipe left/right · tap photo to zoom', 'Leret kiri/kanan · tekan gambar untuk zum')}</p></div>
+        <div class="lb-dots" aria-hidden="true"></div>
+        <div class="lb-foot"><button class="lb-btn prev">${SH.icon('left', 'sm')}<span>${L('Back', 'Sebelum')}</span></button><button class="lb-btn nxt">${L('Next', 'Seterusnya')}${SH.icon('right', 'sm')}</button></div>`;
       document.body.appendChild(lb);
       lb.querySelector('.close').onclick = SH.closeLightbox;
-      lb.addEventListener('click', (e) => { if (e.target === lb) SH.closeLightbox(); });
+      const stage = lb.querySelector('.lb-stage');
+      stage.addEventListener('click', (e) => {
+        const img = stage.querySelector('img');
+        if (e.target !== img) { if (!stage.classList.contains('zoom')) SH.closeLightbox(); return; }
+        const r = img.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+        stage.classList.toggle('zoom');
+        if (stage.classList.contains('zoom')) requestAnimationFrame(() => { stage.scrollLeft = fx * stage.scrollWidth - stage.clientWidth / 2; stage.scrollTop = fy * stage.scrollHeight - stage.clientHeight / 2; });
+      });
       document.addEventListener('keydown', (e) => { if (!lb.classList.contains('on')) return; if (e.key === 'Escape') SH.closeLightbox(); if (e.key === 'ArrowRight') lb._go(1); if (e.key === 'ArrowLeft') lb._go(-1); });
-      let sx = 0; lb.addEventListener('touchstart', (e) => sx = e.touches[0].clientX, { passive: true }); lb.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) lb._go(dx < 0 ? 1 : -1); });
+      let sx = 0, sy = 0, multi = false;
+      stage.addEventListener('touchstart', (e) => { multi = e.touches.length > 1; sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+      stage.addEventListener('touchend', (e) => { if (multi || stage.classList.contains('zoom')) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) lb._go(dx < 0 ? 1 : -1); });
+      lb.querySelector('.prev').onclick = () => lb._go(-1); lb.querySelector('.nxt').onclick = () => lb._go(1);
     }
     lb._items = items; lb._i = i;
-    lb._go = (d) => { lb._i = (lb._i + d + lb._items.length) % lb._items.length; show(); };
-    const show = () => { const it = lb._items[lb._i]; lb.querySelector('img').src = it.src; lb.querySelector('img').alt = it.cap; lb.querySelector('.cap').textContent = it.cap; lb.querySelector('[data-count]').textContent = `${lb._i + 1} / ${lb._items.length}`; };
-    lb.querySelector('.prev').onclick = () => lb._go(-1); lb.querySelector('.nxt').onclick = () => lb._go(1);
-    show(); lb.classList.add('on'); lb.querySelector('.close').focus();
+    lb._go = (d) => { const j = lb._i + d; if (j < 0 || j >= lb._items.length) return; lb._i = j; show(); };
+    const show = () => {
+      const it = lb._items[lb._i], many = lb._items.length > 1, stepped = it.n != null && it.n !== '';
+      const stage = lb.querySelector('.lb-stage'), img = stage.querySelector('img');
+      stage.classList.remove('zoom'); img.src = it.src; img.alt = it.cap || '';
+      const nEl = lb.querySelector('.lb-n');
+      nEl.hidden = !stepped; nEl.textContent = stepped ? it.n : ''; nEl.className = 'lb-n' + (it.bad ? ' bad' : '');
+      lb.querySelector('.cap').innerHTML = (it.bad ? `<em class="lb-bad">${L('✗ NOT this way', '✗ BUKAN ikut sini')}</em>` : '') + SH.esc(it.cap || '');
+      lb.querySelector('.lb-info').hidden = !it.cap && !stepped;
+      lb.querySelector('[data-count]').textContent = many ? (stepped ? `${L('Photo', 'Gambar')} ${lb._i + 1} ${L('of', 'daripada')} ${lb._items.length}` : `${lb._i + 1} / ${lb._items.length}`) : '';
+      const dots = lb.querySelector('.lb-dots'); dots.hidden = !many || lb._items.length > 14;
+      dots.innerHTML = many ? lb._items.map((x, k) => `<i class="${k === lb._i ? 'on' : ''}${x.bad ? ' bad' : ''}"></i>`).join('') : '';
+      lb.querySelector('.lb-foot').hidden = !many;
+      lb.querySelector('.prev').disabled = lb._i === 0; lb.querySelector('.nxt').disabled = lb._i === lb._items.length - 1;
+      lb.querySelector('.lb-hint').hidden = false;
+      lb.querySelector('.lb-hint').textContent = many ? L('Swipe left/right · tap photo to zoom', 'Leret kiri/kanan · tekan gambar untuk zum') : L('Tap photo to zoom', 'Tekan gambar untuk zum');
+      const nx = lb._items[lb._i + 1]; if (nx) { const pre = new Image(); pre.src = nx.src; }
+    };
+    show(); lb.classList.add('on'); document.documentElement.classList.add('lb-open'); lb.querySelector('.close').focus();
   };
-  SH.closeLightbox = () => { const lb = SH.$('#sh-lb'); if (lb) lb.classList.remove('on'); };
+  SH.closeLightbox = () => { const lb = SH.$('#sh-lb'); if (lb) lb.classList.remove('on'); document.documentElement.classList.remove('lb-open'); };
 
   SH.copy = async (txt) => { try { await navigator.clipboard.writeText(txt); SH.toast(SH.L('Copied', 'Disalin'), 'ok'); } catch (e) { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); SH.toast(SH.L('Copied', 'Disalin'), 'ok'); } };
 
