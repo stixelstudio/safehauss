@@ -36,7 +36,7 @@ SH.PROPS = {
     foodOrder: {
       riderNote: { en: 'Please deliver to the LOADING BAY (RESIDENCE), Level 1 (Visitor parking level). Riders cannot go up — I will come down to collect. Please call/message me when you arrive.', ms: 'Sila hantar ke LOADING BAY (RESIDENCE), Tingkat 1 (aras parking Visitor). Rider tidak boleh naik — saya akan turun ambil. Sila call/mesej bila sampai.' }
     },
-    dropoff: { en: 'Drop-off: Residensi Rimbun guardhouse (Canopy Hills). Tell security you are a SafeHauss guest, Block B.', ms: 'Turun di: pondok guard Residensi Rimbun (Canopy Hills). Maklumkan guard anda tetamu SafeHauss, Blok B.' },
+    dropoff: { en: 'Drop-off: roadside in front of the Residensi Rimbun guardhouse (Canopy Hills), where the red-blue Rapid van stops. Tell security you are a SafeHauss guest, Block B.', ms: 'Turun di: tepi jalan depan pondok guard Residensi Rimbun (Canopy Hills), tempat van Rapid merah-biru berhenti. Maklumkan guard anda tetamu SafeHauss, Blok B.' },
     homeTips: [
       { ic: 'sun', t: { en: 'Aircond', ms: 'Aircond' }, d: { en: 'COOL mode (snowflake). Living 24°C · master 19–21°C. Switch off when you go out.', ms: 'Mod COOL (ikon salji). Ruang tamu 24°C · bilik utama 19–21°C. Matikan bila keluar.' } },
       { ic: 'info', t: { en: 'Room 2 airflow', ms: 'Udara Bilik 2' }, d: { en: 'Room 2 has no aircond — keep its door open for cool air from the living room.', ms: 'Bilik 2 tiada aircond — buka pintu supaya udara sejuk dari ruang tamu masuk.' } },
@@ -144,7 +144,11 @@ SH.PROPS = {
     ],
     checkinSteps: [
       { t: { en: 'Before you leave', ms: 'Sebelum bertolak' }, d: { en: 'Confirm dates with host. Arrive after 3:00 PM unless early check-in is approved. Your host sends the Visitor QR on WhatsApp — keep it ready.', ms: 'Sahkan tarikh dengan host. Tiba selepas 3:00 petang kecuali check-in awal diluluskan. Host akan hantar Visitor QR melalui WhatsApp — sediakan.' } },
-      { t: { en: 'Guardhouse · Visitor lane', ms: 'Pondok guard · lorong Visitor' }, d: { en: 'Arrive at Canopy Hills @ Residensi Rimbun. Enter via the VISITOR lane and show your Visitor QR.', ms: 'Tiba di Canopy Hills @ Residensi Rimbun. Masuk ikut lorong VISITOR dan tunjuk Visitor QR.' }, video: 'wiRI6faw5-A', img: 'assets/guide/kj-visitor-l1.jpg' },
+      { t: { en: 'Guardhouse · Visitor lane', ms: 'Pondok guard · lorong Visitor' }, d: { en: 'Arrive at Canopy Hills @ Residensi Rimbun. At the guardhouse there are two lanes: RIGHT (beside the guard) = VISITOR, LEFT = Resident (card only). Use the RIGHT VISITOR lane and show your Visitor QR.', ms: 'Tiba di Canopy Hills @ Residensi Rimbun. Di pondok guard ada dua lorong: KANAN (sebelah guard) = VISITOR, KIRI = Resident (perlu kad). Guna lorong VISITOR di KANAN dan tunjuk Visitor QR.' }, video: 'wiRI6faw5-A', img: 'assets/guide/kj-visitor-l1.jpg',
+        route: [
+          { n: 'A1', img: 'assets/guide/kj-gh-1-sign.jpg', t: { en: 'Residensi Rimbun entrance', ms: 'Pintu masuk Residensi Rimbun' } },
+          { n: 'A2', img: 'assets/guide/kj-gh-2-visitor.jpg', t: { en: 'RIGHT: VISITOR lane, beside the guard', ms: 'KANAN: lorong VISITOR, sebelah guard' } }
+        ] },
       { t: { en: 'Temporary park · Visitor L1', ms: 'Parking sementara · Visitor T1' }, d: { en: 'The guard will show you the Visitor parking (also at Block B) and the Mail Room. Park there temporarily, only to collect the card. Only use bays marked VISITOR, in the Block B area (the wall and pillar signs show B or A). Skip any VISITOR bay that has a RESERVED sign above it.', ms: 'Guard akan tunjukkan parking Visitor (juga di Blok B) dan Mail Room. Parking di situ sementara, untuk ambil kad sahaja. Guna petak bertanda VISITOR sahaja, di kawasan Blok B (papan di dinding dan tiang tunjuk B atau A). Elak petak VISITOR yang ada papan RESERVED di atasnya.' },
         route: [
           { n: 'V1', img: 'assets/guide/kj-vp-1-ok.jpg', t: { en: 'Park only in bays marked VISITOR', ms: 'Parking hanya di petak bertanda VISITOR' } },
@@ -163,7 +167,10 @@ SH.PROPS = {
         route: [
           { n: 'E', img: 'assets/guide/kj-v-exit.jpg', t: { en: 'Leaving Visitor L1: follow the EXIT signs', ms: 'Keluar Visitor T1: ikut papan EXIT' } }
         ] },
-      { t: { en: 'Resident lane → up to Level 5', ms: 'Lorong Resident → naik ke Tingkat 5' }, d: { en: 'Re-enter via the Resident lane. Hold the card to the reader on the left of the barrier and drive up slowly to Level 5, the top level of the ramp.', ms: 'Masuk semula ikut lorong Resident. Dekatkan kad pada reader di kiri palang dan naik perlahan ke Tingkat 5, iaitu aras paling atas ramp.' }, video: '8t1aZxwLDYQ', img: 'assets/guide/kj-resident-l5.jpg' },
+      { t: { en: 'Resident lane → up to Level 5', ms: 'Lorong Resident → naik ke Tingkat 5' }, d: { en: 'Re-enter via the Resident lane (LEFT lane at the guardhouse). Hold the card to the white card reader (panel on a pole) on the left of the barrier and drive up slowly to Level 5, the top level of the ramp.', ms: 'Masuk semula ikut lorong Resident (lorong KIRI di pondok guard). Dekatkan kad pada reader kad (panel putih di tiang) di kiri palang dan naik perlahan ke Tingkat 5, iaitu aras paling atas ramp.' }, video: '8t1aZxwLDYQ', img: 'assets/guide/kj-resident-l5.jpg',
+        route: [
+          { n: 'A3', img: 'assets/guide/kj-gh-3-resident.jpg', t: { en: 'LEFT: Resident lane — white card reader', ms: 'KIRI: lorong Resident — reader kad putih' } }
+        ] },
       { t: { en: 'Find your bay · Level 5 Block B', ms: 'Cari lot anda · Tingkat 5 Blok B' }, d: { en: 'You arrive at Block A. See the L5 sign → turn LEFT → follow the EXIT arrow LEFT → go straight past pillar 5A to the end → turn LEFT, then LEFT again. Your bay is on the LEFT at the first green pillar, just before pillar 5B (if you reach 5B, you have gone a little too far). Swipe the photos in order. The bay should be free; if a vehicle is in it, do not use another bay. WhatsApp your host.', ms: 'Anda tiba di Blok A. Nampak papan L5 → belok KIRI → ikut anak panah EXIT ke KIRI → terus lurus melepasi tiang 5A sampai hujung → belok KIRI, kemudian KIRI sekali lagi. Lot anda di sebelah KIRI pada tiang hijau pertama, sebelum tiang 5B (kalau dah sampai 5B, anda terlajak sedikit). Leret gambar ikut nombor. Lot sepatutnya kosong; jika ada kenderaan lain, jangan guna lot lain. WhatsApp host.' },
         route: [
           { img: 'assets/guide/kj-l5-1-sign.jpg', t: { en: 'L5 sign → turn LEFT', ms: 'Papan L5 → belok KIRI' } },
@@ -250,7 +257,12 @@ SH.PROPS = {
     },
     lockTip: { en: 'Leaving or locking the door? Simply lift the door handle UP — the safety lock engages automatically.', ms: 'Nak keluar atau kunci rumah? Tarik pemegang pintu ke ATAS sahaja — kunci keselamatan akan aktif terus.' },
     ehailingSteps: [
-      { t: { en: 'Drop-off at the guardhouse', ms: 'Turun di pondok guard' }, d: { en: 'Ask the driver for Residensi Rimbun, Canopy Hills. Get off at the guardhouse and tell security you are a SafeHauss guest (Block B).', ms: 'Minta pemandu ke Residensi Rimbun, Canopy Hills. Turun di pondok guard dan maklumkan anda tetamu SafeHauss (Blok B).' }, video: 'Sj_1OgEiPt8' },
+      { t: { en: 'Drop-off at the guardhouse', ms: 'Turun di pondok guard' }, d: { en: 'Ask the driver for Residensi Rimbun, Canopy Hills. Grab stops at the roadside in front of the guardhouse — the spot where the red-blue Rapid van stops. Walk to the guardhouse and tell security you are a SafeHauss guest (Block B).', ms: 'Minta pemandu ke Residensi Rimbun, Canopy Hills. Grab berhenti di tepi jalan depan pondok guard — tempat van Rapid merah-biru berhenti. Jalan ke pondok guard dan maklumkan anda tetamu SafeHauss (Blok B).' }, video: 'Sj_1OgEiPt8',
+        route: [
+          { n: 'D1', img: 'assets/guide/kj-gh-4-grab.jpg', t: { en: 'Grab zone (red): where the Rapid van stops', ms: 'Zon Grab (merah): tempat van Rapid berhenti' } },
+          { n: 'D2', img: 'assets/guide/kj-gh-5-guardhouse.jpg', t: { en: 'Grab zone in front of the guardhouse', ms: 'Zon Grab depan pondok guard' } },
+          { n: 'A1', img: 'assets/guide/kj-gh-1-sign.jpg', t: { en: 'Residensi Rimbun entrance', ms: 'Pintu masuk Residensi Rimbun' } }
+        ] },
       { t: { en: 'Walk to Block B, Level 1', ms: 'Jalan ke Blok B, Tingkat 1' }, d: { en: 'The guard will show you the way to the Block B Mail Room on Level 1, beside the Visitor parking.', ms: 'Guard akan tunjukkan jalan ke Mail Room Blok B di Tingkat 1, sebelah parking Visitor.' } },
       { t: { en: 'Mail Room Block B', ms: 'Mail Room Blok B' }, d: { en: 'Walk in and go LEFT. Your mailbox is the only one with a black digital keypad. PIN slowly → OK → turn LEFT to open → take the access card → turn RIGHT to relock.', ms: 'Masuk dan pergi ke KIRI. Mailbox anda satu-satunya yang berkunci digital hitam. PIN perlahan → OK → pusing KIRI untuk buka → ambil kad akses → pusing KANAN untuk kunci semula.' },
         route: [
