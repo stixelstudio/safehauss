@@ -79,11 +79,13 @@
   /* ---------- gallery ---------- */
   GV.GCATS = [['all', 'All', 'Semua'], ['unit', 'Unit', 'Unit'], ['fac', 'Facilities', 'Kemudahan'], ['bld', 'Building', 'Bangunan'], ['near', 'Nearby', 'Berdekatan']];
   GV.gallery = () => GV.P().gallery.filter((g) => GV.B.prop !== 'kk' || GV.B.unit === 'entire' || g[3] === 'all' || g[3] === GV.B.unit)
-    .map((g) => ({ path: SH.photo(g[0]), src: SH.picPath(SH.photo(g[0]), 1280), cap: L(g[1], g[2]), cat: g[4] || 'unit' }));
+    .map((g) => ({ file: g[0], path: SH.photo(g[0]), src: SH.picPath(SH.photo(g[0]), 1280), cap: L(g[1], g[2]), cat: g[4] || 'unit' }));
   /* limit → first N photos (Home). chips → category tabs (House). data-lb always indexes the full list, so the lightbox can swipe through every photo */
   GV.galleryHTML = (limit, big, chips) => {
     const items = GV.gallery(), cat = chips ? (GV.galCat || 'all') : 'all';
-    const shown = items.map((g, i) => ({ g, i })).filter((x) => cat === 'all' || x.g.cat === cat).slice(0, limit || items.length);
+    const pick = !chips && limit && GV.P().galleryHome, all = items.map((g, i) => ({ g, i }));
+    const shown = pick ? pick.map((f) => all.find((x) => x.g.file === f)).filter(Boolean).slice(0, limit)
+      : all.filter((x) => cat === 'all' || x.g.cat === cat).slice(0, limit || items.length);
     const tabs = chips ? `<div class="row wrapf galtabs" role="group" aria-label="${L('Photo categories', 'Kategori gambar')}">${GV.GCATS.filter((c) => c[0] === 'all' || items.some((g) => g.cat === c[0])).map((c) => `<button type="button" class="galtab${c[0] === cat ? ' on' : ''}" data-galcat="${c[0]}" aria-pressed="${c[0] === cat}">${L(c[1], c[2])} <span>${c[0] === 'all' ? items.length : items.filter((g) => g.cat === c[0]).length}</span></button>`).join('')}</div>` : '';
     return `${tabs}<div class="gal ${big ? 'big' : ''}" data-cat="${cat}">${shown.map(({ g, i }) => `<button type="button" data-lb="${i}" aria-label="${esc(g.cap)}">${SH.pic(g.path, { alt: g.cap, sizes: '33vw' })}</button>`).join('')}</div>`;
   };
