@@ -311,11 +311,46 @@ SH.PROPS = {
       { en: 'Lock the door (lift the handle up) and keep the access card with you.', ms: 'Kunci pintu (tarik pemegang ke atas) dan simpan kad akses bersama.' }
     ],
     checkoutRoute: [
-      { en: 'Take your car from Resident Parking Level 5 (from the lift lobby: press DOOR EXIT, then pull the door).', ms: 'Ambil kereta di Resident Parking Tingkat 5 (dari lobi lif: tekan DOOR EXIT, kemudian tarik pintu).' },
-      { en: 'Drive down and park temporarily at Visitor Level 1. Do NOT return the card while the car is still at L5.', ms: 'Turun dan parking sementara di Visitor Tingkat 1. JANGAN pulangkan kad semasa kereta masih di T5.' },
-      { en: 'Walk to Block B Mail Room and return the card to your mailbox.', ms: 'Jalan ke Mail Room Blok B dan pulangkan kad ke mailbox anda.' },
-      { en: 'Close the mailbox and take a photo as proof.', ms: 'Tutup mailbox dan ambil gambar sebagai bukti.' },
-      { en: 'Return to your car and follow the EXIT signs to the Visitor gate — the guard opens the barrier manually.', ms: 'Kembali ke kereta dan ikut papan EXIT ke gate Visitor — guard akan buka palang secara manual.' }
+      { en: 'Car at Resident Parking Level 5? Drive down FIRST, before returning the card — without the card you cannot get back up. (Have a second car at Visitor Level 1? That driver can return the card directly; the L5 steps are not needed.)', ms: 'Kereta di Resident Parking Tingkat 5? Turun dengan kereta DULU, sebelum pulangkan kad — tanpa kad anda tidak boleh naik semula. (Ada kereta kedua di Visitor Tingkat 1? Pemandu itu boleh terus pulangkan kad; langkah T5 tidak perlu.)' },
+      { en: 'Leave YOUR BAY, turn LEFT and go straight following the EXIT signs. Turn RIGHT, then RIGHT again, then LEFT at the ← EXIT sign.', ms: 'Keluar dari LOT ANDA, belok KIRI dan lurus ikut papan EXIT. Belok KANAN, kemudian KANAN lagi, kemudian KIRI di papan ← EXIT.',
+        route: [
+          { n: 'K1', img: 'assets/guide/kj-co-1-exit.jpg', t: { en: 'Leave YOUR BAY: LEFT, follow the EXIT signs', ms: 'Keluar LOT ANDA: KIRI, ikut papan EXIT' } },
+          { n: 'K2', img: 'assets/guide/kj-co-2-right.jpg', t: { en: 'Turn RIGHT, then RIGHT again', ms: 'Belok KANAN, kemudian KANAN lagi' } },
+          { n: 'K3', img: 'assets/guide/kj-co-3-left.jpg', t: { en: '← EXIT sign: turn LEFT', ms: 'Papan ← EXIT: belok KIRI' } }
+        ] },
+      { en: 'You will see the down ramp marked L4. The ramp is NARROW — drive slowly and keep clear of the walls. Go all the way down.', ms: 'Anda akan nampak ramp turun bertanda L4. Ramp ini SEMPIT — pandu perlahan dan jaga kereta jangan bergesel dinding. Turun terus sampai ke bawah.',
+        route: [
+          { n: 'K4', img: 'assets/guide/kj-co-4-ramp.jpg', t: { en: 'L4 down ramp: NARROW, drive slowly', ms: 'Ramp turun L4: SEMPIT, pandu perlahan' } },
+          { n: 'K5', img: 'assets/guide/kj-co-5-down.jpg', t: { en: 'Keep going down to the bottom', ms: 'Turun terus sampai ke bawah' } }
+        ] },
+      { en: 'At the bottom (L2) follow the road arrow into the open-air car park and park in any empty VISITOR bay. This car park is only for a short stop at checkout.', ms: 'Di hujung ramp (L2) ikut anak panah di jalan ke parking terbuka dan parking di mana-mana petak VISITOR yang kosong. Parking ini khas untuk berhenti sekejap semasa checkout.',
+        route: [
+          { n: 'K6', img: 'assets/guide/kj-co-6-l2.jpg', t: { en: 'Bottom of the ramp (L2): follow the arrow', ms: 'Hujung ramp (L2): ikut anak panah' } },
+          { n: 'K7', img: 'assets/guide/kj-co-7-open.jpg', t: { en: 'Straight on to the open-air car park', ms: 'Terus ke parking terbuka' } },
+          { n: 'K8', img: 'assets/guide/kj-co-8-park.jpg', t: { en: 'Park in an empty VISITOR bay', ms: 'Parking di petak VISITOR yang kosong' } },
+          { n: 'K9', img: 'assets/guide/kj-co-9-overview.jpg', t: { en: 'Open-air car park · checkout stop only', ms: 'Parking terbuka · khas berhenti checkout' } }
+        ] },
+      { en: 'Walk to the stairs right in front of the visitor bays and go down. At the bottom turn RIGHT and walk straight — you will pass the automatic mailbox. Keep going and turn LEFT into Mail Room Block B.', ms: 'Jalan ke tangga betul-betul di depan petak visitor dan turun. Di bawah belok KANAN dan jalan lurus — anda akan lalu mailbox automatik. Terus, kemudian belok KIRI ke Mail Room Blok B.',
+        route: [
+          { n: 'J1', img: 'assets/guide/kj-co-w1-stairs.jpg', t: { en: 'Stairs down, in front of the visitor bays', ms: 'Tangga turun, depan petak visitor' } },
+          { n: 'J2', img: 'assets/guide/kj-co-w2-down.jpg', t: { en: 'Go down the stairs', ms: 'Turun tangga' } },
+          { n: 'J3', img: 'assets/guide/kj-co-w3-bottom.jpg', t: { en: 'All the way down', ms: 'Turun sampai bawah' } },
+          { n: 'J4', img: 'assets/guide/kj-co-w4-right.jpg', t: { en: 'At the bottom: turn RIGHT', ms: 'Di bawah: belok KANAN' } },
+          { n: 'J5', img: 'assets/guide/kj-co-w5-straight.jpg', t: { en: 'Walk straight', ms: 'Jalan TERUS' } },
+          { n: 'J6', img: 'assets/guide/kj-co-w6-mail.jpg', t: { en: 'Straight on, then LEFT to Mail Room Block B', ms: 'Terus, kemudian KIRI ke Mail Room Blok B' } }
+        ] },
+      { en: 'Open your mailbox with the PIN (shown in Access once approved). Put the card and ALL keys inside neatly, record a short video or take a photo as proof, then close it.', ms: 'Buka mailbox anda dengan PIN (dipaparkan dalam Akses selepas lulus). Letak kad dan SEMUA kunci dengan elok, rakam video pendek atau ambil gambar sebagai bukti, kemudian tutup.',
+        route: [
+          { n: 'M1', img: 'assets/guide/kj-mr-1-entrance.jpg', t: { en: 'Mail Room Block B entrance (by the Visitor bays)', ms: 'Pintu masuk Mail Room Blok B (sebelah parking Visitor)' } },
+          { n: 'M2', img: 'assets/guide/kj-mr-2-sign.jpg', t: { en: 'Sign: “Mail Room Block B”', ms: 'Papan “Mail Room Block B”' } },
+          { n: 'M3', img: 'assets/guide/kj-mr-3-inside.jpg', t: { en: 'Walk in → go LEFT', ms: 'Masuk → pergi ke KIRI' } },
+          { n: 'M4', img: 'assets/guide/kj-mr-4-row.jpg', t: { en: 'Find the only mailbox with a black digital keypad', ms: 'Cari satu-satunya mailbox berkunci digital hitam' } },
+          { n: 'M5', img: 'assets/guide/kj-mr-5-box.jpg', t: { en: 'Your mailbox: label shown in Access once approved', ms: 'Mailbox anda: label dipaparkan dalam Akses selepas lulus' } }
+        ] },
+      { en: 'Walk back to your car. Re-enter the building by the ramp next to the LOADING BAY (RESIDENCE) sign, follow the EXIT signs to Visitor parking and the gate — the guard opens the barrier manually.', ms: 'Kembali ke kereta. Masuk semula ke bangunan ikut ramp sebelah papan LOADING BAY (RESIDENCE), ikut papan EXIT ke parking Visitor dan ke gate — guard akan buka palang secara manual.',
+        route: [
+          { n: 'X1', img: 'assets/guide/kj-co-x1-reenter.jpg', t: { en: 'Re-enter by the ramp next to LOADING BAY (RESIDENCE)', ms: 'Masuk semula ikut ramp sebelah LOADING BAY (RESIDENCE)' } }
+        ] }
     ],
     videos: [
       { id: 'wiRI6faw5-A', no: '01', g: 'arrive', mode: 'car', t: { en: 'Self check-in by car', ms: 'Check-in kereta sendiri' } },

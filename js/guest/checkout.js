@@ -22,7 +22,7 @@
     const B = GV.B, P = GV.P(), m = GV.mode(), T = SH.times(B);
     const vids = P.videos.filter((v) => v.g === 'checkout' && (v.mode === 'all' || v.mode === m));
     const route = B.prop === 'kj' && m === 'ehailing'
-      ? [{ en: 'Take the lift down to Level 1. To leave the lobby, press the white DOOR EXIT button, then pull the door.', ms: 'Turun lif ke Tingkat 1. Untuk keluar dari lobi, tekan butang putih DOOR EXIT, kemudian tarik pintu.' }, { en: 'Walk to Mail Room Block B and return the card to your mailbox.', ms: 'Jalan ke Mail Room Blok B dan pulangkan kad ke mailbox.' }, { en: 'Turn RIGHT to relock, then take a photo as proof.', ms: 'Pusing KANAN untuk kunci semula, kemudian ambil gambar sebagai bukti.' }, { en: 'Wait for your Grab at the roadside in front of the guardhouse, where the red-blue Rapid van stops.', ms: 'Tunggu Grab di tepi jalan depan pondok guard, tempat van Rapid merah-biru berhenti.' }]
+      ? [{ en: 'Take the lift down to Level 1. To leave the lobby, press the white DOOR EXIT button, then pull the door.', ms: 'Turun lif ke Tingkat 1. Untuk keluar dari lobi, tekan butang putih DOOR EXIT, kemudian tarik pintu.' }, { en: 'Walk to Mail Room Block B and return the card to your mailbox.', ms: 'Jalan ke Mail Room Blok B dan pulangkan kad ke mailbox.', route: (GV.P().checkoutRoute[5] || {}).route }, { en: 'Turn RIGHT to relock, then take a photo as proof.', ms: 'Pusing KANAN untuk kunci semula, kemudian ambil gambar sebagai bukti.' }, { en: 'Wait for your Grab at the roadside in front of the guardhouse, where the red-blue Rapid van stops.', ms: 'Tunggu Grab di tepi jalan depan pondok guard, tempat van Rapid merah-biru berhenti.' }]
       : P.checkoutRoute;
     return `<div class="section"><section class="card tint blush deco fade-in">
         <div class="eyebrow">${L('Checkout day', 'Hari checkout')} · ${SH.fmtDate(B.checkOut)}</div>
@@ -33,7 +33,7 @@
         `<div class="stack">${P.checkoutBefore.map((x, i) => `<label class="check"><input type="checkbox" data-cl="${i}"><span class="small">${t(x)}</span></label>`).join('')}</div>`)}</div>
       <div class="section">${GV.card(GV.h('key', L('2 · Return the card & keys', '2 · Pulangkan kad & kunci')),
         `<div class="seg" role="group" style="margin-bottom:12px"><button type="button" data-mode="car" aria-pressed="${m === 'car'}">${icon('car', 'sm')}${L('By car', 'Kereta')}</button><button type="button" data-mode="ehailing" aria-pressed="${m === 'ehailing'}">${icon('taxi', 'sm')}Grab</button></div>
-        <ol class="steps-v">${route.map((r) => `<li><span class="n"></span><span class="small">${t(r)}</span></li>`).join('')}</ol>
+        <ol class="steps-v">${route.map((r) => `<li><span class="n"></span><div style="min-width:0;flex:1"><span class="small">${t(r)}</span>${r.route ? GV.routeStrip(r.route) : ''}</div></li>`).join('')}</ol>
         ${vids.length ? `<div style="margin-top:10px">${vids.map((v) => SH.vrow(v)).join('')}</div>` : ''}`)}</div>
       <div class="section">${GV.card(GV.h('camera', L('3 · Key-return photo', '3 · Gambar pemulangan kunci')),
         `<div class="drop big" id="keyDrop" tabindex="0" role="button"><input type="file" accept="image/*" capture="environment"><div class="ico">${icon('camera', 'xl')}</div><strong>${L('Take / choose a photo', 'Ambil / pilih gambar')}</strong><span class="small muted">${GV.live ? L('Card & keys inside the mailbox', 'Kad & kunci dalam mailbox') : L('Card & keys inside the mailbox · preview only', 'Kad & kunci dalam mailbox · pratonton sahaja')}</span></div>
