@@ -1,7 +1,7 @@
 /* SafeHauss Journey V7 — offline cache for the guest guide (DEMO).
    Caches only public, non-secret files so the guide still opens with weak signal
    in the car park or lift lobby. HTML is network-first; assets are cache-first. */
-const CACHE = 'sh7-v23';
+const CACHE = 'sh7-v24';
 const PRECACHE = [
   './',
   'index.html',

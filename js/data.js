@@ -155,10 +155,14 @@ SH.PROPS = {
       { t: { en: 'Lift lobby door', ms: 'Pintu lobi lif' }, d: { en: 'The door right in front of your bay is the FIRE door — do not enter, its lift does not work. Cross to the opposite side: the grey door marked KELUAR with a card reader on its LEFT. Tap the access card: it beeps (no green light), then push the door inwards into the Level 5 lift lobby.', ms: 'Pintu betul-betul di depan lot ialah pintu BOMBA — jangan masuk, lifnya tidak berfungsi. Pergi ke seberang: pintu kelabu bertanda KELUAR dengan reader kad di KIRI pintu. Tap kad akses: ia berbunyi beep (tiada lampu hijau), kemudian tolak pintu ke dalam ke lobi lif Tingkat 5.' },
         route: [
           { n: 10, img: 'assets/guide/kj-l5-10-door.jpg', t: { en: 'CORRECT door: across the aisle, reader on its left', ms: 'Pintu BETUL: di seberang, ada reader di kiri' } },
-          { n: 11, img: 'assets/guide/kj-l5-11-reader.jpg', t: { en: 'Tap card → beep → push the door', ms: 'Tap kad → bunyi beep → tolak pintu' } },
+          { n: 11, img: 'assets/guide/kj-l5-11-reader.jpg', t: { en: 'Tap card on the reader → beep → push the door', ms: 'Tap kad pada reader → bunyi beep → tolak pintu' } },
           { n: 12, img: 'assets/guide/kj-l5-12-lobby.jpg', t: { en: 'L5 lift lobby: use a normal lift, not the Fire Lift', ms: 'Lobi lif T5: naik lif biasa, elak Lif Bomba' } }
         ] },
-      { t: { en: 'Lift to Level 8', ms: 'Lif ke Tingkat 8' }, d: { en: 'Use a normal lift, not the Fire Lift (LIF BOMBA, used for rubbish and moving). Inside the lift, tap the card, then press 8. Going back to your car: tap the card in the lift and press 5. Extra car in Visitor parking? Going down to Level 1 needs no tap.', ms: 'Naik lif biasa, elak LIF BOMBA (untuk sampah dan pindah rumah). Dalam lif, tap kad dahulu kemudian tekan 8. Balik ke kereta: tap kad dalam lif dan tekan 5. Kereta tambahan di parking Visitor? Turun ke Tingkat 1 tidak perlu tap.' } },
+      { t: { en: 'Lift to Level 8', ms: 'Lif ke Tingkat 8' }, d: { en: 'Use a normal lift, not the Fire Lift (LIF BOMBA, used for rubbish and moving). Inside the lift, tap the card at the slot below the buttons, then press 8. Going back to your car: tap the card in the lift and press 5. Extra car in Visitor parking? Going down to Level 1 needs no tap.', ms: 'Naik lif biasa, elak LIF BOMBA (untuk sampah dan pindah rumah). Dalam lif, tap kad di slot bawah butang dahulu, kemudian tekan 8. Balik ke kereta: tap kad dalam lif dan tekan 5. Kereta tambahan di parking Visitor? Turun ke Tingkat 1 tidak perlu tap.' },
+        route: [
+          { n: 13, img: 'assets/guide/kj-l5-13-lift-tap.jpg', t: { en: 'In the lift: tap the card at the slot below the buttons', ms: 'Dalam lif: tap kad di slot bawah butang' } },
+          { n: 14, img: 'assets/guide/kj-l5-14-lift-8.jpg', t: { en: 'Then press 8 — it lights up orange', ms: 'Kemudian tekan 8 → lampu oren menyala' } }
+        ] },
       { t: { en: 'Smart door', ms: 'Pintu pintar' }, d: { en: 'Press the BELL icon first → wait for the digits to light up → enter your door PIN followed by #.', ms: 'Tekan ikon LOCENG dahulu → tunggu nombor digital menyala → masukkan PIN pintu diikuti #.' }, secret: ['unit_number', 'door_pin'] }
     ],
     homeGuide: [
