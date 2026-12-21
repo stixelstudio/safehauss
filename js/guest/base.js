@@ -179,7 +179,10 @@
   GV.bindJump = () => $$('[data-jump]').forEach((a) => a.onclick = (e) => { e.preventDefault(); const t = document.getElementById(a.dataset.jump); if (!t) return; const d = t.querySelector('details'); if (d) d.open = true; t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   /* house-care guide (Kajang 2): what to do, with labelled example photos */
   const thumbs = (arr, cap) => `<div class="care-pics">${arr.map((p) => `<button type="button" data-img="${p}" data-cap="${esc(cap)}" aria-label="${L('Enlarge photo', 'Besarkan gambar')}: ${esc(cap)}">${SH.pic(p, { alt: cap, sizes: '160px' })}</button>`).join('')}</div>`;
+  /* full infographic (not cropped), tap to enlarge */
+  GV.igHTML = (src, cap) => `<button type="button" class="ig" data-img="${src}" data-cap="${esc(cap || '')}">${SH.pic(src, { alt: cap || '', style: 'width:100%;height:auto;display:block' })}<span>${icon('image', 'sm')}${L('Infographic · tap to enlarge', 'Infografik · tekan untuk besarkan')}</span></button>`;
   GV.photoList = (items) => `<ol class="care">${items.map((x) => { const v = x.video ? SH.video(GV.B.prop, x.video) : null; return `<li><span class="ico-bubble sage">${icon(x.ic)}</span><div style="min-width:0;flex:1"><b>${t(x.t)}</b><p class="small">${t(x.d)}</p>
+        ${x.ig ? GV.igHTML(x.ig, t(x.t)) : ''}
         ${x.img ? thumbs(x.img, t(x.t)) : ''}
         ${v ? `<a class="btn soft sm" style="margin-top:8px" href="${SH.ytUrl(v)}" target="_blank" rel="noopener">${icon('youtube', 'sm')}${L('Video', 'Video')}: ${esc(t(v.t))}</a>` : ''}
         ${x.report ? `<a class="btn sage sm" style="margin-top:8px" href="${GV.wa(L('Hi, I need to report something in the home (photo attached):', 'Hai, saya nak maklumkan sesuatu dalam rumah (gambar dilampirkan):'))}" target="_blank" rel="noopener">${SH.waIcon('sm')}${L('Report to host', 'Maklum kepada host')}</a>` : ''}</div></li>`; }).join('')}</ol>`;

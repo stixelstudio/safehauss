@@ -9,7 +9,7 @@
     const bv = P.videos.filter((v) => v.g === 'co-before');
     if (B.prop !== 'kj') return bv.length ? `<div style="margin-bottom:12px">${bv.map((v) => SH.vrow(v)).join('')}</div>` : '';
     return `<div class="notice warn" style="margin-bottom:12px">${icon('trash')}<div class="small"><b>${L('Wet & food waste must go out', 'Sampah basah & sisa makanan WAJIB dibuang')}</b>${L('Tie it up and take it to the Refuse Room next to the unit (middle door of three). Left inside, it brings cockroaches and ants for the next guest.', 'Ikat dan bawa ke Refuse Room sebelah rumah (pintu tengah dari tiga). Kalau ditinggal, lipas dan semut akan datang untuk tetamu seterusnya.')}</div></div>
-      ${GV.routeStrip([{ n: 'R4', img: 'assets/guide/kj-l8-4-refuse.jpg', t: { en: 'Refuse Room: on your way to the lift', ms: 'Refuse Room: dalam laluan ke lif' } }, { n: 'B', img: 'assets/guide/kj-refuse-room.jpg', t: { en: 'Middle door of three', ms: 'Pintu tengah dari tiga' } }])}
+      ${GV.igHTML('assets/guide/kj-ig-refuse.jpg', L('Refuse Room guide', 'Panduan Refuse Room'))}
       ${bv.length ? `<div style="margin-bottom:12px">${bv.map((v) => SH.vrow(v)).join('')}</div>` : ''}`;
   }
 
@@ -37,9 +37,9 @@
         { en: 'Same steps and the same walking route as in the Grab checkout video below. The only rule: return the access card to the mailbox FIRST, then leave.', ms: 'Langkah dan laluan sama seperti dalam video checkout Grab di bawah. Cuma satu peraturan: pulangkan kad akses ke mailbox DAHULU, baru keluar.' },
         { en: 'Take a normal lift down to Level 1 (no tap needed). Leave the lobby with the white DOOR EXIT button, then PULL the door.', ms: 'Naik lif biasa turun ke Tingkat 1 (tak perlu tap). Keluar lobi dengan butang putih DOOR EXIT, kemudian TARIK pintu.',
           route: [{ n: 'G1', img: 'assets/guide/kj-l1-3-lobby.jpg', t: { en: 'L1 lift lobby', ms: 'Lobi lif T1' } }, { n: 'K', img: 'assets/guide/kj-exit-button.jpg', t: { en: 'White DOOR EXIT → PULL (not the blue button)', ms: 'Butang putih DOOR EXIT → TARIK (bukan biru)' } }] },
-        { en: 'Walk to Mail Room Block B (beside the Visitor parking). Open your mailbox with the PIN (shown in Access), put the card and ALL keys inside.', ms: 'Jalan ke Mail Room Blok B (sebelah parking Visitor). Buka mailbox dengan PIN (dalam Akses), masukkan kad dan SEMUA kunci.', route: (GV.P().checkoutRoute[5] || {}).route },
+        { en: 'Walk to Mail Room Block B (beside the Visitor parking). Open your mailbox with the PIN (shown in Access), put the card and ALL keys inside.', ms: 'Jalan ke Mail Room Blok B (sebelah parking Visitor). Buka mailbox dengan PIN (dalam Akses), masukkan kad dan SEMUA kunci.', ig: 'assets/guide/kj-ig-mailbox.jpg', route: (GV.P().checkoutRoute[5] || {}).route },
         { en: 'Turn RIGHT to relock, then take a photo (or short video) as proof — upload it in step 3.', ms: 'Pusing KANAN untuk kunci semula, kemudian ambil gambar (atau video pendek) sebagai bukti — muat naik di langkah 3.' },
-        { en: 'Book your Grab only now. Walk out to the guardhouse — the same way you came in at check-in — and wait at the roadside in front of it, where the red-blue Rapid van stops.', ms: 'Baru tempah Grab sekarang. Jalan keluar ke pondok guard — laluan sama macam masa check-in — dan tunggu di tepi jalan depannya, tempat van Rapid merah-biru berhenti.',
+        { ig: 'assets/guide/kj-ig-grab.jpg', en: 'Book your Grab only now. Walk out to the guardhouse — the same way you came in at check-in — and wait at the roadside in front of it, where the red-blue Rapid van stops.', ms: 'Baru tempah Grab sekarang. Jalan keluar ke pondok guard — laluan sama macam masa check-in — dan tunggu di tepi jalan depannya, tempat van Rapid merah-biru berhenti.',
           route: [{ n: 'D2', img: 'assets/guide/kj-gh-5-guardhouse.jpg', t: { en: 'Grab zone in front of the guardhouse', ms: 'Zon Grab depan pondok guard' } }, { n: 'D1', img: 'assets/guide/kj-gh-4-grab.jpg', t: { en: 'Pickup spot: where the Rapid van stops', ms: 'Tempat pickup: hentian van Rapid' } }] }
       ]
       : P.checkoutRoute;
@@ -52,7 +52,7 @@
         `${binNote()}<div class="stack">${P.checkoutBefore.map((x, i) => `<label class="check"><input type="checkbox" data-cl="${i}"><span class="small">${t(x)}</span></label>`).join('')}</div>`)}</div>
       <div class="section">${GV.card(GV.h('key', L('2 · Return the card & keys', '2 · Pulangkan kad & kunci')),
         `<div class="seg" role="group" style="margin-bottom:12px"><button type="button" data-mode="car" aria-pressed="${m === 'car'}">${icon('car', 'sm')}${L('By car', 'Kereta')}</button><button type="button" data-mode="ehailing" aria-pressed="${m === 'ehailing'}">${icon('taxi', 'sm')}Grab</button></div>
-        <ol class="steps-v">${route.map((r) => `<li><span class="n"></span><div style="min-width:0;flex:1"><span class="small">${t(r)}</span>${r.route ? GV.routeStrip(r.route) : ''}</div></li>`).join('')}</ol>
+        <ol class="steps-v">${route.map((r) => `<li><span class="n"></span><div style="min-width:0;flex:1"><span class="small">${t(r)}</span>${r.ig ? GV.igHTML(r.ig, t(r)) : ''}${r.route ? GV.routeStrip(r.route) : ''}</div></li>`).join('')}</ol>
         ${vids.length ? `<div style="margin-top:10px">${vids.map((v) => SH.vrow(v)).join('')}</div>` : ''}`)}</div>
       <div class="section">${GV.card(GV.h('camera', L('3 · Key-return photo', '3 · Gambar pemulangan kunci')),
         `<div class="drop big" id="keyDrop" tabindex="0" role="button"><input type="file" accept="image/*" capture="environment"><div class="ico">${icon('camera', 'xl')}</div><strong>${L('Take / choose a photo', 'Ambil / pilih gambar')}</strong><span class="small muted">${GV.live ? L('Card & keys inside the mailbox', 'Kad & kunci dalam mailbox') : L('Card & keys inside the mailbox · preview only', 'Kad & kunci dalam mailbox · pratonton sahaja')}</span></div>

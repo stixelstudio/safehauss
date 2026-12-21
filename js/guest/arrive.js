@@ -47,7 +47,7 @@
       const v = s.video ? SH.video(GV.B.prop, s.video) : null, ok = done.includes(i);
       return `<li class="${ok ? 'ok' : ''}"><details ${i === next || (appr && s.secret && !ok) ? 'open' : ''}><summary><span class="n">${ok ? icon('check', 'sm') : i + 1}</span><b>${t(s.t)}</b>${icon('chevron', 'sm')}</summary><div class="stp-b"><p class="small" style="color:var(--ink-2)">${t(s.d)}</p>
         ${s.card ? GV.cardPick() : ''}
-        ${s.route ? GV.routeStrip(s.route) : ''}
+        ${s.ig ? GV.igHTML(s.ig, t(s.t)) : ''}${s.route ? GV.routeStrip(s.route) : ''}
         ${s.img ? `<button type="button" data-img="${s.img}" data-cap="${esc(t(s.t))}" style="border:0;padding:0;margin-top:8px;border-radius:14px;overflow:hidden;width:100%;max-width:280px;cursor:zoom-in;display:block">${SH.pic(s.img, { alt: t(s.t), sizes: '280px', style: 'aspect-ratio:4/3;object-fit:cover;width:100%' })}</button>` : ''}
         ${v ? `<a class="btn soft sm" style="margin-top:8px" href="${SH.ytUrl(v)}" target="_blank" rel="noopener">${icon('youtube', 'sm')}${L('Video', 'Video')}: ${esc(t(v.t))}</a>` : ''}
         ${s.secret ? `<div style="margin-top:8px">${GV.secretBox(s.secret)}</div>` : ''}
@@ -133,7 +133,7 @@
           ${s.img || s.route ? `<div class="a-img">${SH.pic(s.img || s.route[0].img, { alt: t(s.t), style: 'width:100%;height:100%;object-fit:cover' })}</div>` : `<div class="a-img ph">${icon(i === steps.length - 1 ? 'door' : 'map', 'xl')}</div>`}
           <div class="eyebrow">${L('Step', 'Langkah')} ${i + 1}</div><h2>${t(s.t)}</h2><p class="d">${t(s.d)}</p>
           ${s.card ? GV.cardPick() : ''}
-          ${s.route ? GV.routeStrip(s.route) : ''}
+          ${s.ig ? GV.igHTML(s.ig, t(s.t)) : ''}${s.route ? GV.routeStrip(s.route) : ''}
           ${v ? `<div style="margin-top:14px">${SH.vrow(v)}</div>` : ''}
           ${s.secret ? `<div style="margin-top:14px">${GV.secretBox(s.secret)}</div>` : ''}
           ${!approved ? `<div class="notice warn" style="margin-top:14px">${icon('info')}<div class="small">${L('Preview mode — private codes appear only after access is approved.', 'Mod pratonton — kod peribadi hanya selepas akses diluluskan.')}</div></div>` : ''}
