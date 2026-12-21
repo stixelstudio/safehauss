@@ -178,14 +178,16 @@
 
   GV.bindJump = () => $$('[data-jump]').forEach((a) => a.onclick = (e) => { e.preventDefault(); const t = document.getElementById(a.dataset.jump); if (!t) return; const d = t.querySelector('details'); if (d) d.open = true; t.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   /* house-care guide (Kajang 2): what to do, with labelled example photos */
-  GV.careHTML = () => {
-    const P = GV.P(), C = P.care;
-    const thumbs = (arr, cap) => `<div class="care-pics">${arr.map((p) => `<button type="button" data-img="${p}" data-cap="${esc(cap)}" aria-label="${L('Enlarge photo', 'Besarkan gambar')}: ${esc(cap)}">${SH.pic(p, { alt: cap, sizes: '160px' })}</button>`).join('')}</div>`;
-    return GV.card(GV.h('broom', L('Caring for the home', 'Jaga rumah sepanjang menginap')), `<p class="small muted">${t(C.intro)}</p>
-      <ol class="care">${C.items.map((x) => { const v = x.video ? SH.video(GV.B.prop, x.video) : null; return `<li><span class="ico-bubble sage">${icon(x.ic)}</span><div style="min-width:0;flex:1"><b>${t(x.t)}</b><p class="small">${t(x.d)}</p>
+  const thumbs = (arr, cap) => `<div class="care-pics">${arr.map((p) => `<button type="button" data-img="${p}" data-cap="${esc(cap)}" aria-label="${L('Enlarge photo', 'Besarkan gambar')}: ${esc(cap)}">${SH.pic(p, { alt: cap, sizes: '160px' })}</button>`).join('')}</div>`;
+  GV.photoList = (items) => `<ol class="care">${items.map((x) => { const v = x.video ? SH.video(GV.B.prop, x.video) : null; return `<li><span class="ico-bubble sage">${icon(x.ic)}</span><div style="min-width:0;flex:1"><b>${t(x.t)}</b><p class="small">${t(x.d)}</p>
         ${x.img ? thumbs(x.img, t(x.t)) : ''}
         ${v ? `<a class="btn soft sm" style="margin-top:8px" href="${SH.ytUrl(v)}" target="_blank" rel="noopener">${icon('youtube', 'sm')}${L('Video', 'Video')}: ${esc(t(v.t))}</a>` : ''}
-        ${x.report ? `<a class="btn sage sm" style="margin-top:8px" href="${GV.wa(L('Hi, I need to report something in the home (photo attached):', 'Hai, saya nak maklumkan sesuatu dalam rumah (gambar dilampirkan):'))}" target="_blank" rel="noopener">${SH.waIcon('sm')}${L('Report to host', 'Maklum kepada host')}</a>` : ''}</div></li>`; }).join('')}</ol>
+        ${x.report ? `<a class="btn sage sm" style="margin-top:8px" href="${GV.wa(L('Hi, I need to report something in the home (photo attached):', 'Hai, saya nak maklumkan sesuatu dalam rumah (gambar dilampirkan):'))}" target="_blank" rel="noopener">${SH.waIcon('sm')}${L('Report to host', 'Maklum kepada host')}</a>` : ''}</div></li>`; }).join('')}</ol>`;
+  GV.homeGuideHTML = () => GV.card(GV.h('home', L('Where things are & how to use them', 'Di mana & cara guna')), `<p class="small muted">${L('Tap a photo to enlarge it.', 'Tekan gambar untuk besarkan.')}</p>${GV.photoList(GV.P().homeGuide)}`);
+  GV.careHTML = () => {
+    const C = GV.P().care;
+    return GV.card(GV.h('broom', L('Caring for the home', 'Jaga rumah sepanjang menginap')), `<p class="small muted">${t(C.intro)}</p>
+      ${GV.photoList(C.items)}
       <div class="notice warn" style="margin-top:12px">${icon('wallet')}<div class="small">${t(C.deposit)}</div></div>`);
   };
 

@@ -37,9 +37,9 @@ SH.PROPS = {
     homeTips: [
       { ic: 'sun', t: { en: 'Aircond', ms: 'Aircond' }, d: { en: 'COOL mode (snowflake). Living 24°C · master 19–21°C. Switch off when you go out.', ms: 'Mod COOL (ikon salji). Ruang tamu 24°C · bilik utama 19–21°C. Matikan bila keluar.' } },
       { ic: 'info', t: { en: 'Room 2 airflow', ms: 'Udara Bilik 2' }, d: { en: 'Room 2 has no aircond — keep its door open for cool air from the living room.', ms: 'Bilik 2 tiada aircond — buka pintu supaya udara sejuk dari ruang tamu masuk.' } },
-      { ic: 'cook', t: { en: 'Coway water dispenser', ms: 'Penapis air Coway' }, d: { en: 'Hot & warm need the PUSH safety button. Keep children away from the hot spout.', ms: 'Air panas & suam perlu tekan butang PUSH. Jauhkan kanak-kanak dari muncung panas.' } },
+      { ic: 'cook', t: { en: 'Coway water dispenser', ms: 'Penapis air Coway' }, d: { en: 'Hot water: press the lock button first, then the lever. Keep children away from the hot spout.', ms: 'Air panas: tekan butang kunci dahulu, kemudian tuas. Jauhkan kanak-kanak dari muncung panas.' } },
       { ic: 'key', t: { en: 'Locking the door', ms: 'Kunci pintu' }, d: { en: 'Lift the handle UP — the safety lock engages automatically.', ms: 'Angkat pemegang ke ATAS — kunci keselamatan aktif terus.' } },
-      { ic: 'bulb', t: { en: 'Water heater', ms: 'Water heater' }, d: { en: 'Switch on 5 minutes before showering; off after use.', ms: 'Hidupkan 5 minit sebelum mandi; matikan selepas guna.' } },
+      { ic: 'bulb', t: { en: 'Water heater', ms: 'Water heater' }, d: { en: 'RIGHT switch outside the bathroom (red light). On 5 minutes before showering; off after use.', ms: 'Suis KANAN di luar bilik air (lampu merah). Hidupkan 5 minit sebelum mandi; matikan selepas guna.' } },
       { ic: 'trash', t: { en: 'Rubbish', ms: 'Sampah' }, d: { en: 'Refuse Room: middle door of three on the residence level (video 04).', ms: 'Refuse Room: pintu tengah antara tiga pintu di aras kediaman (video 04).' } }
     ],
     checkIn: '3:00 PM', checkOut: '11:00 AM',
@@ -142,6 +142,29 @@ SH.PROPS = {
       { t: { en: 'Lift to Level 8', ms: 'Lif ke Tingkat 8' }, d: { en: 'Tap the access card at the lift lobby door, and again inside the lift, then go to Level 8.', ms: 'Tap kad akses di pintu lobi lif, dan sekali lagi dalam lif, kemudian naik ke Tingkat 8.' } },
       { t: { en: 'Smart door', ms: 'Pintu pintar' }, d: { en: 'Press the BELL icon first → wait for the digits to light up → enter your door PIN followed by #.', ms: 'Tekan ikon LOCENG dahulu → tunggu nombor digital menyala → masukkan PIN pintu diikuti #.' }, secret: ['unit_number', 'door_pin'] }
     ],
+    homeGuide: [
+      { ic: 'bulb', t: { en: 'Water heater', ms: 'Water heater' },
+        d: { en: 'Two switches on the wall outside the bathroom: LEFT = lamp, RIGHT = water heater (red light when on). Switch it on about 5 minutes before showering and off after use.', ms: 'Dua suis di dinding luar bilik air: KIRI = lampu, KANAN = water heater (lampu merah menyala bila hidup). Hidupkan kira-kira 5 minit sebelum mandi dan matikan selepas guna.' },
+        img: ['assets/guide/kj-home-heater-switch.jpg', 'assets/guide/kj-home-heater-wall.jpg'] },
+      { ic: 'cook', t: { en: 'Coway water dispenser', ms: 'Penapis air Coway' },
+        d: { en: 'Cold and normal water: just press the lever. HOT water: press the lock button first, then the hot-water lever. Danger — keep children away from the hot spout.', ms: 'Air sejuk dan biasa: tekan tuas sahaja. Air PANAS: tekan butang kunci dahulu, kemudian tuas air panas. Bahaya — jauhkan kanak-kanak dari muncung air panas.' },
+        img: ['assets/guide/kj-home-coway.jpg', 'assets/guide/kj-home-coway-lock.jpg'] },
+      { ic: 'sun', t: { en: 'Aircond & fan remotes', ms: 'Remote aircond & kipas' },
+        d: { en: 'Both remotes hang on the wall holder: black = ceiling fan, white = aircond. Use COOL mode (snowflake) at 22–24°C. Please put them back in the holder.', ms: 'Kedua-dua remote di pemegang dinding: hitam = kipas siling, putih = aircond. Guna mod COOL (ikon salji) pada 22–24°C. Sila letak semula di pemegang.' },
+        img: ['assets/guide/kj-home-remotes.jpg', 'assets/guide/kj-home-ac-remote.jpg'] },
+      { ic: 'cook', t: { en: 'Cups, cutlery & knives', ms: 'Cawan, sudu & pisau' },
+        d: { en: 'In the drawer right under the water dispenser. Wash, dry and return them after use.', ms: 'Dalam laci betul-betul di bawah penapis air. Basuh, keringkan dan simpan semula selepas guna.' },
+        img: ['assets/guide/kj-home-cutlery.jpg'] },
+      { ic: 'trash', t: { en: 'Rubbish bags', ms: 'Plastik sampah' },
+        d: { en: 'Small and large bags are in the cabinet under the gas hob. Pick the size you need, tie the bag and take it to the Refuse Room.', ms: 'Plastik kecil dan besar ada dalam kabinet di bawah dapur gas. Pilih saiz yang sesuai, ikat dan bawa ke Refuse Room.' },
+        img: ['assets/guide/kj-home-bags.jpg', 'assets/guide/kj-home-bags-close.jpg'] },
+      { ic: 'cook', t: { en: 'Kitchen basics (when available)', ms: 'Bahan asas dapur (jika ada)' },
+        d: { en: 'Sometimes we leave a few extras — cooking oil, salt, soy sauce or sauces — in the kitchen cabinet. They vary from stay to stay and are a small bonus from the host, not guaranteed.', ms: 'Kadang-kadang kami sediakan sedikit bahan tambahan — minyak masak, garam, kicap atau sos — dalam kabinet dapur. Ia berbeza setiap kali dan merupakan bonus kecil daripada host, bukan dijamin.' },
+        img: ['assets/guide/kj-home-pantry.jpg'] },
+      { ic: 'lock', t: { en: 'Housekeeping-only areas', ms: 'Kawasan housekeeping sahaja' },
+        d: { en: 'The mop and cleaning area, the cabinet under the TV and the drawers in the master-bedroom wardrobe are for housekeeping only. Please don’t store your things there. Hangers and the iron are for you to use.', ms: 'Kawasan mop dan barang pencuci, kabinet bawah TV dan laci almari bilik utama adalah untuk housekeeping sahaja. Sila jangan simpan barang anda di situ. Penyangkut baju dan seterika boleh digunakan.' },
+        img: ['assets/guide/kj-hk-tools.jpg', 'assets/guide/kj-hk-tv.jpg', 'assets/guide/kj-hk-wardrobe.jpg'] }
+    ],
     care: {
       intro: { en: 'Please treat the home like your own. These are the things that matter most to us — and to the next guest.', ms: 'Sila jaga rumah seperti rumah sendiri. Inilah perkara paling penting untuk kami — dan untuk tetamu seterusnya.' },
       items: [
@@ -156,7 +179,7 @@ SH.PROPS = {
           img: ['assets/guide/kj-care-linen-bath.jpg', 'assets/guide/kj-care-sheet.jpg'] },
         { ic: 'broom', t: { en: 'Housekeeping tools', ms: 'Alat housekeeping' },
           d: { en: 'The mop, vacuum, cloths and trolley are for housekeeping. If you use them, clean them and put them back neatly where you found them.', ms: 'Mop, vakum, kain lap dan troli disediakan untuk housekeeping. Jika anda gunakan, bersihkan dan simpan semula dengan kemas di tempat asal.' },
-          img: ['assets/guide/kj-care-tools.jpg'] },
+          img: ['assets/guide/kj-hk-tools.jpg', 'assets/guide/kj-care-tools.jpg'] },
         { ic: 'alert', t: { en: 'Damage or stains? Tell us right away', ms: 'Kerosakan atau kotoran? Maklum segera' },
           d: { en: 'A stained sheet, something broken or not working — WhatsApp the host as soon as possible, with a photo. Accidents happen and we understand. What is NOT reported and found at inspection has a high chance of being deducted from the deposit.', ms: 'Cadar terkena noda, barang pecah atau tidak berfungsi — WhatsApp host secepat mungkin bersama gambar. Kemalangan biasa berlaku dan kami faham. Yang TIDAK dimaklumkan dan dijumpai semasa pemeriksaan berisiko tinggi dipotong daripada deposit.' },
           report: true }
