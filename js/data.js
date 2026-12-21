@@ -114,6 +114,20 @@ SH.PROPS = {
       { ic: 'moon', t: { en: 'Surau / prayer room', ms: 'Surau' }, where: 'Level 6', hours: '—', notes: { en: 'Please keep it clean. Bring your access card.', ms: 'Sila jaga kebersihan. Bawa kad akses.' } },
       { ic: 'sun', t: { en: 'Sky Garden', ms: 'Sky Garden' }, where: 'Level 27', hours: { en: 'Subject to building access', ms: 'Tertakluk akses bangunan' }, notes: { en: 'Access subject to management policy.', ms: 'Akses tertakluk polisi pengurusan.' } }
     ],
+    facRoute: [
+      { n: 'F1', img: 'assets/guide/kj-fac-1-lobby.jpg', t: { en: 'Out of the lift at Level 6 (L6 sign)', ms: 'Keluar lif di Tingkat 6 (papan L6)' } },
+      { n: 'F2', img: 'assets/guide/kj-fac-2-left.jpg', t: { en: 'From the lift lobby: turn LEFT', ms: 'Dari lobi lif: belok KIRI' } },
+      { n: 'F3', img: 'assets/guide/kj-fac-3-left.jpg', t: { en: 'At the corridor: turn LEFT', ms: 'Di koridor: belok KIRI' } },
+      { n: 'F4', img: 'assets/guide/kj-fac-4-straight.jpg', t: { en: 'Walk STRAIGHT down the corridor', ms: 'Jalan TERUS sepanjang koridor' } },
+      { n: 'F5', img: 'assets/guide/kj-fac-5-straight.jpg', t: { en: 'Keep going straight to the end', ms: 'Terus lurus sampai hujung' } },
+      { n: 'F6', img: 'assets/guide/kj-fac-6-pool-door.jpg', t: { en: 'Glass doors out to the pool & playground', ms: 'Pintu kaca keluar ke kolam & taman permainan' } }
+    ],
+    facExtra: [
+      { n: 'A', img: 'assets/guide/kj-fac-pool-shower.jpg', t: { en: 'Pool-side shower: rinse before swimming', ms: 'Pancuran tepi kolam: bilas badan sebelum mandi kolam' } },
+      { n: 'B', img: 'assets/guide/kj-fac-play-shower.jpg', t: { en: 'Shower next to the playground', ms: 'Pancuran sebelah taman permainan' } },
+      { n: 'C', img: 'assets/guide/kj-fac-toilet.jpg', t: { en: 'Level 6 toilets & changing area', ms: 'Tandas & bilik salin Tingkat 6' } },
+      { n: 'D', img: 'assets/guide/kj-fac-surau-stairs.jpg', t: { en: 'Stairs up to the Surau & Ping Pong area', ms: 'Tangga naik ke Surau & ruang Ping Pong' } }
+    ],
     facilityNote: { en: 'Always bring your access card. Hours and access follow building-management notices.', ms: 'Bawa kad akses setiap kali. Waktu dan akses tertakluk notis pengurusan bangunan.' },
     wifi: { network: 'AdrielAyra', en: 'Password is shared privately once your check-in is approved (or scan the Wi-Fi QR at the unit entrance).', ms: 'Kata laluan dikongsi secara peribadi selepas check-in diluluskan (atau imbas QR Wi-Fi di pintu masuk unit).' },
     parking: {
@@ -223,7 +237,19 @@ SH.PROPS = {
         ig: 'assets/guide/kj-ig-coway.jpg', img: ['assets/guide/kj-home-coway.jpg', 'assets/guide/kj-home-coway-lock.jpg'] },
       { ic: 'sun', t: { en: 'Aircond & fan remotes', ms: 'Remote aircond & kipas' },
         d: { en: 'Both remotes hang on the wall holder: black = ceiling fan, white = aircond. Press MODE until COOL (snowflake). Living room 24°C, fan Auto/Medium–High; master bedroom 19–21°C, fan Auto/Medium. Close doors and windows, and put the remotes back.', ms: 'Kedua-dua remote di pemegang dinding: hitam = kipas siling, putih = aircond. Tekan MODE sampai COOL (ikon salji). Ruang tamu 24°C, kipas Auto/Medium–High; bilik utama 19–21°C, kipas Auto/Medium. Tutup pintu dan tingkap, dan simpan semula remote.' },
-        ig: 'assets/guide/kj-ig-aircond.jpg', img: ['assets/guide/kj-home-remotes.jpg', 'assets/guide/kj-home-ac-remote.jpg'] },
+        ig: 'assets/guide/kj-ig-aircond.jpg', img: ['assets/guide/kj-home-remotes.jpg', 'assets/guide/kj-home-ac-remote.jpg'],
+        route: [
+          { n: '1', img: 'assets/guide/kj-ac-1-cool.jpg', t: { en: 'Snowflake icon = COOL. Use this one', ms: 'Ikon salji = COOL (sejuk). Guna yang ini' } },
+          { n: '2', bad: true, img: 'assets/guide/kj-ac-2-auto.jpg', t: { en: 'Circle-arrows icon = AUTO. Press MODE again', ms: 'Ikon anak panah bulat = AUTO. Tekan MODE lagi' } },
+          { n: '3', bad: true, img: 'assets/guide/kj-ac-3-fan.jpg', t: { en: 'Fan icon = FAN only, not cold', ms: 'Ikon kipas = FAN sahaja, tidak sejuk' } },
+          { n: '4', bad: true, img: 'assets/guide/kj-ac-4-dry.jpg', t: { en: 'Water-drop icon = DRY. Press MODE until the snowflake', ms: 'Ikon titisan air = DRY. Tekan MODE sampai ikon salji' } }
+        ] },
+      { ic: 'cook', t: { en: 'Fridge & microwave', ms: 'Peti sejuk & microwave' },
+        d: { en: 'Fridge for your food and drinks: please empty it at checkout. Microwave: top dial = power (W), bottom dial = time (minutes). Use microwave-safe containers only, never metal or foil.', ms: 'Peti sejuk untuk makanan dan minuman anda: sila kosongkan semasa checkout. Microwave: pelaras atas = kuasa (W), pelaras bawah = masa (minit). Guna bekas selamat microwave sahaja, jangan logam atau aluminium foil.' },
+        img: ['assets/guide/kj-home-fridge.jpg', 'assets/guide/kj-home-microwave.jpg'] },
+      { ic: 'home', t: { en: 'Iron & hair dryer', ms: 'Seterika & pengering rambut' },
+        d: { en: 'Iron on the wardrobe shelf (next to the towels); hair dryer in the dressing-table drawer. Unplug after use and let the iron cool before putting it back.', ms: 'Seterika di rak almari (sebelah tuala); pengering rambut dalam laci meja solek. Cabut plag selepas guna dan biar seterika sejuk sebelum simpan semula.' },
+        img: ['assets/guide/kj-home-iron-dryer.jpg'] },
       { ic: 'key', ig: 'assets/guide/kj-ig-lock.jpg', t: { en: 'Smart door: auto lock & double lock', ms: 'Pintu pintar: auto lock & double lock' },
         d: { en: 'Close the door firmly — it auto-locks in 5–10 seconds, no button needed. For extra security (going out or before bed), lift the handle UP for double lock.', ms: 'Tutup pintu rapat — ia auto lock dalam 5–10 saat, tak perlu tekan apa-apa. Untuk lebih selamat (keluar atau sebelum tidur), angkat pemegang ke ATAS untuk double lock.' },
         img: ['assets/guide/kj-ig-smartlock.jpg'] },
