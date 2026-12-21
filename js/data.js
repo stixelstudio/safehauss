@@ -121,6 +121,7 @@ SH.PROPS = {
         { en: 'Visitor parking (check-in and overnight extra car): Only use bays marked VISITOR, in the Block B area (the wall and pillar signs show B or A). Skip any VISITOR bay that has a RESERVED sign above it.', ms: 'Parking Visitor (masa check-in dan kereta tambahan overnight): Guna petak bertanda VISITOR sahaja, di kawasan Blok B (papan di dinding dan tiang tunjuk B atau A). Elak petak VISITOR yang ada papan RESERVED di atasnya.' },
         { en: 'Visitor Level 1 is for temporary parking only while collecting the access card — not overnight.', ms: 'Visitor Tingkat 1 untuk parking sementara semasa ambil kad akses sahaja — bukan overnight.' },
         { en: 'Extra car? Tell your host at least 3 days before arrival. Your host registers the overnight Visitor parking for you — you do not need to go to management.', ms: 'Kereta tambahan? Maklumkan host sekurang-kurangnya 3 hari sebelum tiba. Host akan daftarkan parking Visitor overnight untuk anda — anda tidak perlu ke pengurusan.' },
+        { en: 'Driving out from any parking level: follow the direction of the EXIT signs.', ms: 'Keluar dari mana-mana tingkat parking: ikut arah papan EXIT.' },
         { en: 'Save the Visitor QR from WhatsApp and this guide — signal can be weak in the car park and lift.', ms: 'Simpan Visitor QR dari WhatsApp dan panduan ini — line telefon mungkin lemah di parking dan lif.' }
       ],
       route: [
@@ -155,7 +156,10 @@ SH.PROPS = {
           { n: 'M4', img: 'assets/guide/kj-mr-4-row.jpg', t: { en: 'Find the only mailbox with a black digital keypad', ms: 'Cari satu-satunya mailbox berkunci digital hitam' } },
           { n: 'M5', img: 'assets/guide/kj-mr-5-box.jpg', t: { en: 'Your mailbox: label shown in Access once approved', ms: 'Mailbox anda: label dipaparkan dalam Akses selepas lulus' } }
         ], secret: ['mailbox_id', 'mailbox_pin'] },
-      { t: { en: 'Leave Visitor parking', ms: 'Keluar parking Visitor' }, d: { en: 'Return to your car with the card and exit via the Visitor EXIT route.', ms: 'Kembali ke kereta dengan kad dan keluar ikut laluan EXIT Visitor.' }, video: '8t1aZxwLDYQ' },
+      { t: { en: 'Leave Visitor parking', ms: 'Keluar parking Visitor' }, d: { en: 'Return to your car with the card. To drive out, always follow the direction of the EXIT signs on the ceiling.', ms: 'Kembali ke kereta dengan kad. Untuk keluar, sentiasa ikut arah papan EXIT di siling.' }, video: '8t1aZxwLDYQ',
+        route: [
+          { n: 'E', img: 'assets/guide/kj-v-exit.jpg', t: { en: 'Leaving Visitor L1: follow the EXIT signs', ms: 'Keluar Visitor T1: ikut papan EXIT' } }
+        ] },
       { t: { en: 'Resident lane → up to Level 5', ms: 'Lorong Resident → naik ke Tingkat 5' }, d: { en: 'Re-enter via the Resident lane. Hold the card to the reader on the left of the barrier and drive up slowly to Level 5, the top level of the ramp.', ms: 'Masuk semula ikut lorong Resident. Dekatkan kad pada reader di kiri palang dan naik perlahan ke Tingkat 5, iaitu aras paling atas ramp.' }, video: '8t1aZxwLDYQ', img: 'assets/guide/kj-resident-l5.jpg' },
       { t: { en: 'Find your bay · Level 5 Block B', ms: 'Cari lot anda · Tingkat 5 Blok B' }, d: { en: 'You arrive at Block A. See the L5 sign → turn LEFT → follow the EXIT arrow LEFT → go straight past pillar 5A to the end → turn LEFT, then LEFT again. Your bay is on the LEFT at the first green pillar, just before pillar 5B (if you reach 5B, you have gone a little too far). Swipe the photos in order. The bay should be free; if a vehicle is in it, do not use another bay. WhatsApp your host.', ms: 'Anda tiba di Blok A. Nampak papan L5 → belok KIRI → ikut anak panah EXIT ke KIRI → terus lurus melepasi tiang 5A sampai hujung → belok KIRI, kemudian KIRI sekali lagi. Lot anda di sebelah KIRI pada tiang hijau pertama, sebelum tiang 5B (kalau dah sampai 5B, anda terlajak sedikit). Leret gambar ikut nombor. Lot sepatutnya kosong; jika ada kenderaan lain, jangan guna lot lain. WhatsApp host.' },
         route: [
@@ -265,7 +269,7 @@ SH.PROPS = {
       { en: 'Drive down and park temporarily at Visitor Level 1. Do NOT return the card while the car is still at L5.', ms: 'Turun dan parking sementara di Visitor Tingkat 1. JANGAN pulangkan kad semasa kereta masih di T5.' },
       { en: 'Walk to Block B Mail Room and return the card to your mailbox.', ms: 'Jalan ke Mail Room Blok B dan pulangkan kad ke mailbox anda.' },
       { en: 'Close the mailbox and take a photo as proof.', ms: 'Tutup mailbox dan ambil gambar sebagai bukti.' },
-      { en: 'Return to your car and exit via the Visitor gate — the guard opens the barrier manually.', ms: 'Kembali ke kereta dan keluar ikut gate Visitor — guard akan buka palang secara manual.' }
+      { en: 'Return to your car and follow the EXIT signs to the Visitor gate — the guard opens the barrier manually.', ms: 'Kembali ke kereta dan ikut papan EXIT ke gate Visitor — guard akan buka palang secara manual.' }
     ],
     videos: [
       { id: 'wiRI6faw5-A', no: '01', g: 'arrive', mode: 'car', t: { en: 'Self check-in by car', ms: 'Check-in kereta sendiri' } },
