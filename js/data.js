@@ -120,7 +120,7 @@ SH.PROPS = {
         { en: 'First arrival by car: show the Visitor QR (your host sends it on WhatsApp) at the guardhouse, Visitor lane.', ms: 'Ketibaan pertama dengan kereta: tunjuk Visitor QR (host hantar melalui WhatsApp) di pondok guard, lorong Visitor.' },
         { en: 'Visitor parking: use any available Visitor bay, or the visitor bay the guard recommends.', ms: 'Parking visitor: guna mana-mana petak Visitor yang kosong, atau petak visitor yang disyorkan oleh guard.' },
         { en: 'Visitor Level 1 is for temporary parking only while collecting the access card — not overnight.', ms: 'Visitor Tingkat 1 untuk parking sementara semasa ambil kad akses sahaja — bukan overnight.' },
-        { en: 'Extra car? Declare it first. Overnight visitor parking needs prior management approval at Level 6 and is not guaranteed.', ms: 'Kereta tambahan? Maklumkan dahulu. Parking visitor overnight perlu kelulusan pengurusan di Tingkat 6 dan tidak dijamin.' },
+        { en: 'Extra car? Tell your host at least 3 days before arrival. Your host registers the overnight Visitor parking for you — you do not need to go to management.', ms: 'Kereta tambahan? Maklumkan host sekurang-kurangnya 3 hari sebelum tiba. Host akan daftarkan parking Visitor overnight untuk anda — anda tidak perlu ke pengurusan.' },
         { en: 'Save the Visitor QR from WhatsApp and this guide — signal can be weak in the car park and lift.', ms: 'Simpan Visitor QR dari WhatsApp dan panduan ini — line telefon mungkin lemah di parking dan lif.' }
       ]
     },
@@ -130,7 +130,8 @@ SH.PROPS = {
       { en: 'Park at any free Visitor bay (or as the guard advises)', ms: 'Parking di petak Visitor yang kosong (atau ikut nasihat guard)' },
       { en: 'Collect access card at Block B Mail Room (L1)', ms: 'Ambil kad akses di Mail Room Blok B (T1)' },
       { en: 'Exit Visitor, re-enter via Resident lane', ms: 'Keluar Visitor, masuk semula ikut lorong Resident' },
-      { en: 'Park at Level 5, take lift to Level 8', ms: 'Parking di Tingkat 5, naik lif ke Tingkat 8' }
+      { en: 'Level 5: follow the photo route to your bay in Block B', ms: 'Tingkat 5: ikut laluan bergambar ke lot anda di Blok B' },
+      { en: 'Skip the fire door in front of your bay; tap card at the door across, lift to Level 8', ms: 'Elak pintu bomba depan lot; tap kad di pintu seberang, naik lif ke Tingkat 8' }
     ],
     checkinSteps: [
       { t: { en: 'Before you leave', ms: 'Sebelum bertolak' }, d: { en: 'Confirm dates with host. Arrive after 3:00 PM unless early check-in is approved. Your host sends the Visitor QR on WhatsApp — keep it ready.', ms: 'Sahkan tarikh dengan host. Tiba selepas 3:00 petang kecuali check-in awal diluluskan. Host akan hantar Visitor QR melalui WhatsApp — sediakan.' } },
@@ -138,8 +139,26 @@ SH.PROPS = {
       { t: { en: 'Temporary park · Visitor L1', ms: 'Parking sementara · Visitor T1' }, d: { en: 'Park at any available Visitor bay, or the visitor bay the guard recommends. This is temporary, only to collect the card.', ms: 'Parking di mana-mana petak Visitor yang kosong, atau petak visitor yang disyorkan oleh guard. Ini sementara, untuk ambil kad sahaja.' } },
       { t: { en: 'Mail Room Block B (Level 1)', ms: 'Mail Room Blok B (Tingkat 1)' }, d: { en: 'Walk to the Mail Room labelled “Mail Room Block B”. Find your mailbox, enter the PIN slowly → press OK → turn the knob → take the access card → close until it locks.', ms: 'Jalan ke bilik “Mail Room Block B”. Cari mailbox anda, masukkan PIN perlahan-lahan → tekan OK → pusing tombol → ambil kad akses → tutup sehingga berkunci.' }, secret: ['mailbox_id', 'mailbox_pin'] },
       { t: { en: 'Leave Visitor parking', ms: 'Keluar parking Visitor' }, d: { en: 'Return to your car with the card and exit via the Visitor EXIT route.', ms: 'Kembali ke kereta dengan kad dan keluar ikut laluan EXIT Visitor.' }, video: '8t1aZxwLDYQ' },
-      { t: { en: 'Resident lane → Level 5', ms: 'Lorong Resident → Tingkat 5' }, d: { en: 'Re-enter via the Resident lane. Hold the card to the reader on the left of the barrier, drive up slowly and park in your Level 5 bay.', ms: 'Masuk semula ikut lorong Resident. Dekatkan kad pada reader di kiri palang, naik perlahan dan parking di petak Tingkat 5.' }, video: '8t1aZxwLDYQ', img: 'assets/guide/kj-resident-l5.jpg', secret: ['parking_bay'] },
-      { t: { en: 'Lift to Level 8', ms: 'Lif ke Tingkat 8' }, d: { en: 'Tap the access card at the lift lobby door, and again inside the lift, then go to Level 8.', ms: 'Tap kad akses di pintu lobi lif, dan sekali lagi dalam lif, kemudian naik ke Tingkat 8.' } },
+      { t: { en: 'Resident lane → up to Level 5', ms: 'Lorong Resident → naik ke Tingkat 5' }, d: { en: 'Re-enter via the Resident lane. Hold the card to the reader on the left of the barrier and drive up slowly to Level 5, the top level of the ramp.', ms: 'Masuk semula ikut lorong Resident. Dekatkan kad pada reader di kiri palang dan naik perlahan ke Tingkat 5, iaitu aras paling atas ramp.' }, video: '8t1aZxwLDYQ', img: 'assets/guide/kj-resident-l5.jpg' },
+      { t: { en: 'Find your bay · Level 5 Block B', ms: 'Cari lot anda · Tingkat 5 Blok B' }, d: { en: 'You arrive at Block A. See the L5 sign → turn LEFT → follow the EXIT arrow LEFT → go straight past pillar 5A to the end → turn LEFT, then LEFT again. Your bay is on the LEFT at the first green pillar, just before pillar 5B (if you reach 5B, you have gone a little too far). Swipe the photos in order. The bay should be free; if a vehicle is in it, do not use another bay. WhatsApp your host.', ms: 'Anda tiba di Blok A. Nampak papan L5 → belok KIRI → ikut anak panah EXIT ke KIRI → terus lurus melepasi tiang 5A sampai hujung → belok KIRI, kemudian KIRI sekali lagi. Lot anda di sebelah KIRI pada tiang hijau pertama, sebelum tiang 5B (kalau dah sampai 5B, anda terlajak sedikit). Leret gambar ikut nombor. Lot sepatutnya kosong; jika ada kenderaan lain, jangan guna lot lain. WhatsApp host.' },
+        route: [
+          { img: 'assets/guide/kj-l5-1-sign.jpg', t: { en: 'L5 sign → turn LEFT', ms: 'Papan L5 → belok KIRI' } },
+          { img: 'assets/guide/kj-l5-2-exit.jpg', t: { en: 'Follow the EXIT arrow → turn LEFT', ms: 'Ikut anak panah EXIT → belok KIRI' } },
+          { img: 'assets/guide/kj-l5-3-blockA.jpg', t: { en: 'Pillar 5A (Block A) → go STRAIGHT', ms: 'Tiang 5A (Blok A) → terus LURUS' } },
+          { img: 'assets/guide/kj-l5-4-straight.jpg', t: { en: 'Straight to the end', ms: 'Terus lurus sampai hujung' } },
+          { img: 'assets/guide/kj-l5-5-end.jpg', t: { en: 'At the end → turn LEFT', ms: 'Di hujung → belok KIRI' } },
+          { img: 'assets/guide/kj-l5-6-left.jpg', t: { en: 'Turn LEFT again', ms: 'Belok KIRI sekali lagi' } },
+          { img: 'assets/guide/kj-l5-7-blockB.jpg', t: { en: '5B ahead → your bay is on the LEFT, first green pillar', ms: 'Nampak 5B di depan → lot di KIRI, tiang hijau pertama' } },
+          { img: 'assets/guide/kj-l5-8-bay.jpg', t: { en: 'Your bay: first green pillar (before 5B)', ms: 'Lot anda: tiang hijau pertama (sebelum 5B)' } },
+          { img: 'assets/guide/kj-l5-9-bay-close.jpg', t: { en: 'Park in YOUR bay', ms: 'Parking di LOT ANDA' } }
+        ], secret: ['parking_bay'] },
+      { t: { en: 'Lift lobby door', ms: 'Pintu lobi lif' }, d: { en: 'The door right in front of your bay is the FIRE door — do not enter, its lift does not work. Cross to the opposite side: the grey door marked KELUAR with a card reader on its LEFT. Tap the access card: it beeps (no green light), then push the door inwards into the Level 5 lift lobby.', ms: 'Pintu betul-betul di depan lot ialah pintu BOMBA — jangan masuk, lifnya tidak berfungsi. Pergi ke seberang: pintu kelabu bertanda KELUAR dengan reader kad di KIRI pintu. Tap kad akses: ia berbunyi beep (tiada lampu hijau), kemudian tolak pintu ke dalam ke lobi lif Tingkat 5.' },
+        route: [
+          { n: 10, img: 'assets/guide/kj-l5-10-door.jpg', t: { en: 'CORRECT door: across the aisle, reader on its left', ms: 'Pintu BETUL: di seberang, ada reader di kiri' } },
+          { n: 11, img: 'assets/guide/kj-l5-11-reader.jpg', t: { en: 'Tap card → beep → push the door', ms: 'Tap kad → bunyi beep → tolak pintu' } },
+          { n: 12, img: 'assets/guide/kj-l5-12-lobby.jpg', t: { en: 'L5 lift lobby: use a normal lift, not the Fire Lift', ms: 'Lobi lif T5: naik lif biasa, elak Lif Bomba' } }
+        ] },
+      { t: { en: 'Lift to Level 8', ms: 'Lif ke Tingkat 8' }, d: { en: 'Use a normal lift, not the Fire Lift (LIF BOMBA, used for rubbish and moving). Inside the lift, tap the card, then press 8. Going back to your car: tap the card in the lift and press 5. Extra car in Visitor parking? Going down to Level 1 needs no tap.', ms: 'Naik lif biasa, elak LIF BOMBA (untuk sampah dan pindah rumah). Dalam lif, tap kad dahulu kemudian tekan 8. Balik ke kereta: tap kad dalam lif dan tekan 5. Kereta tambahan di parking Visitor? Turun ke Tingkat 1 tidak perlu tap.' } },
       { t: { en: 'Smart door', ms: 'Pintu pintar' }, d: { en: 'Press the BELL icon first → wait for the digits to light up → enter your door PIN followed by #.', ms: 'Tekan ikon LOCENG dahulu → tunggu nombor digital menyala → masukkan PIN pintu diikuti #.' }, secret: ['unit_number', 'door_pin'] }
     ],
     homeGuide: [
@@ -482,7 +501,7 @@ SH.FAQ = {
   ],
   kj: [
     { q: { en: 'The guard won’t let me in', ms: 'Guard tak benarkan masuk' }, a: { en: 'Use the VISITOR lane and show the Visitor QR the host sent. No QR yet? Make sure your vehicle details were submitted, then WhatsApp the host.', ms: 'Guna lorong VISITOR dan tunjuk Visitor QR dari host. Belum dapat QR? Pastikan maklumat kenderaan dihantar, kemudian WhatsApp host.' } },
-    { q: { en: 'We have a second car', ms: 'Kami ada kereta kedua' }, a: { en: 'Declare it in registration. Overnight visitor parking needs management approval at Level 6 and is not guaranteed.', ms: 'Maklumkan dalam pendaftaran. Parking visitor overnight perlu kelulusan pengurusan di Tingkat 6 dan tidak dijamin.' } },
+    { q: { en: 'We have a second car', ms: 'Kami ada kereta kedua' }, a: { en: 'Declare it in registration and tell your host at least 3 days before arrival. Your host registers the overnight Visitor parking for you.', ms: 'Maklumkan dalam pendaftaran dan beritahu host sekurang-kurangnya 3 hari sebelum tiba. Host akan daftarkan parking Visitor overnight untuk anda.' } },
     { q: { en: 'Where is the refuse room?', ms: 'Di mana bilik sampah?' }, a: { en: 'On the residence level, it’s the middle door of three. Watch video 04.', ms: 'Di aras kediaman, pintu tengah antara tiga pintu. Tonton video 04.' } }
   ],
   kk: [

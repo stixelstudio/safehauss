@@ -37,6 +37,9 @@
     </div>`;
   };
 
+  GV.routeStrip = (route) => `<div class="route-h tiny muted">${icon('map', 'sm')}${L('Photo route — swipe in order, tap to enlarge', 'Laluan bergambar — leret ikut nombor, tekan untuk besarkan')}</div>
+    <div class="route">${route.map((p, k) => `<button type="button" class="${p.bad ? 'bad' : ''}" data-img="${p.img}" data-cap="${esc((p.n || k + 1) + ' ' + t(p.t))}">${SH.pic(p.img, { alt: (p.n || k + 1) + ' ' + t(p.t), sizes: '240px', style: 'aspect-ratio:4/3;object-fit:cover;width:100%' })}<span><b>${p.n || k + 1}</b>${esc(t(p.t))}</span></button>`).join('')}</div>`;
+
   function stepsList(arr) {
     const done = GV.stepsDone(), next = arr.findIndex((_, i) => !done.includes(i)), appr = SH.accessNow(GV.B) === 'approved';
     return `<div class="stp-prog"><div class="progress" aria-hidden="true"><i style="width:${done.length / arr.length * 100}%"></i></div><span class="tiny muted" aria-live="polite">${done.length}/${arr.length} ${L('done', 'selesai')}</span>${done.length ? `<button type="button" class="linkish tiny" data-stpreset>${L('Reset', 'Set semula')}</button>` : ''}</div>
@@ -44,6 +47,7 @@
       const v = s.video ? SH.video(GV.B.prop, s.video) : null, ok = done.includes(i);
       return `<li class="${ok ? 'ok' : ''}"><details ${i === next || (appr && s.secret && !ok) ? 'open' : ''}><summary><span class="n">${ok ? icon('check', 'sm') : i + 1}</span><b>${t(s.t)}</b>${icon('chevron', 'sm')}</summary><div class="stp-b"><p class="small" style="color:var(--ink-2)">${t(s.d)}</p>
         ${s.card ? GV.cardPick() : ''}
+        ${s.route ? GV.routeStrip(s.route) : ''}
         ${s.img ? `<button type="button" data-img="${s.img}" data-cap="${esc(t(s.t))}" style="border:0;padding:0;margin-top:8px;border-radius:14px;overflow:hidden;width:100%;max-width:280px;cursor:zoom-in;display:block">${SH.pic(s.img, { alt: t(s.t), sizes: '280px', style: 'aspect-ratio:4/3;object-fit:cover;width:100%' })}</button>` : ''}
         ${v ? `<a class="btn soft sm" style="margin-top:8px" href="${SH.ytUrl(v)}" target="_blank" rel="noopener">${icon('youtube', 'sm')}${L('Video', 'Video')}: ${esc(t(v.t))}</a>` : ''}
         ${s.secret ? `<div style="margin-top:8px">${GV.secretBox(s.secret)}</div>` : ''}
@@ -125,9 +129,10 @@
       el.setAttribute('aria-label', L('Arrival guide', 'Panduan ketibaan'));
       el.innerHTML = `<div class="a-top"><button class="icon-btn" data-x aria-label="${L('Close', 'Tutup')}">${icon('x')}</button><div class="progress" aria-hidden="true"><i style="width:${(i + 1) / steps.length * 100}%"></i></div><b class="small">${i + 1}/${steps.length}</b></div>
         <div class="a-body fade-in">
-          ${s.img ? `<div class="a-img">${SH.pic(s.img, { alt: t(s.t), style: 'width:100%;height:100%;object-fit:cover' })}</div>` : `<div class="a-img ph">${icon(i === steps.length - 1 ? 'door' : 'map', 'xl')}</div>`}
+          ${s.img || s.route ? `<div class="a-img">${SH.pic(s.img || s.route[0].img, { alt: t(s.t), style: 'width:100%;height:100%;object-fit:cover' })}</div>` : `<div class="a-img ph">${icon(i === steps.length - 1 ? 'door' : 'map', 'xl')}</div>`}
           <div class="eyebrow">${L('Step', 'Langkah')} ${i + 1}</div><h2>${t(s.t)}</h2><p class="d">${t(s.d)}</p>
           ${s.card ? GV.cardPick() : ''}
+          ${s.route ? GV.routeStrip(s.route) : ''}
           ${v ? `<div style="margin-top:14px">${SH.vrow(v)}</div>` : ''}
           ${s.secret ? `<div style="margin-top:14px">${GV.secretBox(s.secret)}</div>` : ''}
           ${!approved ? `<div class="notice warn" style="margin-top:14px">${icon('info')}<div class="small">${L('Preview mode — private codes appear only after access is approved.', 'Mod pratonton — kod peribadi hanya selepas akses diluluskan.')}</div></div>` : ''}

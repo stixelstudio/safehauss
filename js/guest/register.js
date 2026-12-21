@@ -38,7 +38,7 @@
         ${SH.chips('tr', [{ v: 'car', ic: 'car', label: L('Own car', 'Kereta sendiri') }, { v: 'ehailing', ic: 'taxi', label: L('Grab / taxi', 'Grab / teksi') }], d.transport)}<span class="err">${L('Please choose one', 'Sila pilih satu')}</span></div>
       ${d.transport === 'car' ? `
         <div class="field" style="margin-top:16px"><span class="label">${L('How many cars?', 'Berapa buah kereta?')}</span>${SH.chips('cc', [1, 2, 3].map((n) => ({ v: n, label: String(n) })), d.carCount)}</div>
-        ${kj ? `${d.carCount > 1 ? `<div class="notice warn" style="margin-top:10px">${icon('alert')}<div class="small"><b>${L('Only 1 resident bay included', 'Hanya 1 petak resident disediakan')}</b>${L('Extra cars need overnight visitor-parking approval from management (not guaranteed).', 'Kereta tambahan perlu kelulusan parking visitor overnight dari pengurusan (tidak dijamin).')}</div></div>` : ''}
+        ${kj ? `${d.carCount > 1 ? `<div class="notice warn" style="margin-top:10px">${icon('alert')}<div class="small"><b>${L('Only 1 resident bay included', 'Hanya 1 petak resident disediakan')}</b>${L('Tell your host at least 3 days before arrival. Your host registers overnight Visitor parking for the extra car.', 'Maklumkan host sekurang-kurangnya 3 hari sebelum tiba. Host akan daftarkan parking Visitor overnight untuk kereta tambahan.')}</div></div>` : ''}
           <p class="small muted" style="margin-top:10px">${icon('info', 'sm')} ${L('Needed for the management Visitor QR at the guardhouse.', 'Diperlukan untuk Visitor QR pengurusan di pondok guard.')}</p>
           ${d.vehicles.slice(0, d.carCount).map(veh).join('')}
           <datalist id="carModels">${SH.CAR_MODELS.map((m) => `<option value="${m}">`).join('')}</datalist>`
