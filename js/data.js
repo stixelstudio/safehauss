@@ -240,6 +240,71 @@ SH.PROPS = {
         d: { en: 'Riders are NOT allowed to come up to the unit — you must come down to collect. Orders are left at the LOADING BAY (RESIDENCE) on Level 1, the same level as the Visitor parking: walk towards the front, in the direction of the apartment exit. There is a section for parcels and a section for food delivery, watched by the guard.', ms: 'Rider TIDAK dibenarkan naik ke unit — tetamu perlu turun sendiri untuk ambil. Pesanan diletak di LOADING BAY (RESIDENCE) Tingkat 1, aras sama dengan parking Visitor: jalan ke depan menghala ke exit apartment. Ada ruang untuk parcel dan ruang untuk food delivery, dijaga oleh guard.' },
         img: ['assets/guide/kj-food-1-bay.jpg', 'assets/guide/kj-food-2-pickup.jpg'] }
     ],
+    outIn: {
+      car: [
+        { dir: 'out', t: { en: 'Down to your car (Level 5)', ms: 'Turun ke kereta (Tingkat 5)' }, d: { en: 'Normal lift (not the Fire Lift): tap the card at the slot below the buttons and press 5. To leave the lift lobby, press the white DOOR EXIT button, then PULL the door.', ms: 'Lif biasa (bukan Lif Bomba): tap kad di slot bawah butang dan tekan 5. Untuk keluar dari lobi lif, tekan butang putih DOOR EXIT, kemudian TARIK pintu.' },
+          route: [
+            { n: 'L1', img: 'assets/guide/kj-l5-13-lift-tap.jpg', t: { en: 'In the lift: tap card, press 5', ms: 'Dalam lif: tap kad, tekan 5' } },
+            { n: 'L2', img: 'assets/guide/kj-exit-button.jpg', t: { en: 'White DOOR EXIT → PULL (not the blue button)', ms: 'Butang putih DOOR EXIT → TARIK (bukan biru)' } }
+          ] },
+        { dir: 'out', t: { en: 'Drive down to the ground', ms: 'Pandu turun ke bawah' }, d: { en: 'Leave YOUR BAY, turn LEFT and follow the EXIT signs: RIGHT, RIGHT again, then LEFT at ← EXIT. Take the narrow L4 ramp down slowly. At the bottom follow the arrow out to the open-air car park.', ms: 'Keluar LOT ANDA, belok KIRI dan ikut papan EXIT: KANAN, KANAN lagi, kemudian KIRI di ← EXIT. Turun ramp T4 yang sempit perlahan-lahan. Di bawah, ikut anak panah keluar ke parking terbuka.' },
+          route: [
+            { n: 'K1', img: 'assets/guide/kj-co-1-exit.jpg', t: { en: 'Leave YOUR BAY: LEFT, follow EXIT', ms: 'Keluar LOT ANDA: KIRI, ikut EXIT' } },
+            { n: 'K2', img: 'assets/guide/kj-co-2-right.jpg', t: { en: 'RIGHT, then RIGHT again', ms: 'KANAN, kemudian KANAN lagi' } },
+            { n: 'K3', img: 'assets/guide/kj-co-3-left.jpg', t: { en: 'LEFT at ← EXIT', ms: 'KIRI di ← EXIT' } },
+            { n: 'K4', img: 'assets/guide/kj-co-4-ramp.jpg', t: { en: 'L4 ramp: narrow, go slowly', ms: 'Ramp T4: sempit, perlahan' } },
+            { n: 'K6', img: 'assets/guide/kj-co-6-l2.jpg', t: { en: 'At the bottom: follow the arrow', ms: 'Di bawah: ikut anak panah' } },
+            { n: 'K7', img: 'assets/guide/kj-co-7-open.jpg', t: { en: 'Out to the open-air car park', ms: 'Keluar ke parking terbuka' } }
+          ] },
+        { dir: 'out', t: { en: 'One-way road → guardhouse (Resident lane)', ms: 'Jalan sehala → pondok guard (lorong Resident)' }, d: { en: 'From the open-air car park turn LEFT and follow JALAN SEHALA and the arrows to the guardhouse. Use the LEFT lane (Resident): hold your card to the white reader — it lights green and the barrier opens.', ms: 'Dari parking terbuka belok KIRI, ikut JALAN SEHALA dan anak panah ke pondok guard. Guna lorong KIRI (Resident): halakan kad ke reader putih — lampu hijau menyala dan palang terbuka.' },
+          route: [
+            { n: 'E1', img: 'assets/guide/kj-co-e1-oneway.jpg', t: { en: 'Turn LEFT: JALAN SEHALA', ms: 'Belok KIRI: JALAN SEHALA' } },
+            { n: 'E2', img: 'assets/guide/kj-co-e2-road.jpg', t: { en: 'Follow the arrows to the guard', ms: 'Ikut anak panah ke guard' } },
+            { n: 'E3', img: 'assets/guide/kj-co-e3-lanes.jpg', t: { en: 'LEFT lane = Resident (card)', ms: 'Lorong KIRI = Resident (kad)' } },
+            { n: 'E4', img: 'assets/guide/kj-co-e4-reader.jpg', t: { en: 'Hold the card to the white reader → green → barrier opens', ms: 'Halakan kad ke reader putih → hijau → palang buka' } }
+          ] },
+        { dir: 'in', t: { en: 'Coming back: Resident lane → Level 5', ms: 'Balik: lorong Resident → Tingkat 5' }, d: { en: 'Enter through the LEFT lane (Resident) and tap the card. Go STRAIGHT, turn RIGHT at Restoran Mumin, straight past the shuttle bus, tap the card at the barrier by the Refuse Collection Center, then drive up the RESIDENT PARKING ramp to L5.', ms: 'Masuk ikut lorong KIRI (Resident) dan tap kad. Jalan TERUS, belok KANAN di Restoran Mumin, terus lepasi bas shuttle, tap kad di palang dekat Refuse Collection Center, kemudian naik ramp RESIDENT PARKING ke T5.' },
+          route: [
+            { n: 'A3', img: 'assets/guide/kj-gh-3-resident.jpg', t: { en: 'LEFT: Resident lane — tap card', ms: 'KIRI: lorong Resident — tap kad' } },
+            { n: 'C1', img: 'assets/guide/kj-rt-1-straight.jpg', t: { en: 'Go STRAIGHT', ms: 'Jalan TERUS' } },
+            { n: 'C2', img: 'assets/guide/kj-rt-2-mumin.jpg', t: { en: 'RIGHT at Restoran Mumin', ms: 'KANAN di Restoran Mumin' } },
+            { n: 'C4', img: 'assets/guide/kj-rt-4-ramp.jpg', t: { en: 'STRAIGHT past the shuttle bus', ms: 'TERUS lepasi bas shuttle' } },
+            { n: 'C5', img: 'assets/guide/kj-rt-5-barrier.jpg', t: { en: 'Card barrier by the Refuse Collection Center', ms: 'Palang kad dekat Refuse Collection Center' } },
+            { n: 'C6', img: 'assets/guide/kj-rt-6-tap.jpg', t: { en: 'Tap card → STRAIGHT', ms: 'Tap kad → TERUS' } },
+            { n: 'C7', img: 'assets/guide/kj-rt-7-l3.jpg', t: { en: 'RESIDENT PARKING: up the ramp', ms: 'RESIDENT PARKING: naik ramp' } },
+            { n: 'C8', img: 'assets/guide/kj-rt-8-up.jpg', t: { en: 'Up until L5', ms: 'Naik sampai T5' } }
+          ] },
+        { dir: 'in', t: { en: 'Park → lift lobby → Level 8', ms: 'Parking → lobi lif → Tingkat 8' }, d: { en: 'Park in YOUR BAY. Cross to the grey door with the card reader on its LEFT (not the fire door), tap and push. In the lift tap the card, then press 8.', ms: 'Parking di LOT ANDA. Lintas ke pintu kelabu yang ada reader di KIRI (bukan pintu kebakaran), tap dan tolak. Dalam lif tap kad, kemudian tekan 8.' },
+          route: [
+            { n: 'P1', img: 'assets/guide/kj-l5-9-bay-close.jpg', t: { en: 'Park in YOUR BAY', ms: 'Parking di LOT ANDA' } },
+            { n: 'P2', img: 'assets/guide/kj-l5-10-door.jpg', t: { en: 'Grey door, reader on its left', ms: 'Pintu kelabu, reader di kiri' } },
+            { n: 'P3', img: 'assets/guide/kj-l5-11-reader.jpg', t: { en: 'Tap → beep → push', ms: 'Tap → beep → tolak' } },
+            { n: 'P4', img: 'assets/guide/kj-l5-13-lift-tap.jpg', t: { en: 'In the lift: tap card', ms: 'Dalam lif: tap kad' } },
+            { n: 'P5', img: 'assets/guide/kj-l5-14-lift-8.jpg', t: { en: 'Press 8', ms: 'Tekan 8' } }
+          ] }
+      ],
+      walk: [
+        { dir: 'out', t: { en: 'Lift down to Level 1', ms: 'Lif turun ke Tingkat 1' }, d: { en: 'Normal lift → press 1 (no tap needed going down). Leave the lobby with the white DOOR EXIT button, then PULL.', ms: 'Lif biasa → tekan 1 (turun tidak perlu tap). Keluar lobi dengan butang putih DOOR EXIT, kemudian TARIK.' },
+          route: [
+            { n: 'W1', img: 'assets/guide/kj-l1-3-lobby.jpg', t: { en: 'L1 lift lobby', ms: 'Lobi lif T1' } },
+            { n: 'W2', img: 'assets/guide/kj-exit-button.jpg', t: { en: 'White DOOR EXIT → PULL', ms: 'Butang putih DOOR EXIT → TARIK' } }
+          ] },
+        { dir: 'out', t: { en: 'Walk to the guardhouse · Grab pickup', ms: 'Jalan ke pondok guard · ambil Grab' }, d: { en: 'Walk out to the guardhouse at the Residensi Rimbun entrance (ask the guard if unsure). Set your Grab pickup to the roadside in front of the guardhouse — where the red-blue Rapid van stops. Shops are right across the road.', ms: 'Jalan keluar ke pondok guard di pintu masuk Residensi Rimbun (tanya guard jika tak pasti). Set pickup Grab di tepi jalan depan pondok guard — tempat van Rapid merah-biru berhenti. Kedai ada betul-betul di seberang jalan.' },
+          route: [
+            { n: 'W3', img: 'assets/guide/kj-gh-5-guardhouse.jpg', t: { en: 'Grab zone in front of the guardhouse', ms: 'Zon Grab depan pondok guard' } },
+            { n: 'W4', img: 'assets/guide/kj-gh-4-grab.jpg', t: { en: 'Pickup spot: where the Rapid van stops', ms: 'Tempat pickup: hentian van Rapid' } }
+          ] },
+        { dir: 'in', t: { en: 'Coming back on foot', ms: 'Balik berjalan kaki' }, d: { en: 'Get dropped at the guardhouse and walk to Block B, Level 1 (beside the Visitor parking). At the lift-lobby door (green bin beside it) tap the card on the reader to the LEFT, push the door, take a normal lift, tap the card and press 8.', ms: 'Turun di pondok guard dan jalan ke Blok B, Tingkat 1 (sebelah parking Visitor). Di pintu lobi lif (tong hijau di sebelah) tap kad pada reader di KIRI, tolak pintu, naik lif biasa, tap kad dan tekan 8.' },
+          route: [
+            { n: 'W5', img: 'assets/guide/kj-gh-1-sign.jpg', t: { en: 'Residensi Rimbun entrance', ms: 'Pintu masuk Residensi Rimbun' } },
+            { n: 'W6', img: 'assets/guide/kj-l1-1-door.jpg', t: { en: 'L1 lift-lobby door (green bin beside it)', ms: 'Pintu lobi lif T1 (tong hijau di sebelah)' } },
+            { n: 'W7', img: 'assets/guide/kj-l1-2-reader.jpg', t: { en: 'Tap the card LEFT of the door → push', ms: 'Tap kad di KIRI pintu → tolak' } },
+            { n: 'W8', img: 'assets/guide/kj-l5-14-lift-8.jpg', t: { en: 'Lift: tap card, press 8', ms: 'Lif: tap kad, tekan 8' } }
+          ] }
+      ],
+      note: { en: 'Always carry the access card when you go out — without it you cannot get back into the lift lobby, the lift or the Resident lane. Lost card? WhatsApp the host right away.', ms: 'Sentiasa bawa kad akses bila keluar — tanpa kad anda tidak boleh masuk lobi lif, lif atau lorong Resident. Kad hilang? WhatsApp host segera.' },
+      visitor: { en: 'Visitor lane (RIGHT, guard opens manually) is only for your first card pickup and after checkout.', ms: 'Lorong Visitor (KANAN, guard buka manual) hanya untuk ambil kad kali pertama dan selepas checkout.' }
+    },
     care: {
       intro: { en: 'Please treat the home like your own. These are the things that matter most to us — and to the next guest.', ms: 'Sila jaga rumah seperti rumah sendiri. Inilah perkara paling penting untuk kami — dan untuk tetamu seterusnya.' },
       items: [
@@ -250,7 +315,7 @@ SH.PROPS = {
           d: { en: 'Before checkout, put the extra mattress, pillows, blankets and any moved furniture back where they were. Please don’t rehang or cover curtains and doors with your own cloths.', ms: 'Sebelum checkout, kembalikan tilam tambahan, bantal, selimut dan perabot yang dialih ke tempat asal. Jangan ubah atau tutup langsir dan pintu dengan kain sendiri.' },
           img: ['assets/guide/kj-care-bedroom.jpg', 'assets/guide/kj-care-living.jpg', 'assets/guide/kj-care-room2.jpg'] },
         { ic: 'bath', t: { en: 'Used sheets & towels', ms: 'Cadar & tuala kotor' },
-          d: { en: 'Gather them and leave them on the bed. NEVER leave them in the bathroom or on a wet floor — they turn yellow, smell musty and cannot be used again.', ms: 'Kumpul dan letak di atas katil. JANGAN letak dalam bilik air atau atas lantai basah — cadar jadi kuning, berbau kepam dan tidak boleh digunakan semula.' },
+          d: { en: 'Towels: gather them and leave them neatly on the table. Sheets: leave them on the bed. NEVER leave either in the bathroom or on a wet floor — they turn yellow, smell musty and cannot be used again.', ms: 'Tuala: kumpul dan letak kemas di atas meja. Cadar: biar di atas katil. JANGAN letak dalam bilik air atau atas lantai basah — ia akan kuning, berbau hapak dan tidak boleh digunakan lagi.' },
           img: ['assets/guide/kj-care-linen-bath.jpg', 'assets/guide/kj-care-sheet.jpg'] },
         { ic: 'broom', t: { en: 'Housekeeping tools', ms: 'Alat housekeeping' },
           d: { en: 'The mop, vacuum, cloths and trolley are for housekeeping. If you use them, clean them and put them back neatly where you found them.', ms: 'Mop, vakum, kain lap dan troli disediakan untuk housekeeping. Jika anda gunakan, bersihkan dan simpan semula dengan kemas di tempat asal.' },
@@ -300,14 +365,17 @@ SH.PROPS = {
     ],
     ehailing: { en: 'Get dropped off outside the residence entrance and follow the walking route to Block B. No vehicle QR needed — the host will guide you to the Mail Room.', ms: 'Turun di luar pintu masuk residence dan ikut laluan pejalan kaki ke Blok B. Visitor QR kereta tidak diperlukan — host akan bantu panduan ke Mail Room.' },
     checkoutBefore: [
-      { en: 'Collect all belongings (beds, wardrobe, bathroom, chargers, fridge).', ms: 'Kumpul semua barang (katil, almari, bilik air, pengecas, peti sejuk).' },
-      { en: 'Wash used dishes and cups.', ms: 'Basuh pinggan dan cawan yang digunakan.' },
-      { en: 'Tie ALL rubbish and food waste (incl. takeaway packaging) and take it to the Refuse Room next to the unit (middle door of three).', ms: 'Ikat SEMUA sampah dan sisa makanan (termasuk bungkusan Grab) dan bawa ke Refuse Room sebelah rumah (pintu tengah antara tiga pintu).' },
-      { en: 'Put mattresses, pillows, blankets and furniture back where they were.', ms: 'Kemas semula tilam, bantal, selimut dan perabot ke kedudukan asal.' },
-      { en: 'Leave used sheets and towels on the bed — not in the bathroom.', ms: 'Letak cadar dan tuala kotor di atas katil — bukan dalam bilik air.' },
+      { en: 'WET & FOOD WASTE first (a must): leftovers, drinks, fruit peel, Grab and fast-food boxes — tie them up and take them to the Refuse Room next to the unit (middle door of three). Left behind, they breed cockroaches and ants within a day.', ms: 'SAMPAH BASAH & SISA MAKANAN dahulu (wajib): lebihan makanan, air, kulit buah, kotak Grab dan makanan segera — ikat dan bawa ke Refuse Room sebelah rumah (pintu tengah dari tiga). Kalau ditinggal, dalam sehari jadi tempat lipas dan semut membiak.' },
+      { en: 'Then ALL other rubbish in the bins (bedrooms, bathroom, kitchen) — tie and throw it too. Spare bags are under the gas hob.', ms: 'Kemudian SEMUA sampah lain dalam tong (bilik, bilik air, dapur) — ikat dan buang juga. Plastik ganti ada di bawah dapur gas.' },
+      { en: 'Empty the fridge and freezer of your food and drinks.', ms: 'Kosongkan peti sejuk & freezer daripada makanan dan minuman anda.' },
+      { en: 'Wash, dry and put away used dishes, cups and cutlery; leave the sink empty.', ms: 'Basuh, keringkan dan simpan pinggan, cawan dan sudu; biar sinki kosong.' },
+      { en: 'Towels: gather all used towels and leave them neatly on the table.', ms: 'Tuala: kumpul semua tuala yang digunakan dan letak elok, kemas di atas meja.' },
+      { en: 'Used sheets & pillowcases stay on the bed — never in the bathroom or on a wet floor.', ms: 'Cadar & sarung bantal yang digunakan biar di atas katil — jangan dalam bilik air atau atas lantai basah.' },
+      { en: 'Put mattresses, pillows, blankets, furniture and remotes back where they were.', ms: 'Kemas semula tilam, bantal, selimut, perabot dan remote ke tempat asal.' },
       { en: 'Used the mop, vacuum or cloths? Put them back neatly.', ms: 'Guna mop, vakum atau kain lap? Simpan semula dengan kemas.' },
       { en: 'Anything broken or stained? WhatsApp the host before you leave.', ms: 'Ada yang rosak atau kotor? WhatsApp host sebelum keluar.' },
-      { en: 'Switch off aircond, lights, water heater; close taps and windows.', ms: 'Matikan aircond, lampu, water heater; tutup paip dan tingkap.' },
+      { en: 'Switch EVERYTHING off: aircond, fans, lights, water heater, TV; unplug chargers. Close all taps and windows.', ms: 'Tutup SEMUA: aircond, kipas, lampu, water heater, TV; cabut pengecas. Tutup semua paip dan tingkap.' },
+      { en: 'Last look: under the beds, wardrobe, bathroom hooks, sockets (chargers!).', ms: 'Semak kali terakhir: bawah katil, almari, penyangkut bilik air, soket (pengecas!).' },
       { en: 'Lock the door (lift the handle up) and keep the access card with you.', ms: 'Kunci pintu (tarik pemegang ke atas) dan simpan kad akses bersama.' }
     ],
     checkoutRoute: [
@@ -347,16 +415,19 @@ SH.PROPS = {
           { n: 'M4', img: 'assets/guide/kj-mr-4-row.jpg', t: { en: 'Find the only mailbox with a black digital keypad', ms: 'Cari satu-satunya mailbox berkunci digital hitam' } },
           { n: 'M5', img: 'assets/guide/kj-mr-5-box.jpg', t: { en: 'Your mailbox: label shown in Access once approved', ms: 'Mailbox anda: label dipaparkan dalam Akses selepas lulus' } }
         ] },
-      { en: 'Walk back to your car. Re-enter the building by the ramp next to the LOADING BAY (RESIDENCE) sign, follow the EXIT signs to Visitor parking and the gate — the guard opens the barrier manually.', ms: 'Kembali ke kereta. Masuk semula ke bangunan ikut ramp sebelah papan LOADING BAY (RESIDENCE), ikut papan EXIT ke parking Visitor dan ke gate — guard akan buka palang secara manual.',
+      { en: 'Walk back to your car. From the open-air car park turn LEFT and follow the one-way road (JALAN SEHALA) and the arrows to the guard exit. Use the RIGHT lane beside the guard (Visitor) — you no longer have a card, so the guard opens the barrier manually. The LEFT lane is for residents with a card.', ms: 'Kembali ke kereta. Dari parking terbuka belok KIRI dan ikut jalan sehala (JALAN SEHALA) serta anak panah ke pondok guard. Guna lorong KANAN sebelah guard (Visitor) — anda tiada kad lagi, jadi guard akan buka palang secara manual. Lorong KIRI untuk resident yang ada kad.',
         route: [
-          { n: 'X1', img: 'assets/guide/kj-co-x1-reenter.jpg', t: { en: 'Re-enter by the ramp next to LOADING BAY (RESIDENCE)', ms: 'Masuk semula ikut ramp sebelah LOADING BAY (RESIDENCE)' } }
+          { n: 'E1', img: 'assets/guide/kj-co-e1-oneway.jpg', t: { en: 'From the open-air car park: LEFT, follow JALAN SEHALA', ms: 'Dari parking terbuka: KIRI, ikut JALAN SEHALA' } },
+          { n: 'E2', img: 'assets/guide/kj-co-e2-road.jpg', t: { en: 'Follow the arrows straight to the guardhouse', ms: 'Ikut anak panah terus ke pondok guard' } },
+          { n: 'E3', img: 'assets/guide/kj-co-e3-lanes.jpg', t: { en: 'Exit barrier: use the RIGHT lane (Visitor)', ms: 'Palang keluar: guna lorong KANAN (Visitor)' } },
+          { n: 'E4', img: 'assets/guide/kj-co-e4-reader.jpg', t: { en: 'LEFT lane = Resident card reader (not for checkout)', ms: 'Lorong KIRI = reader kad Resident (bukan untuk checkout)' } }
         ] }
     ],
     videos: [
       { id: 'wiRI6faw5-A', no: '01', g: 'arrive', mode: 'car', t: { en: 'Self check-in by car', ms: 'Check-in kereta sendiri' } },
       { id: '8t1aZxwLDYQ', no: '02', g: 'arrive', mode: 'car', t: { en: 'Visitor parking → Resident parking', ms: 'Parking Visitor → Parking Resident' } },
       { id: 'Sj_1OgEiPt8', no: '03', g: 'arrive', mode: 'ehailing', short: true, t: { en: 'Self check-in by taxi / e-hailing', ms: 'Check-in teksi / e-hailing' } },
-      { id: 'h_lMM3YoZvs', no: '04', g: 'checkout', mode: 'all', short: true, t: { en: 'Refuse room location', ms: 'Lokasi bilik sampah' } },
+      { id: 'h_lMM3YoZvs', no: '04', g: 'co-before', mode: 'all', short: true, t: { en: 'Refuse room location', ms: 'Lokasi bilik sampah' } },
       { id: 'rqveOit2N8c', no: '05', g: 'checkout', mode: 'car', t: { en: 'Self checkout by car', ms: 'Checkout kereta sendiri' } },
       { id: 'dr77CX0Wyrk', no: '06', g: 'checkout', mode: 'ehailing', short: true, t: { en: 'Self checkout by Grab / e-hailing', ms: 'Checkout Grab / e-hailing' } },
       { id: 'TNQ9j2p5Tz0', no: '07', g: 'house', mode: 'all', short: true, t: { en: 'Level 6: pool & facilities', ms: 'Tingkat 6: kolam & kemudahan' } },
@@ -535,21 +606,37 @@ SH.PROPS = {
 /* ---------------- Nearby places (opens Google Maps search; no distances claimed — owner to verify list) ---------------- */
 SH.NEARBY = {
   kj: [
-    { ic: 'cook', t: { en: 'Good food', ms: 'Makanan best' }, items: [
-      { n: 'Sate Kajang Haji Samuri', d: { en: 'The famous Kajang satay', ms: 'Sate Kajang yang terkenal' } },
-      { n: 'Restoran Kajang 2', q: 'restoran sedap Kajang 2', d: { en: 'Highly rated restaurants nearby', ms: 'Restoran rating tinggi berhampiran' } },
-      { n: 'Kafe Kajang 2', q: 'cafe near Kajang 2 Selangor', d: { en: 'Cafés for breakfast & coffee', ms: 'Kafe untuk sarapan & kopi' } }
+    { ic: 'cook', t: { en: 'Right outside the guardhouse', ms: 'Depan pintu guard' }, items: [
+      { n: '99 Speedmart', q: '99 Speedmart Kajang 2 Canopy Hills', d: { en: 'Groceries, drinks & snacks — across the road', ms: 'Barang runcit, minuman & snek — seberang jalan' } },
+      { n: 'MIXUE', q: 'Mixue Kajang 2', d: { en: 'Ice cream & bubble tea', ms: 'Aiskrim & minuman' } },
+      { n: 'Restoran Ayam Gepuk Tomyam Ayra', q: 'Ayam Gepuk Tomyam Ayra Kajang 2', d: { en: 'Ayam gepuk & tomyam', ms: 'Ayam gepuk & tomyam' } },
+      { n: 'Restoran Mi Tarik Yi Ti Pa', q: 'Mi Tarik Yi Ti Pa Kajang 2', d: { en: 'Hand-pulled noodles', ms: 'Mi tarik' } },
+      { n: 'Restoran Mumin', q: 'Restoran Mumin Canopy Hills Kajang', d: { en: 'Inside the residence, on the way to the car park', ms: 'Dalam kawasan residensi, laluan ke parking' } }
     ] },
-    { ic: 'book', t: { en: 'Universities', ms: 'Universiti' }, items: [
+    { ic: 'star', t: { en: 'Kajang favourites', ms: 'Makanan terkenal Kajang' }, items: [
+      { n: 'Sate Kajang Haji Samuri', d: { en: 'The famous Kajang satay · Kajang town', ms: 'Sate Kajang yang terkenal · bandar Kajang' } },
+      { n: 'Restoran Kajang 2', q: 'restoran sedap Kajang 2', d: { en: 'Highly rated restaurants nearby', ms: 'Restoran rating tinggi berhampiran' } },
+      { n: 'Kafe Kajang 2', q: 'cafe near Kajang 2 Selangor', d: { en: 'Cafés for breakfast & coffee', ms: 'Kafe untuk sarapan & kopi' } },
+      { n: 'Plaza Metro Kajang', d: { en: 'Kajang town centre · shopping', ms: 'Pusat bandar Kajang · beli-belah' } }
+    ] },
+    { ic: 'book', t: { en: 'Universities & colleges', ms: 'Universiti & kolej' }, items: [
       { n: 'University of Nottingham Malaysia', d: { en: 'Semenyih campus', ms: 'Kampus Semenyih' } },
       { n: 'Universiti Tenaga Nasional (UNITEN)', q: 'UNITEN Putrajaya Campus Kajang', d: { en: 'Putrajaya campus, Kajang', ms: 'Kampus Putrajaya, Kajang' } },
+      { n: 'New Era University College', q: 'New Era University College Kajang', d: { en: 'Kajang', ms: 'Kajang' } },
       { n: 'Universiti Kebangsaan Malaysia (UKM)', q: 'Universiti Kebangsaan Malaysia Bangi', d: { en: 'Bangi', ms: 'Bangi' } },
-      { n: 'New Era University College', q: 'New Era University College Kajang', d: { en: 'Kajang', ms: 'Kajang' } }
+      { n: 'Universiti Putra Malaysia (UPM)', q: 'Universiti Putra Malaysia Serdang', d: { en: 'Serdang', ms: 'Serdang' } }
     ] },
-    { ic: 'star', t: { en: 'Shopping & places', ms: 'Beli-belah & tempat menarik' }, items: [
-      { n: 'Plaza Metro Kajang', d: { en: 'Kajang town centre', ms: 'Pusat bandar Kajang' } },
-      { n: 'MRT Kajang', q: 'MRT Kajang station', d: { en: 'Train into Kuala Lumpur', ms: 'Tren ke Kuala Lumpur' } },
-      { n: 'Putrajaya', q: 'Masjid Putra Putrajaya', d: { en: 'Lakes, bridges & Putra Mosque', ms: 'Tasik, jambatan & Masjid Putra' } }
+    { ic: 'sun', t: { en: 'Sightseeing & nature', ms: 'Tempat menarik & alam' }, items: [
+      { n: 'Bukit Broga', q: 'Bukit Broga Semenyih', d: { en: 'Sunrise hike — start early, bring water', ms: 'Mendaki waktu matahari terbit — mula awal, bawa air' } },
+      { n: 'Hutan Lipur Sungai Tekala', q: 'Hutan Lipur Sungai Tekala Semenyih', d: { en: 'River & waterfall picnic spot', ms: 'Sungai & air terjun untuk berkelah' } },
+      { n: 'Putrajaya', q: 'Masjid Putra Putrajaya', d: { en: 'Lakes, bridges, Putra Mosque & lake cruise', ms: 'Tasik, jambatan, Masjid Putra & bot tasik' } },
+      { n: 'Pekan Kajang', q: 'Kajang town Selangor', d: { en: 'Old town, satay & local food', ms: 'Pekan lama, sate & makanan tempatan' } }
+    ] },
+    { ic: 'globe', t: { en: 'To KL & KLCC', ms: 'Ke KL & KLCC' }, items: [
+      { n: 'KLCC · Menara Petronas', q: 'Petronas Twin Towers KLCC', dir: true, d: { en: 'Via the highway — usually about 45–60 min, longer at rush hour. Tap for live directions.', ms: 'Ikut lebuh raya — biasanya lebih kurang 45–60 min, lebih lama waktu puncak. Tekan untuk arah semasa.' } },
+      { n: 'MRT Kajang', q: 'MRT Kajang station', d: { en: 'Kajang line → Bukit Bintang (walk to Pavilion & KLCC) — or change at Pasar Seni to the LRT for KLCC station', ms: 'Laluan Kajang → Bukit Bintang (jalan kaki ke Pavilion & KLCC) — atau tukar di Pasar Seni ke LRT untuk stesen KLCC' } },
+      { n: 'MRT Stadium Kajang', q: 'MRT Stadium Kajang station', d: { en: 'Same MRT line · parking near the station', ms: 'Laluan MRT yang sama · ada parking berhampiran stesen' } },
+      { n: 'KTM Kajang', q: 'KTM Kajang station', d: { en: 'Commuter train to KL Sentral', ms: 'Komuter ke KL Sentral' } }
     ] },
     { ic: 'shield', t: { en: 'Health', ms: 'Kesihatan' }, items: [
       { n: 'Hospital Kajang', d: { en: 'Government hospital · emergency 999', ms: 'Hospital kerajaan · kecemasan 999' } },
@@ -589,6 +676,7 @@ SH.NEARBY_SEARCH = [
   { ic: 'car', q: 'petrol station', t: { en: 'Petrol', ms: 'Stesen minyak' } }
 ];
 SH.mapsSearch = (q) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
+SH.mapsDir = (q) => 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(q);
 
 /* Direct nightly rates — editable in Host → Settings. Weekend = Fri & Sat nights.
    Kajang 2 confirmed by owner; Sutera Bay values are examples until confirmed. */
