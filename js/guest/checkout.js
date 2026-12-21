@@ -22,7 +22,7 @@
     const B = GV.B, P = GV.P(), m = GV.mode(), T = SH.times(B);
     const vids = P.videos.filter((v) => v.g === 'checkout' && (v.mode === 'all' || v.mode === m));
     const route = B.prop === 'kj' && m === 'ehailing'
-      ? [{ en: 'Take the lift down to Level 1 with the access card.', ms: 'Turun lif ke Tingkat 1 bersama kad akses.' }, { en: 'Walk to Mail Room Block B and return the card to your mailbox.', ms: 'Jalan ke Mail Room Blok B dan pulangkan kad ke mailbox.' }, { en: 'Turn RIGHT to relock, then take a photo as proof.', ms: 'Pusing KANAN untuk kunci semula, kemudian ambil gambar sebagai bukti.' }, { en: 'Wait for your Grab at the guardhouse.', ms: 'Tunggu Grab di pondok guard.' }]
+      ? [{ en: 'Take the lift down to Level 1. To leave the lobby, press the white DOOR EXIT button, then pull the door.', ms: 'Turun lif ke Tingkat 1. Untuk keluar dari lobi, tekan butang putih DOOR EXIT, kemudian tarik pintu.' }, { en: 'Walk to Mail Room Block B and return the card to your mailbox.', ms: 'Jalan ke Mail Room Blok B dan pulangkan kad ke mailbox.' }, { en: 'Turn RIGHT to relock, then take a photo as proof.', ms: 'Pusing KANAN untuk kunci semula, kemudian ambil gambar sebagai bukti.' }, { en: 'Wait for your Grab at the guardhouse.', ms: 'Tunggu Grab di pondok guard.' }]
       : P.checkoutRoute;
     return `<div class="section"><section class="card tint blush deco fade-in">
         <div class="eyebrow">${L('Checkout day', 'Hari checkout')} · ${SH.fmtDate(B.checkOut)}</div>
