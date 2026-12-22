@@ -28,6 +28,7 @@
   const COPY = {
     kj: {
       title: B('Your Home Away from Home.', 'Jauh dari Rumah, Tetapi Tetap Rasa Seperti di Rumah.'),
+      hl: B('Home Away from Home', 'Seperti di Rumah'), finalHl: B('at Home', 'Ruang yang Selesa'),
       lead: B('A thoughtfully prepared two-bedroom apartment with a pool, a children’s playground and everyday conveniences close by.', 'Apartment dua bilik yang selesa untuk keluarga, dengan kolam renang, taman permainan dan kemudahan harian yang mudah diakses.'),
       priceLbl: B('Entire apartment from', 'Seluruh apartment dari'),
       cta2: B('Explore Your Stay', 'Terokai Penginapan'),
@@ -81,6 +82,7 @@
     },
     kk: {
       title: B('Explore Sabah by Day. Come Home to Comfort.', 'Terokai Sabah. Pulang ke Ruang yang Selesa.'),
+      hl: B('Sabah|Comfort', 'Sabah|Selesa'), finalHl: B('Sabah', 'Sabah'),
       lead: B('Enjoy Kota Kinabalu with comfortable accommodation, city views and flexible spaces for couples, families and groups of up to 7 guests.', 'Nikmati percutian di Kota Kinabalu dengan penginapan yang selesa, pemandangan bandar dan pilihan ruang untuk pasangan, keluarga serta kumpulan sehingga 7 tetamu.'),
       priceLbl: B('From', 'Dari'),
       cta2: B('Explore Our Stays', 'Terokai Penginapan Kami'),
@@ -155,35 +157,48 @@
   };
 
   const FAQ = () => [
-    [B('How many guests, and what are the beds?', 'Berapa ramai boleh menginap, dan apa susunan katil?'), KK
+    ['guests', B('How many guests, and what are the beds?', 'Berapa ramai boleh menginap, dan apa susunan katil?'), KK
       ? B('Room 1: up to 3 (1 queen + 1 single). Room 2: up to 4 (queen bedroom + 2 singles in the living area). Entire Residence: up to 7 (2 queens + 3 singles). Please stay within the maximum for your space.', 'Room 1: sehingga 3 orang (1 queen + 1 single). Room 2: sehingga 4 orang (bilik queen + 2 single di ruang tamu). Seluruh Rumah: sehingga 7 orang (2 queen + 3 single). Sila ikut had maksimum ruang anda.')
       : B('Up to 5 guests: a queen in the master bedroom, a single + pull-out single in Bedroom 2, and an extra mattress for the 5th guest.', 'Sehingga 5 orang: katil queen di bilik utama, single + pull-out single di Bilik 2, dan tilam tambahan untuk tetamu ke-5.')],
-    KK ? [B('Do Room 1 and Room 2 share any space?', 'Adakah Room 1 dan Room 2 berkongsi ruang?'), B('Only the entrance foyer is shared. Each space has its own lockable door, bathroom and kitchenette, with no internal connecting door. Please use only the space you reserved.', 'Hanya foyer pintu masuk yang dikongsi. Setiap ruang mempunyai pintu berkunci, bilik air dan kitchenette sendiri, tanpa pintu dalaman yang menghubungkan kedua-dua unit. Gunakan ruang yang ditempah sahaja.')] : null,
-    [B('Is parking included?', 'Adakah parking disediakan?'), KK
+    KK ? ['share', B('Do Room 1 and Room 2 share any space?', 'Adakah Room 1 dan Room 2 berkongsi ruang?'), B('Only the entrance foyer is shared. Each space has its own lockable door, bathroom and kitchenette, with no internal connecting door. Please use only the space you reserved.', 'Hanya foyer pintu masuk yang dikongsi. Setiap ruang mempunyai pintu berkunci, bilik air dan kitchenette sendiri, tanpa pintu dalaman yang menghubungkan kedua-dua unit. Gunakan ruang yang ditempah sahaja.')] : null,
+    ['parking', B('Is parking included?', 'Adakah parking disediakan?'), KK
       ? B('Building parking is paid: first 15 minutes free, RM2 for the first 2 hours, then RM1 per hour. Park in any empty bay not marked RESERVED. Parking is not free.', 'Parking bangunan berbayar: 15 minit pertama percuma, RM2 untuk 2 jam pertama, kemudian RM1 sejam. Parking di mana-mana petak kosong tanpa label RESERVED. Parking tidak percuma.')
       : B('Yes, one covered resident parking bay is included. Bringing a second car? Tell us at least 3 days before so we can help with visitor parking.', 'Ya, satu petak parking resident berbumbung disediakan. Bawa kereta kedua? Beritahu sekurang-kurangnya 3 hari awal supaya kami bantu urusan parking pelawat.')],
-    [B('When can we use the pool?', 'Bila boleh guna kolam renang?'), KK
+    ['pool', B('When can we use the pool?', 'Bila boleh guna kolam renang?'), KK
       ? B('The shared pool is on Level 5, open 9 AM – 9 PM and closed on Mondays. Hours may change during maintenance.', 'Kolam berkongsi di Tingkat 5, buka 9 pagi – 9 malam dan tutup pada hari Isnin. Waktu boleh berubah semasa penyelenggaraan.')
       : B('The pool and playground are on Level 6, 7 AM – 10 PM. Children must be supervised. Sky Garden (Level 27) is subject to building access.', 'Kolam dan taman permainan di Tingkat 6, 7 pagi – 10 malam. Kanak-kanak mesti diawasi. Sky Garden (Tingkat 27) tertakluk akses bangunan.')],
-    [B('Is there Wi-Fi?', 'Ada Wi-Fi?'), KK
+    ['wifi', B('Is there Wi-Fi?', 'Ada Wi-Fi?'), KK
       ? B('There is open Wi-Fi on Level 10, but it is not a private in-unit network. If you need reliable internet for work, please bring mobile data.', 'Ada Wi-Fi terbuka di Tingkat 10, tetapi ia bukan rangkaian peribadi dalam unit. Jika perlu internet yang stabil untuk kerja, sila bawa data mudah alih.')
       : B('Yes, the apartment has Wi-Fi and a Smart TV.', 'Ya, apartment ada Wi-Fi dan Smart TV.')],
-    [B('Can we cook?', 'Boleh memasak?'), KK
+    ['cook', B('Can we cook?', 'Boleh memasak?'), KK
       ? B('Each space has a kitchenette with a fridge, microwave, kettle and water filter: ideal for drinks and light meals.', 'Setiap ruang ada kitchenette dengan peti sejuk, microwave, cerek dan penapis air: sesuai untuk minuman dan makanan ringan.')
       : B('Yes, there is a full kitchen with a gas hob, fridge, microwave and Coway hot & cold water.', 'Ya, ada dapur penuh dengan dapur gas, peti sejuk, microwave dan Coway air panas & sejuk.')],
-    [B('How does self check-in work? Can we arrive late?', 'Bagaimana self check-in? Boleh tiba lewat?'), B(`After your booking is confirmed you receive your own stay link with a step-by-step photo guide. Check in any time from ${P.checkIn}, including late at night.`, `Selepas tempahan disahkan, anda terima link penginapan sendiri dengan panduan bergambar langkah demi langkah. Check-in bila-bila masa dari ${SH.fmtTime('15:00')}, termasuk lewat malam.`)],
-    [B('Early check-in or late checkout?', 'Check-in awal atau checkout lewat?'), B(`Check-in is from ${P.checkIn} and checkout by ${P.checkOut}. Early check-in or late checkout depends on the calendar: ask the host on WhatsApp.`, `Check-in dari ${SH.fmtTime('15:00')} dan checkout sebelum ${SH.fmtTime('11:00')}. Check-in awal atau checkout lewat bergantung kalendar: tanya host di WhatsApp.`)],
-    [B('How do payment, deposit and cancellation work?', 'Bagaimana bayaran, deposit dan pembatalan?'), B(`No payment is taken on this page. The host confirms availability, the final price, payment method and cancellation terms before you pay. Direct bookings have a refundable RM${dep()} security deposit, shown separately and returned within ${P.refundDays || 3} days after checkout if there is no damage or missing item.`, `Tiada bayaran di laman ini. Host akan sahkan kekosongan, harga akhir, cara bayaran dan terma pembatalan sebelum anda membayar. Tempahan terus ada deposit keselamatan RM${dep()} yang dinyatakan berasingan dan dipulangkan dalam ${P.refundDays || 3} hari selepas checkout jika tiada kerosakan atau barang hilang.`)],
-    [B('Can we bring extra guests?', 'Boleh bawa tetamu tambahan?'), B('Please keep within the maximum for your space. This keeps everyone comfortable and follows building rules.', 'Sila ikut had maksimum ruang anda. Ini supaya semua selesa dan mematuhi peraturan bangunan.')],
-    [B('Weekday, weekend and public holiday rates?', 'Harga hari biasa, hujung minggu dan cuti umum?'), B('Sunday–Thursday nights use the weekday rate; Friday and Saturday nights use the weekend rate. Public holiday and festive season prices are confirmed by the host.', 'Malam Ahad–Khamis ikut harga hari biasa; malam Jumaat dan Sabtu ikut harga hujung minggu. Harga cuti umum dan musim perayaan disahkan oleh host.')],
-    [B('Why is Airbnb a different price?', 'Kenapa harga Airbnb berbeza?'), B('Airbnb sets its own fees and terms, so the price there may differ from our direct rate. Airbnb bookings follow Airbnb’s terms.', 'Airbnb ada caj dan terma sendiri, jadi harga di sana mungkin berbeza daripada harga terus kami. Tempahan Airbnb ikut terma Airbnb.')],
-    [B('Smoking, pets or parties?', 'Merokok, haiwan atau parti?'), B('Sorry, no smoking or vaping, no pets and no unauthorised parties. Quiet hours are 10 PM – 8 AM.', 'Maaf, tiada merokok atau vape, tiada haiwan peliharaan dan tiada parti tanpa kebenaran. Waktu senyap 10 malam – 8 pagi.')]
+    ['checkin', B('How does self check-in work? Can we arrive late?', 'Bagaimana self check-in? Boleh tiba lewat?'), B(`After your booking is confirmed you receive your own stay link with a step-by-step photo guide. Check in any time from ${P.checkIn}, including late at night.`, `Selepas tempahan disahkan, anda terima link penginapan sendiri dengan panduan bergambar langkah demi langkah. Check-in bila-bila masa dari ${SH.fmtTime('15:00')}, termasuk lewat malam.`)],
+    ['early', B('Early check-in or late checkout?', 'Check-in awal atau checkout lewat?'), B(`Check-in is from ${P.checkIn} and checkout by ${P.checkOut}. Early check-in or late checkout depends on the calendar: ask the host on WhatsApp.`, `Check-in dari ${SH.fmtTime('15:00')} dan checkout sebelum ${SH.fmtTime('11:00')}. Check-in awal atau checkout lewat bergantung kalendar: tanya host di WhatsApp.`)],
+    ['pay', B('How do payment, deposit and cancellation work?', 'Bagaimana bayaran, deposit dan pembatalan?'), B(`No payment is taken on this page. The host confirms availability, the final price, payment method and cancellation terms before you pay. Direct bookings have a refundable RM${dep()} security deposit, shown separately and returned within ${P.refundDays || 3} days after checkout if there is no damage or missing item.`, `Tiada bayaran di laman ini. Host akan sahkan kekosongan, harga akhir, cara bayaran dan terma pembatalan sebelum anda membayar. Tempahan terus ada deposit keselamatan RM${dep()} yang dinyatakan berasingan dan dipulangkan dalam ${P.refundDays || 3} hari selepas checkout jika tiada kerosakan atau barang hilang.`)],
+    ['extra', B('Can we bring extra guests?', 'Boleh bawa tetamu tambahan?'), B('Please keep within the maximum for your space. This keeps everyone comfortable and follows building rules.', 'Sila ikut had maksimum ruang anda. Ini supaya semua selesa dan mematuhi peraturan bangunan.')],
+    ['rates', B('Weekday, weekend and public holiday rates?', 'Harga hari biasa, hujung minggu dan cuti umum?'), B('Sunday–Thursday nights use the weekday rate; Friday and Saturday nights use the weekend rate. Public holiday and festive season prices are confirmed by the host.', 'Malam Ahad–Khamis ikut harga hari biasa; malam Jumaat dan Sabtu ikut harga hujung minggu. Harga cuti umum dan musim perayaan disahkan oleh host.')],
+    ['airbnb', B('Why is Airbnb a different price?', 'Kenapa harga Airbnb berbeza?'), B('Airbnb sets its own fees and terms, so the price there may differ from our direct rate. Airbnb bookings follow Airbnb’s terms.', 'Airbnb ada caj dan terma sendiri, jadi harga di sana mungkin berbeza daripada harga terus kami. Tempahan Airbnb ikut terma Airbnb.')],
+    ['rules', B('Smoking, pets or parties?', 'Merokok, haiwan atau parti?'), B('Sorry, no smoking or vaping, no pets and no unauthorised parties. Quiet hours are 10 PM – 8 AM.', 'Maaf, tiada merokok atau vape, tiada haiwan peliharaan dan tiada parti tanpa kebenaran. Waktu senyap 10 malam – 8 pagi.')]
   ].filter(Boolean);
+
+  const FQ = { guests: ['users', 'stay'], share: ['door', 'stay'], parking: ['car', 'facil'], pool: ['pool', 'facil'], wifi: ['wifi', 'facil'], cook: ['cook', 'facil'], checkin: ['key', 'book'], early: ['clock', 'book'], pay: ['wallet', 'book'], rates: ['calendar', 'book'], airbnb: ['globe', 'book'], extra: ['users', 'rules'], rules: ['nosmoke', 'rules'] };
+  const FCAT = () => [['all', L('All', 'Semua'), 'list'], ['stay', L('Your stay', 'Penginapan'), 'home'], ['facil', L('Facilities', 'Kemudahan'), 'pool'], ['book', L('Booking & payment', 'Tempahan & bayaran'), 'wallet'], ['rules', L('House rules', 'Peraturan'), 'lock']];
+  const FNOTE = () => ({
+    parking: KK ? B('Parking is paid and not included in the rate.', 'Parking berbayar dan tidak termasuk dalam harga.') : B('Second car? Tell the host at least 3 days before.', 'Kereta kedua? Maklumkan host sekurang-kurangnya 3 hari awal.'),
+    wifi: KK ? B('Bring mobile data if you need reliable internet.', 'Bawa data mudah alih jika perlukan internet yang stabil.') : null,
+    pay: B('No payment is taken on this page.', 'Tiada bayaran diambil di halaman ini.'),
+    extra: B('Maximum occupancy is strictly enforced.', 'Had maksimum tetamu dikuatkuasakan.'),
+    airbnb: B('Airbnb bookings follow Airbnb’s terms.', 'Tempahan Airbnb tertakluk kepada terma Airbnb.'),
+    rules: B('Quiet hours 10 PM – 8 AM.', 'Waktu senyap 10 malam – 8 pagi.')
+  });
+  const KW = /(RM\s?\d+(?:\.\d+)?|\b\d{1,2}(?::\d{2})?\s?(?:AM|PM|pagi|malam|ptg|petang)\b|\b(?:Level|Tingkat)\s?\d+|\b(?:up to|sehingga)\s\d+(?:\s(?:guests|orang|tetamu))?|\b\d+\s(?:minutes|minit|days|hari)\b|\bnot free\b|\btidak percuma\b|\bfree\b|\bpercuma\b|\bnot a private in-unit network\b|\bbukan rangkaian peribadi dalam unit\b|\bNo payment is taken on this page\b|\bTiada bayaran diambil di halaman ini\b)/gi;
+  const emph = (txt) => esc(txt).replace(KW, '<strong>$1</strong>');
 
   /* ---------------- state ---------------- */
   const UNITS = Object.keys(P.units);
   const qs = new URLSearchParams(location.search);
-  const S = { unit: UNITS.includes(qs.get('unit')) ? qs.get('unit') : UNITS[0] === 'kj' ? 'kj' : 'room2', ci: null, co: null, g: 2, mo: null, tab: 'all', near: 0, uf: 'all', galAll: false, q: '' };
+  const S = { unit: UNITS.includes(qs.get('unit')) ? qs.get('unit') : UNITS[0] === 'kj' ? 'kj' : 'room2', ci: null, co: null, g: 2, mo: null, fc: 'all', tab: 'all', near: 0, uf: 'all', galAll: false, q: '' };
   const AV = { busy: {}, rates: null, deposit: null, live: false, loading: true, err: false };
   const today = SH.myToday();
   { const d = SH.parse(today); S.mo = [d.getFullYear(), d.getMonth()]; }
@@ -266,6 +281,9 @@
   /* ---------------- building blocks ---------------- */
   const sec = (id, eyebrow, title, lead, body, cls = '') => `<section class="s-sec ${cls}" id="${id}" aria-labelledby="${id}-h"><div class="s-wrap"><div class="s-head reveal">${eyebrow ? `<div class="eyebrow">${eyebrow}</div>` : ''}<h2 id="${id}-h">${title}</h2>${lead ? `<p class="s-lead2">${lead}</p>` : ''}</div>${body}</div></section>`;
   const img = (n, alt, sizes, eager) => SH.pic(byName(n).p, { alt, sizes: sizes || '(max-width:760px) 90vw, 420px', eager });
+  const mark = (str, words) => { let h = esc(str); String(words || '').split('|').filter(Boolean).forEach((w) => { h = h.replace(new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')'), '<em class="s-hl">$1</em>'); }); return h; };
+  const FACT_TONE = { users: 'occ', bed: 'occ', door: 'occ', car: 'free', pool: 'aqua', view: 'aqua', key: 'key' };
+  const maxGuests = () => Math.max(...UNITS.map((u) => P.units[u].max));
   const ctaMain = (cls = 'primary lg') => `<a class="btn ${cls}" href="#book" data-cta="book">${icon('calendar')}${L('Check Dates & Rates', 'Semak Tarikh & Harga')}</a>`;
   const rateBasis = () => L('Direct booking rate · weekday', 'Harga tempahan terus · hari biasa');
 
@@ -287,10 +305,10 @@
       </div>
       <div class="s-hero-txt">
         <p class="s-loc">${icon('map', 'sm')}<span>${t(COPY.area)}</span></p>
-        <h1>${t(COPY.title)}</h1>
+        <h1>${mark(t(COPY.title), t(COPY.hl))}</h1>
         <p class="s-lead">${t(COPY.lead)}</p>
-        <ul class="s-facts">${COPY.facts.map(([ic, x]) => `<li>${icon(ic, 'sm')}${t(x)}</li>`).join('')}</ul>
-        <div class="s-price"><span class="s-price-l">${t(COPY.priceLbl)}</span> <b class="amount" data-from>${SH.rm(fromPrice())}</b><span class="s-price-u">/${L('night', 'malam')}</span><div class="s-price-b">${rateBasis()}</div></div>
+        <ul class="s-facts">${COPY.facts.map(([ic, x]) => `<li class="t-${FACT_TONE[ic] || 'key'}">${icon(ic, 'sm')}${t(x)}${FACT_TONE[ic] === 'free' ? `<span class="s-free">${L('Free', 'Percuma')}</span>` : ''}</li>`).join('')}</ul>
+        <div class="s-price"><div class="s-price-m"><span class="s-price-l">${t(COPY.priceLbl)}</span> <b class="amount" data-from>${SH.rm(fromPrice())}</b><span class="s-price-u">/${L('night', 'malam')}</span></div><div class="s-price-b"><span class="s-tagp gold">${icon('wallet', 'sm')}${rateBasis()}</span><span class="s-tagp occ">${icon('users', 'sm')}${L('Up to', 'Sehingga')} ${maxGuests()} ${L('guests', 'tetamu')}</span></div></div>
         <div class="s-hero-cta">${ctaMain()}<a class="btn ghost lg" href="#spaces">${t(COPY.cta2)}</a></div>
       </div></div></section>`;
   };
@@ -320,10 +338,11 @@
   /* 5. accommodation: KK rooms + comparison / KJ apartment + sleeping */
   const roomCard = (u) => {
     const U = P.units[u], C = COPY.units[u], v = P.videos.find((x) => x.unit === u), r = rate(u), fit = U.max >= S.g, on = S.unit === u;
+    const best = UNITS.filter((x) => P.units[x].max >= S.g).sort((a, b) => P.units[a].max - P.units[b].max)[0] === u;
     return `<article class="s-room reveal${on ? ' on' : ''}${fit ? '' : ' dim'}" aria-label="${esc(fullName(u))}">
-      <button type="button" class="s-room-img" data-uf-open="${u}">${img(C.img, t(C.name), '(max-width:760px) 92vw, 400px')}<span class="s-tag">${esc(unitName(u))}</span>${on ? `<span class="s-sel">${icon('check', 'sm')}${L('Selected', 'Dipilih')}</span>` : ''}</button>
+      <button type="button" class="s-room-img" data-uf-open="${u}">${img(C.img, t(C.name), '(max-width:760px) 92vw, 400px')}<span class="s-tag">${esc(unitName(u))}</span>${best ? `<span class="s-best">${icon('star', 'sm')}${L(`Best fit for ${S.g}`, `Paling sesuai untuk ${S.g} orang`)}</span>` : ''}${on ? `<span class="s-sel">${icon('check', 'sm')}${L('Selected', 'Dipilih')}</span>` : ''}</button>
       <div class="s-room-b"><h3>${t(C.name)}</h3><p class="s-room-d">${t(C.d)}</p>
-        <ul class="s-specs"><li>${icon('users', 'sm')}${L('Up to', 'Sehingga')} ${U.max} ${L('guests', 'tetamu')}</li><li>${icon('bed', 'sm')}${t(SPEC[u].beds)}</li><li>${icon('bath', 'sm')}${SPEC[u].bath} ${L(SPEC[u].bath > 1 ? 'private bathrooms' : 'private bathroom', 'bilik air sendiri')}</li><li>${icon('cook', 'sm')}${SPEC[u].kit} kitchenette</li></ul>
+        <ul class="s-specs"><li class="s-occ">${icon('users', 'sm')}${L('Up to', 'Sehingga')} ${U.max} ${L('guests', 'tetamu')}</li><li>${icon('bed', 'sm')}${t(SPEC[u].beds)}</li><li>${icon('bath', 'sm')}${SPEC[u].bath} ${L(SPEC[u].bath > 1 ? 'private bathrooms' : 'private bathroom', 'bilik air sendiri')}</li><li>${icon('cook', 'sm')}${SPEC[u].kit} kitchenette</li></ul>
         ${fit ? '' : `<p class="s-warn-l">${icon('alert', 'sm')}${L(`Too small for ${S.g} guests`, `Terlalu kecil untuk ${S.g} orang`)}</p>`}
         <div class="s-room-p"><div><b class="amount">${SH.rm(r.wd)}</b><span>/${L('night', 'malam')}</span></div><div class="s-room-we">${L('Weekend', 'Hujung minggu')} ${SH.rm(r.we)}</div></div>
         <div class="s-room-a"><button type="button" class="btn ${on ? 'primary' : 'dark-ghost'}" data-pick="${u}" data-go="book">${on ? icon('check', 'sm') + L('Selected · Check Dates', 'Dipilih · Semak Tarikh') : L('Select This Stay', 'Pilih Penginapan Ini')}</button>
@@ -342,7 +361,7 @@
       [L('Fri & Sat night', 'Malam Jumaat & Sabtu'), (u) => `<b>${SH.rm(rate(u).we)}</b>`]
     ];
     return `<div class="s-cmp reveal"><h3 class="s-h3">${L('Compare the stays', 'Bandingkan penginapan')}</h3><div class="s-cmp-w" tabindex="0" role="region" aria-label="${L('Comparison table', 'Jadual perbandingan')}"><table><thead><tr><th scope="col"><span class="sr-only">${L('Feature', 'Ciri')}</span></th>${UNITS.map((u) => `<th scope="col" class="${S.unit === u ? 'on' : ''}">${esc(unitName(u))}<small>${t(COPY.units[u].name)}</small></th>`).join('')}</tr></thead>
-      <tbody>${rows.map(([h, f]) => `<tr><th scope="row">${h}</th>${UNITS.map((u) => `<td class="${S.unit === u ? 'on' : ''}">${f(u)}</td>`).join('')}</tr>`).join('')}
+      <tbody>${rows.map(([h, f], i) => `<tr class="${i >= rows.length - 2 ? 's-cmp-p' : ''}"><th scope="row">${h}</th>${UNITS.map((u) => `<td class="${S.unit === u ? 'on' : ''}">${f(u)}</td>`).join('')}</tr>`).join('')}
       <tr><th scope="row"><span class="sr-only">${L('Action', 'Tindakan')}</span></th>${UNITS.map((u) => `<td class="${S.unit === u ? 'on' : ''}"><button type="button" class="btn sm ${S.unit === u ? 'primary' : 'dark-ghost'}" data-pick="${u}" data-go="book">${S.unit === u ? L('Selected', 'Dipilih') : L('Select', 'Pilih')}</button></td>`).join('')}</tr></tbody></table></div></div>`;
   };
   const privacy = () => `<div class="s-priv reveal">${icon('door')}<div><b>${L('Your privacy in a dual-key home', 'Privasi anda di rumah dual-key')}</b><p>${L('Only the entrance foyer is shared. Each accommodation has its own lockable door, bathroom and kitchenette, with no internal connecting door. Use only the space you have reserved.', 'Hanya foyer pintu masuk yang dikongsi. Setiap ruang mempunyai pintu berkunci, bilik air dan kitchenette sendiri, tanpa pintu dalaman yang menghubungkan kedua-dua unit. Gunakan ruang yang ditempah sahaja.')}</p><button type="button" class="s-lnk" data-go="plan">${icon('grid', 'sm')}${L('View Floor Plan', 'Lihat Susun Atur')}</button></div></div>`;
@@ -451,13 +470,13 @@
     const minMo = SH.parse(today), canPrev = y > minMo.getFullYear() || (y === minMo.getFullYear() && m > minMo.getMonth());
     const tooMany = S.g > U.max, bigger = UNITS.find((u) => P.units[u].max >= S.g);
     return `<div class="s-book-grid">
-      <div class="s-card s-cal">
+      <div class="s-card s-cal${AV.live ? ' live' : ' unknown'}">
         ${KK ? `<div class="s-seg s-unit-pick" role="group" aria-label="${L('Space', 'Ruang')}">${UNITS.map((u) => `<button type="button" data-pick="${u}" aria-pressed="${S.unit === u}">${esc(unitName(u))}<span>${SH.rm(rate(u).wd)}+</span></button>`).join('')}</div>` : ''}
         <div class="s-cal-h"><b>${S.ci && !S.co ? L('Now pick your check-out date', 'Sekarang pilih tarikh daftar keluar') : L('Pick your check-in date', 'Pilih tarikh daftar masuk')}</b>${status()}</div>
         ${!AV.loading && !AV.live ? `<div class="s-unk">${icon('info', 'sm')}<span>${AV.err ? L('We couldn’t load the live calendar. Prices below are estimates; the host confirms availability.', 'Kalendar terkini tidak dapat dimuatkan. Harga di bawah ialah anggaran; host akan sahkan kekosongan.') : L('Live availability isn’t shown yet. Prices are estimates; availability is subject to host confirmation.', 'Kekosongan terkini belum dipaparkan. Harga ialah anggaran; kekosongan tertakluk kepada pengesahan host.')}</span>${AV.err ? `<button type="button" class="btn ghost sm" data-retry>${icon('refresh', 'sm')}${L('Retry', 'Cuba lagi')}</button>` : ''}</div>` : ''}
         <div class="s-cal-nav"><button type="button" class="btn ghost sm" data-mo="-1" ${canPrev ? '' : 'disabled'} aria-label="${L('Previous month', 'Bulan sebelum')}">${icon('left', 'sm')}</button><button type="button" class="btn ghost sm" data-mo="1" aria-label="${L('Next month', 'Bulan seterusnya')}">${icon('right', 'sm')}</button></div>
         <div class="s-cal-ms${two ? ' two' : ''}">${calMonth(y, m, busy, maxCo)}${two ? calMonth(m2.getFullYear(), m2.getMonth(), busy, maxCo) : ''}</div>
-        <div class="s-legend tiny muted"><span><i class="lg-we"></i>${L('Fri & Sat nights', 'Malam Jumaat & Sabtu')} ${SH.rm(rate().we)}</span><span><i class="lg-wd"></i>${L('Other nights', 'Malam lain')} ${SH.rm(rate().wd)}</span>${AV.live ? `<span><i class="lg-busy"></i>${L('Booked', 'Sudah ditempah')}</span>` : ''}</div>
+        <div class="s-legend tiny muted"><span><i class="lg-we"></i>${L('Fri & Sat nights', 'Malam Jumaat & Sabtu')} ${SH.rm(rate().we)}</span><span><i class="lg-wd"></i>${L('Other nights', 'Malam lain')} ${SH.rm(rate().wd)}</span>${AV.live ? `<span><i class="lg-free"></i>${L('Available', 'Kosong')}</span><span><i class="lg-busy"></i>${L('Booked', 'Sudah ditempah')}</span>` : `<span><i class="lg-unk"></i>${L('Availability to be confirmed by host', 'Kekosongan akan disahkan host')}</span>`}</div>
         ${S.ci ? `<button type="button" class="btn ghost sm" data-clear style="margin-top:8px">${icon('x', 'sm')}${L('Clear dates', 'Padam tarikh')}</button>` : ''}
       </div>
       <aside class="s-card s-sum" id="sSum" aria-live="polite">
@@ -466,7 +485,7 @@
         <div class="s-guests"><span id="bgL">${icon('users', 'sm')}${L('Guests', 'Tetamu')}</span><div class="s-step" role="group" aria-labelledby="bgL"><button type="button" data-g="-1" aria-label="${L('Fewer guests', 'Kurang tetamu')}" ${S.g <= 1 ? 'disabled' : ''}>−</button><output>${S.g}</output><button type="button" data-g="1" aria-label="${L('More guests', 'Tambah tetamu')}" ${S.g >= Math.max(...UNITS.map((u) => P.units[u].max)) ? 'disabled' : ''}>+</button></div></div>
         <p class="tiny muted">${L('Max', 'Maks')} ${U.max} ${L('guests for this space', 'tetamu untuk ruang ini')}</p>
         ${tooMany ? `<div class="notice warn" style="margin-top:8px">${icon('alert')}<div class="small"><b>${L('Guest count exceeds this space’s capacity.', 'Bilangan tetamu melebihi kapasiti ruang ini.')}</b>${bigger && bigger !== S.unit ? `<button type="button" class="btn sm primary" data-pick="${bigger}" style="margin-top:6px">${L('Switch to', 'Tukar ke')} ${esc(unitName(bigger))} (${L('up to', 'sehingga')} ${P.units[bigger].max})</button>` : ''}</div></div>` : ''}
-        ${e && e.code !== 'cap' ? `<div class="notice warn" style="margin-top:8px">${icon('alert')}<div class="small">${e.msg}</div></div>` : ''}
+        ${e && e.code !== 'cap' ? `<div class="notice ${e.code === 'busy' ? 'bad' : 'warn'}" style="margin-top:8px">${icon('alert')}<div class="small">${e.msg}</div></div>` : ''}
         ${q ? `<div class="s-lines">
             ${q.wdN ? `<div><span>${q.wdN} × ${L('weeknight', 'malam biasa')} ${SH.rm(rate().wd)}</span><b>${SH.rm(q.wdN * rate().wd)}</b></div>` : ''}
             ${q.weN ? `<div><span>${q.weN} × ${L('Fri/Sat night', 'malam Jumaat/Sabtu')} ${SH.rm(rate().we)}</span><b>${SH.rm(q.weN * rate().we)}</b></div>` : ''}
@@ -489,29 +508,40 @@
   /* 12. direct booking value */
   const direct = () => sec('direct', L('Book direct', 'Tempah terus'), L('Book Direct. Stay with Confidence.', 'Tempah Terus. Menginap dengan Lebih Yakin.'), L('Connect directly with your host, see a clear price breakdown and enjoy a simpler booking journey.', 'Berhubung terus dengan host, semak harga dengan jelas dan uruskan tempahan anda dengan lebih mudah.'),
     `<ul class="s-dir reveal">${[['wallet', L('Direct booking rates', 'Harga tempahan terus'), L('Review the price breakdown before paying.', 'Semak pecahan harga sebelum membuat bayaran.')], ['send', L('Personal communication with your host', 'Komunikasi langsung dengan host'), L('Ask anything on WhatsApp before and during your stay.', 'Tanya apa sahaja di WhatsApp sebelum dan semasa penginapan.')], ['list', L('Digital check-in guide', 'Panduan check-in digital'), L('Step-by-step photos for arrival, the home and checkout.', 'Gambar langkah demi langkah untuk ketibaan, rumah dan checkout.')], ['check', L('Personalised booking confirmation', 'Pengesahan tempahan secara peribadi'), L('Confirm your preferred space and dates with your host.', 'Sahkan ruang dan tarikh pilihan anda dengan host.')]].map(([ic, h, d]) => `<li><span class="s-ic">${icon(ic)}</span><div><b>${h}</b><p>${d}</p></div></li>`).join('')}</ul>
-    <p class="small muted reveal">${L('Prefer Airbnb? You can book there too; Airbnb rates and terms may differ.', 'Lebih suka Airbnb? Anda juga boleh tempah di sana; harga dan terma Airbnb mungkin berbeza.')}</p>`);
+    <div class="s-dir-cta reveal"><a class="btn white lg" href="#book" data-cta="book">${icon('calendar')}${L('Check Dates & Rates', 'Semak Tarikh & Harga')}</a><p class="small">${L('Prefer Airbnb? You can book there too; Airbnb rates and terms may differ.', 'Lebih suka Airbnb? Anda juga boleh tempah di sana; harga dan terma Airbnb mungkin berbeza.')}</p></div>`, 's-sec-forest');
 
   /* 13. how to book + digital guide */
   const how = () => sec('how', L('How to book', 'Cara tempah'), L('Easy Booking. Effortless Stays.', 'Tempahan Mudah. Penginapan Lebih Menyenangkan.'), '',
-    `<ol class="s-steps reveal">${[['calendar', L('Find your stay and select your dates', 'Pilih penginapan dan tarikh anda')], ['send', L('Get confirmation from your host', 'Terima pengesahan daripada host')], ['wallet', L('Complete your reservation', 'Lengkapkan tempahan anda')], ['list', L('Receive your digital guest guide', 'Terima panduan penginapan digital')], ['key', L('Check in and enjoy your stay', 'Check-in dan nikmati penginapan')]].map(([ic, x], i) => `<li><span class="s-step-n">${icon(ic)}</span><b>${x}</b><span class="sr-only">${L('Step', 'Langkah')} ${i + 1}</span></li>`).join('')}</ol>
-    <div class="s-guide reveal"><div><div class="eyebrow">${L('Digital guest guide', 'Panduan tetamu digital')}</div><h3>${L('Everything You Need, in Your Pocket.', 'Semua yang Anda Perlukan, dalam Genggaman.')}</h3><p>${L('Once your booking is confirmed, receive a personalised digital guide with stay information, check-in steps and helpful details for your visit.', 'Selepas tempahan disahkan, anda akan menerima pautan panduan digital yang mengandungi maklumat penginapan, langkah check-in dan panduan sepanjang penginapan anda.')}</p><p class="tiny muted">${L('Unit access details are shared with confirmed guests only.', 'Butiran akses unit diberikan kepada tetamu yang disahkan sahaja.')}</p></div>
-      <div class="s-phone" aria-hidden="true"><div class="s-phone-s"><div class="s-ph-top"><img src="assets/brand/safehauss-logo.png" alt="" width="70" height="22"><span>${L('Sample', 'Contoh')}</span></div><div class="s-ph-hi">${L('Welcome!', 'Selamat datang!')}<small>${esc(P.name)}</small></div>${[['list', L('Self check-in steps', 'Langkah self check-in')], ['home', L('House guide', 'Panduan rumah')], ['map', L('Nearby places', 'Tempat berdekatan')], ['clock', L('Checkout guide', 'Panduan checkout')]].map(([ic, x]) => `<div class="s-ph-i">${icon(ic, 'sm')}${x}</div>`).join('')}</div></div></div>`);
+    `<ol class="s-tl reveal">${[['calendar', L('Find your stay and select your dates', 'Pilih penginapan dan tarikh anda'), L('See the estimate instantly. No payment needed.', 'Lihat anggaran serta-merta. Tiada bayaran diperlukan.')], ['send', L('Get confirmation from your host', 'Terima pengesahan daripada host'), L('Your host confirms availability and the final price on WhatsApp.', 'Host sahkan kekosongan dan harga akhir di WhatsApp.')], ['wallet', L('Complete your reservation', 'Lengkapkan tempahan anda'), L('Pay only after the host confirms your booking.', 'Bayar hanya selepas host mengesahkan tempahan.')], ['list', L('Receive your digital guest guide', 'Terima panduan penginapan digital'), L('Your own link with arrival steps, house guide and nearby places.', 'Pautan sendiri dengan langkah ketibaan, panduan rumah dan tempat berdekatan.')], ['key', L('Check in and enjoy your stay', 'Check-in dan nikmati penginapan'), L(`Self check-in from ${SH.fmtTime('15:00')}, even late at night.`, `Self check-in dari ${SH.fmtTime('15:00')}, walaupun lewat malam.`)]].map(([ic, x, d], i, a) => `<li class="${i === a.length - 1 ? 'last' : ''}"><span class="s-tl-n" aria-hidden="true">${icon(ic)}<em>${i + 1}</em></span><div><span class="s-tl-k">${L('Step', 'Langkah')} ${i + 1}</span><b>${x}</b><p>${d}</p></div></li>`).join('')}</ol>
+    <div class="s-guide reveal"><div><div class="eyebrow">${L('Digital guest guide', 'Panduan tetamu digital')}</div><h3>${L('Everything You Need, in Your Pocket.', 'Semua yang Anda Perlukan, dalam Genggaman.')}</h3><p>${L('Once your booking is confirmed, receive a personalised digital guide with stay information, check-in steps and helpful details for your visit.', 'Selepas tempahan disahkan, anda akan menerima pautan panduan digital yang mengandungi maklumat penginapan, langkah check-in dan panduan sepanjang penginapan anda.')}</p><ul class="s-guide-l">${[L('Step-by-step arrival photos', 'Gambar ketibaan langkah demi langkah'), L('House guide, Wi-Fi notes and appliances', 'Panduan rumah dan cara guna peralatan'), L('Nearby food, shops and routes', 'Makanan, kedai dan laluan berdekatan'), L('Checkout checklist', 'Senarai semak checkout')].map((x) => `<li>${icon('check', 'sm')}${x}</li>`).join('')}</ul><p class="tiny muted">${L('Unit access details are shared with confirmed guests only.', 'Butiran akses unit diberikan kepada tetamu yang disahkan sahaja.')}</p></div>
+      <div class="s-phone" role="img" aria-label="${L('Sample digital guest guide with demo data', 'Contoh panduan tetamu digital dengan data demo')}"><div class="s-phone-s" aria-hidden="true">
+        <div class="s-ph-bar"><span>9:41</span><i></i><span>5G</span></div>
+        <div class="s-ph-top"><img src="assets/brand/safehauss-logo.png" alt="" width="70" height="22"><span>${L('Demo', 'Demo')}</span></div>
+        <div class="s-ph-hi">${L('Welcome, Demo Guest', 'Selamat datang, Tetamu Demo')}</div>
+        <div class="s-ph-stay"><div class="s-ph-row"><b>${esc(KK ? 'SafeHauss Sutera Bay' : 'SafeHauss Kajang 2')}</b><span class="s-ph-ok">${icon('check', 'sm')}${L('Confirmed', 'Disahkan')}</span></div><div class="s-ph-dates"><span><small>${L('Check-in', 'Masuk')}</small>${L('Fri 12 Jun', 'Jum 12 Jun')}</span>${icon('right', 'sm')}<span><small>${L('Check-out', 'Keluar')}</small>${L('Sun 14 Jun', 'Ahd 14 Jun')}</span></div><div class="s-ph-meta">2 ${L('nights', 'malam')} · 2 ${L('guests', 'tetamu')} · ${L('from', 'dari')} ${SH.fmtTime('15:00')}</div></div>
+        <div class="s-ph-grid">${[['list', L('Check-in steps', 'Langkah check-in'), 'f'], ['home', L('House guide', 'Panduan rumah'), 'o'], ['map', L('Nearby', 'Berdekatan'), 'g'], ['clock', L('Checkout', 'Checkout'), 'e']].map(([ic, x, c]) => `<span class="s-ph-t ${c}">${icon(ic, 'sm')}${x}</span>`).join('')}</div>
+        <div class="s-ph-lock">${icon('lock', 'sm')}<span>${L('Access instructions locked until approved', 'Arahan akses dikunci sehingga diluluskan')}</span></div>
+        <div class="s-ph-nav">${['home', 'calendar', 'map', 'send'].map((ic, i) => `<span class="${i ? '' : 'on'}">${icon(ic, 'sm')}</span>`).join('')}</div>
+      </div></div></div>`);
 
   /* 14. FAQ + house rules */
   const faq = () => {
-    const items = FAQ(), qq = S.q.trim().toLowerCase();
-    const hit = items.map(([q, a]) => [t(q), t(a)]).filter(([q, a]) => !qq || (q + ' ' + a).toLowerCase().includes(qq));
+    const all = FAQ(), hit = faqHits();
     return sec('faq', 'FAQ', L('A Few Things You Might Want to Know.', 'Ada Soalan Sebelum Menginap?'), L('Helpful answers so you can plan and book with confidence.', 'Jawapan kepada soalan lazim supaya anda boleh membuat tempahan dengan lebih yakin.'),
       `<label class="s-search reveal">${icon('search', 'sm')}<span class="sr-only">${L('Search questions', 'Cari soalan')}</span><input type="search" id="faqQ" placeholder="${L('Search, e.g. parking, pool, deposit', 'Cari, cth. parking, kolam, deposit')}" value="${esc(S.q)}" autocomplete="off"></label>
+      <div class="s-fcats reveal" role="group" aria-label="${L('Question categories', 'Kategori soalan')}">${FCAT().map(([k, l, ic]) => `<button type="button" data-fc="${k}" aria-pressed="${S.fc === k}">${icon(ic, 'sm')}${l}<span>${k === 'all' ? all.length : all.filter((x) => FQ[x[0]][1] === k).length}</span></button>`).join('')}</div>
       <div class="s-faq" id="faqList">${faqList(hit)}</div>
-      <div class="s-rules reveal" id="rules"><h3 class="s-h3">${L('A Comfortable Stay for Everyone', 'Penginapan Selesa untuk Semua')}</h3><p class="small muted">${L('Thank you for respecting our spaces, facilities and residential community.', 'Terima kasih kerana menghormati ruang, kemudahan dan komuniti kediaman kami.')}</p><ul>${P.rules.slice(0, 8).map((r) => `<li>${icon(r.ic, 'sm')}${t(r)}</li>`).join('')}</ul></div>`);
+      <div class="s-rules reveal" id="rules"><h3 class="s-h3">${L('A Comfortable Stay for Everyone', 'Penginapan Selesa untuk Semua')}</h3><p class="small muted">${L('Thank you for respecting our spaces, facilities and residential community.', 'Terima kasih kerana menghormati ruang, kemudahan dan komuniti kediaman kami.')}</p><ul>${P.rules.slice(0, 8).map((r) => `<li class="r-${/nosmoke|ban|paw|party/.test(r.ic) ? 'no' : /alert|users|clock/.test(r.ic) ? 'warn' : 'ok'}"><span class="s-r-ic">${icon(r.ic, 'sm')}</span>${t(r)}</li>`).join('')}</ul></div>`);
   };
-  const faqList = (hit) => hit.length ? hit.map(([q, a]) => `<details><summary>${esc(q)}${icon('chevron', 'sm')}</summary><p>${esc(a)}</p></details>`).join('') : `<p class="muted small">${L('No matching question.', 'Tiada soalan yang sepadan.')} <a href="${waLink(null)}" target="_blank" rel="noopener" data-wa>${L('Ask the host on WhatsApp', 'Tanya host di WhatsApp')} ›</a></p>`;
+  const faqHits = () => { const qq = S.q.trim().toLowerCase(), N = FNOTE(); return FAQ().map(([k, q, a]) => ({ k, q: t(q), a: t(a), n: N[k] ? t(N[k]) : '' })).filter((x) => (S.fc === 'all' || FQ[x.k][1] === S.fc) && (!qq || (x.q + ' ' + x.a).toLowerCase().includes(qq))); };
+  const faqList = (hit) => hit.length ? hit.map((x) => `<details class="s-fq c-${FQ[x.k][1]}"><summary><span class="s-fq-ic" aria-hidden="true">${icon(FQ[x.k][0], 'sm')}</span><span class="s-fq-q">${esc(x.q)}</span>${icon('chevron', 'sm')}</summary><div class="s-fq-a"><p>${emph(x.a)}</p>${x.n ? `<p class="s-fq-note">${icon('alert', 'sm')}<span><b>${L('Important', 'Penting')}:</b> ${esc(x.n)}</span></p>` : ''}</div></details>`).join('') : `<p class="muted small">${L('No matching question.', 'Tiada soalan yang sepadan.')} <a href="${waLink(null)}" target="_blank" rel="noopener" data-wa>${L('Ask the host on WhatsApp', 'Tanya host di WhatsApp')} ›</a></p>`;
 
   /* 15–16. final CTA + footer */
   const final = () => `<section class="s-final" aria-labelledby="final-h"><div class="s-final-bg">${img(COPY.hero[0], '', '100vw')}</div><div class="s-wrap"><div class="s-final-card reveal">
-    <h2 id="final-h">${t(COPY.finalH)}</h2><p>${t(COPY.finalP)}</p>
-    <p class="s-final-p">${t(COPY.priceLbl)} <b>${SH.rm(fromPrice())}</b>/${L('night', 'malam')} · ${rateBasis()}</p>
+    <div class="eyebrow">${L('Book direct with SafeHauss', 'Tempah terus dengan SafeHauss')}</div>
+    <h2 id="final-h">${mark(t(COPY.finalH), t(COPY.finalHl))}</h2><p>${t(COPY.finalP)}</p>
+    <p class="s-final-p"><span class="s-final-price">${t(COPY.priceLbl)} <b>${SH.rm(fromPrice())}</b>/${L('night', 'malam')}</span><span>${rateBasis()}</span></p>
+    <ul class="s-final-t">${[['wallet', L('Clear direct rates', 'Harga terus yang jelas')], ['key', L('Self check-in', 'Self check-in')], ['send', L('Host on WhatsApp', 'Host di WhatsApp')]].map(([ic, x]) => `<li>${icon(ic, 'sm')}${x}</li>`).join('')}</ul>
     <div class="s-btns"><a class="btn white lg" href="#book" data-cta="book">${icon('calendar')}${t(COPY.finalCta)}</a><a class="btn lg s-wa" href="${waLink(null)}" target="_blank" rel="noopener" data-wa>${SH.waIcon()}${L('Chat with Your Host', 'Chat dengan Host')}</a></div></div></div></section>`;
   const foot = () => `<footer class="s-foot"><div class="s-wrap s-foot-g">
     <div><span class="s-foot-logo"><img src="assets/brand/safehauss-logo.png" alt="SafeHauss" width="96" height="30"></span><p class="small">${L('Stay Well. Travel Better.', 'Menginap Selesa. Perjalanan Lebih Bermakna.')}</p></div>
@@ -520,7 +550,7 @@
     <div><b>${L('Good to know', 'Perlu tahu')}</b><a href="#faq">${L('FAQ & payment terms', 'FAQ & terma bayaran')}</a><a href="#rules">${L('House rules', 'Peraturan rumah')}</a><a href="#direct">${L('Book direct', 'Tempah terus')}</a></div>
   </div><p class="tiny muted s-wrap s-foot-n">© SafeHauss · ${L('Prices shown are direct booking rates and may change; the host confirms your final price before payment. Availability is subject to host confirmation.', 'Harga yang ditunjuk ialah harga tempahan terus dan boleh berubah; host sahkan harga akhir sebelum bayaran. Kekosongan tertakluk kepada pengesahan host.')}</p></footer>`;
 
-  const bar = () => { const q = quote(); return `<div class="s-bar" id="sBar" role="region" aria-label="${L('Booking', 'Tempahan')}"><div class="s-bar-t"><b class="amount">${q ? SH.rm(q.sum) : SH.rm(rate().wd)}</b><span class="tiny muted">${q ? ` · ${q.n} ${L('night(s)', 'malam')}` : ` /${L('night', 'malam')} · ${L('weekday', 'hari biasa')}`}</span><div class="tiny muted">${q ? `${SH.fmtDate(S.ci, { wd: false })} – ${SH.fmtDate(S.co, { wd: false })}` : esc(KK ? fullName() : L('Entire apartment · direct rate', 'Seluruh apartment · harga terus'))}</div></div>${q ? `<a class="btn s-wa" href="${waLink(q)}" target="_blank" rel="noopener" data-wa>${SH.waIcon('sm')}${L('Confirm with Host', 'Sahkan dengan Host')}</a>` : `<a class="btn primary" href="#book" data-cta="book">${L('Check Dates & Rates', 'Semak Tarikh & Harga')}</a>`}</div>`; };
+  const bar = () => { const q = quote(); return `<div class="s-bar" id="sBar" role="region" aria-label="${L('Booking', 'Tempahan')}"><div class="s-bar-t"><b class="amount">${q ? SH.rm(q.sum) : SH.rm(rate().wd)}</b><span class="tiny muted">${q ? ` · ${q.n} ${L('night(s)', 'malam')}` : ` /${L('night', 'malam')}`}</span><div class="tiny muted">${q ? `${SH.fmtDate(S.ci, { wd: false })} – ${SH.fmtDate(S.co, { wd: false })}` : esc(KK ? fullName() : L('Entire apartment · direct rate', 'Seluruh apartment · harga terus'))}</div></div>${q ? `<a class="btn s-wa" href="${waLink(q)}" target="_blank" rel="noopener" data-wa>${SH.waIcon('sm')}${L('Confirm with Host', 'Sahkan dengan Host')}</a>` : `<a class="btn primary" href="#book" data-cta="book">${L('Check Dates & Rates', 'Semak Tarikh & Harga')}</a>`}</div>`; };
 
   /* ---------------- render ---------------- */
   const app = $('#app');
@@ -579,6 +609,7 @@
     if (d.go) { go(d.go); return; }
     if (d.cta === 'book') { if (el.tagName === 'A') e.preventDefault(); go('book'); return; }
     if (d.g) { setGuests(+d.g); return; }
+    if (d.fc) { S.fc = d.fc; $$('[data-fc]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.fc === S.fc))); $('#faqList').innerHTML = faqList(faqHits()); return; }
     if (d.near) { S.near = Math.max(0, +d.near); const card = el.classList.contains('s-near-card'); reSec('where', where); if (card) setTimeout(() => go('sExplore'), 30); return; }
     if (d.map !== undefined) { $('#sMap').innerHTML = `<iframe title="${L('Map of the building', 'Peta bangunan')}" src="https://maps.google.com/maps?q=${encodeURIComponent(COPY.mapQ)}&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`; return; }
     if (d.play) { playVid(d.play); return; }
@@ -600,7 +631,7 @@
     if (id === 'qCi') { S.ci = e.target.value || null; if (S.co && S.ci && S.co <= S.ci) S.co = null; afterDates(); return; }
     if (id === 'qCo') { S.co = e.target.value || null; afterDates(); }
   });
-  document.addEventListener('input', (e) => { if (e.target.id === 'faqQ') { S.q = e.target.value; const items = FAQ().map(([q, a]) => [t(q), t(a)]).filter(([q, a]) => !S.q.trim() || (q + ' ' + a).toLowerCase().includes(S.q.trim().toLowerCase())); $('#faqList').innerHTML = faqList(items); } });
+  document.addEventListener('input', (e) => { if (e.target.id === 'faqQ') { S.q = e.target.value; $('#faqList').innerHTML = faqList(faqHits()); } });
 
   function playVid(id) {
     const f = $(`[data-vid="${id}"]`); if (!f) return;
@@ -624,7 +655,7 @@
     const top = $('#sTop'); if (top) top.classList.toggle('scrolled', window.scrollY > 10);
     const bar = $('#sBar'), cta = $('.s-hero-cta'); if (!bar) return;
     const past = cta ? cta.getBoundingClientRect().bottom < 0 : window.scrollY > 500;
-    bar.classList.toggle('on', past && !inView('#book') && !inView('.s-final'));
+    bar.classList.toggle('on', past && !inView('#book') && !inView('.s-final') && !inView('.s-foot') && !inView('#quick'));
   }, { passive: true });
   let rz, lastW = window.innerWidth; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if ((lastW >= 900) !== (window.innerWidth >= 900)) reBook(); lastW = window.innerWidth; }, 200); });
 
