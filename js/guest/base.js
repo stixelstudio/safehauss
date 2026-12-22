@@ -79,6 +79,16 @@
   /* KK paid-parking rates as one short line, from P.parking.rates */
   GV.parkRates = () => (GV.P().parking.rates || []).map((r) => `<span style="display:flex;justify-content:space-between;gap:10px;max-width:300px"><span>${t(r)}</span><span style="font-weight:800">${t(r.v)}</span></span>`).join('');
   GV.parkNotice = (o = {}) => GV.B.prop === 'kk' ? `<div class="notice info"${o.style ? ` style="${o.style}"` : ''}>${icon('parking')}<div class="small"><b>${L('Paid building parking', 'Parking bangunan berbayar')}</b>${GV.parkRates()}<span style="display:block;margin-top:6px">${L('Park in any empty bay NOT marked RESERVED. No car details needed.', 'Parking di mana-mana petak kosong yang TIADA label RESERVED. Tiada maklumat kereta diperlukan.')}</span>${o.more ? `<div style="margin-top:8px"><button type="button" class="btn ghost sm" data-go="arrive">${L('Parking details', 'Butiran parking')}${icon('right', 'sm')}</button></div>` : ''}</div></div>` : '';
+  /* KK dual-key: floor plan of the booked space (layout only, no unit number or codes) */
+  GV.planCard = (o = {}) => {
+    if (GV.B.prop !== 'kk' || !SH.plan) return '';
+    const u = GV.B.unit, name = t(GV.U().label);
+    const msg = u === 'entire'
+      ? L('The whole apartment is yours: both spaces, 2 bathrooms and 2 kitchenettes. No other guests.', 'Seluruh apartment milik anda: kedua-dua ruang, 2 bilik air dan 2 kitchenette. Tiada tetamu lain.')
+      : L('After the main door you are in a small shared foyer. Go straight to YOUR door: everything behind it is private. Never open the other door.', 'Selepas pintu utama, anda berada di foyer kecil yang dikongsi. Terus ke pintu ANDA: semua di sebaliknya adalah private. Jangan buka pintu yang satu lagi.');
+    return GV.card(GV.h('grid', o.title || L('Your space · floor plan', 'Ruang anda · pelan lantai'), `<span class="chip neutral">${esc(name)}</span>`),
+      `<button type="button" class="plan-box" data-planbig aria-label="${L('Enlarge floor plan', 'Besarkan pelan')}">${SH.plan(u)}</button>${u === 'entire' ? '' : SH.planNote(u)}<p class="small" style="margin-top:8px">${msg}</p>`);
+  };
   /* videos for this booking: unit-tagged videos (KK room tours) show only for that unit, or for Entire home */
   GV.vids = () => (GV.P().videos || []).filter((v) => !v.unit || GV.B.unit === 'entire' || v.unit === GV.B.unit);
   /* ---------- gallery ---------- */
@@ -220,6 +230,7 @@
   };
 
   GV.bindCommon = () => {
+    $$('[data-planbig]').forEach((b) => b.onclick = () => SH.sheet(L('Floor plan', 'Pelan lantai'), `<div class="plan-big">${SH.plan(GV.B.unit)}</div>${SH.planNote(GV.B.unit)}`));
     $$('[data-go]').forEach((b) => b.onclick = (e) => { e.preventDefault(); GV.go(b.dataset.go, { step: b.dataset.step }); });
     const items = GV.gallery();
     $$('[data-lb]').forEach((b) => b.onclick = () => { const c = (b.closest('.gal') || {}).dataset?.cat || 'all', list = c === 'all' ? items : items.filter((g) => g.cat === c); SH.lightbox(list, Math.max(0, list.indexOf(items[+b.dataset.lb]))); });

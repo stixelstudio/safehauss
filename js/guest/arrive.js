@@ -105,6 +105,7 @@
 
     ${vids.length ? `<div class="section" id="ar-vid"><div class="section-h"><h2>${L('Watch before you go', 'Tonton sebelum bertolak')}</h2></div><div class="vstack">${vids.map((v) => SH.vcard(v, { wide: true })).join('')}</div></div>` : ''}
 
+    ${B.prop === 'kk' ? `<div class="section" id="ar-plan">${GV.planCard({ title: L('Where your space is', 'Di mana ruang anda') })}</div>` : ''}
     <div class="section" id="ar-steps">${GV.card(GV.h('list', L('Self check-in steps', 'Langkah self check-in'), `<span class="chip neutral">${GV.arriveSteps().length} ${L('steps', 'langkah')}</span>`), stepsList(GV.arriveSteps()))}</div>
     ${B.prop === 'kj' ? `<div class="section"><div class="notice neutral">${icon('key')}<div class="small"><b>${L('Locking the door', 'Kunci pintu')}</b>${t(P.lockTip)}</div></div></div>` : ''}
     ${m === 'car' && !kkPark ? `<div class="section" id="ar-park">${parkingCard()}</div>` : ''}`;

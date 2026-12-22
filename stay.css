@@ -209,3 +209,12 @@ body.stay{background:#fff}
 .s-bar.on{transform:none}
 .s-bar .amount{font-size:19px}
 @media (min-width:900px){.s-bar{left:auto;right:20px;width:380px}}
+
+/* floor plan section */
+.s-plan-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:center}
+.s-plan-svg{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:14px;box-shadow:var(--sh-1)}
+.s-plan-txt h3{font-size:22px;margin-top:6px}
+.s-plan-txt p{color:var(--ink-2);margin-top:6px}
+.s-plan-points{display:grid;gap:8px;margin-top:14px}
+.s-plan-points span{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:600;font-size:14px}
+@media (max-width:860px){.s-plan-grid{grid-template-columns:1fr}}

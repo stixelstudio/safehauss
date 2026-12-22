@@ -120,7 +120,7 @@
 
   const nav = () => `<header class="s-top" id="sTop"><div class="s-wrap row spread">
     <a href="#" class="row" style="gap:10px;text-decoration:none" aria-label="SafeHauss"><img class="logo" src="assets/brand/safehauss-logo.png" alt="SafeHauss" height="30"></a>
-    <nav class="s-links" aria-label="${L('Sections', 'Bahagian')}"><a href="#gallery">${L('Photos', 'Gambar')}</a>${PROP === 'kk' ? `<a href="#spaces">${L('Spaces', 'Ruang')}</a>` : ''}<a href="#amen">${L('Facilities', 'Kemudahan')}</a><a href="#where">${L('Location', 'Lokasi')}</a><a href="#book">${L('Rates', 'Harga')}</a></nav>
+    <nav class="s-links" aria-label="${L('Sections', 'Bahagian')}"><a href="#gallery">${L('Photos', 'Gambar')}</a>${PROP === 'kk' ? `<a href="#spaces">${L('Spaces', 'Ruang')}</a><a href="#plan">${L('Floor plan', 'Pelan')}</a>` : ''}<a href="#amen">${L('Facilities', 'Kemudahan')}</a><a href="#where">${L('Location', 'Lokasi')}</a><a href="#book">${L('Rates', 'Harga')}</a></nav>
     <div class="row" style="gap:8px"><span id="langSlot">${SH.langToggle()}</span><a class="btn primary sm s-hide-m" href="#book">${icon('calendar', 'sm')}${L('Check dates', 'Semak tarikh')}</a></div>
   </div></header>`;
 
@@ -154,8 +154,26 @@
       <div class="s-unit-b"><h3>${esc(unitName(u))}</h3><p class="muted small">${esc(unitSub(u))}</p>
         <ul class="s-beds">${U.beds.map((b) => `<li>${icon('bed', 'sm')}${t(b)}</li>`).join('')}</ul>
         <div class="s-unit-p"><b class="amount">${SH.rm(rate(u).wd)}</b><span class="muted small"> / ${L('night', 'malam')} · ${L('weekend', 'hujung minggu')} ${SH.rm(rate(u).we)}</span></div>
-        <div class="row wrapf" style="gap:8px;margin-top:12px"><button type="button" class="btn ${S.unit === u ? 'primary' : 'ghost'} sm" data-pick="${u}">${S.unit === u ? icon('check', 'sm') + L('Selected', 'Dipilih') : L('Choose', 'Pilih')}</button>${v ? `<a class="btn soft sm" href="#tour" data-tour="${v.id}">${icon('play', 'sm')}${L('Tour', 'Tour')}</a>` : ''}<button type="button" class="btn soft sm" data-uf="${u === 'entire' ? 'all' : u}">${icon('image', 'sm')}${L('Photos', 'Gambar')}</button></div>
+        <div class="row wrapf" style="gap:8px;margin-top:12px"><button type="button" class="btn ${S.unit === u ? 'primary' : 'ghost'} sm" data-pick="${u}">${S.unit === u ? icon('check', 'sm') + L('Selected', 'Dipilih') : L('Choose', 'Pilih')}</button>${v ? `<a class="btn soft sm" href="#tour" data-tour="${v.id}">${icon('play', 'sm')}${L('Tour', 'Tour')}</a>` : ''}<button type="button" class="btn soft sm" data-plan="${u}">${icon('grid', 'sm')}${L('Plan', 'Pelan')}</button><button type="button" class="btn soft sm" data-uf="${u === 'entire' ? 'all' : u}">${icon('image', 'sm')}${L('Photos', 'Gambar')}</button></div>
       </div></article>`; }).join('')}</div>`);
+
+  /* floor plan (KK dual-key): one plan per space, synced with the chosen space */
+  const PLAN_TXT = {
+    room1: [{ en: 'Private studio · up to 3 guests', ms: 'Studio private · sehingga 3 orang' }, { en: 'Your own studio, bathroom and kitchenette behind your own locked door.', ms: 'Studio, bilik air dan kitchenette anda sendiri, di sebalik pintu berkunci sendiri.' }],
+    room2: [{ en: 'One-bedroom suite · up to 4 guests', ms: 'Suite 1 bilik · sehingga 4 orang' }, { en: 'Living room, a separate bedroom, your own bathroom and an L-shaped kitchenette, all behind your own locked door.', ms: 'Ruang tamu, bilik tidur berasingan, bilik air sendiri dan kitchenette L, semuanya di sebalik pintu berkunci sendiri.' }],
+    entire: [{ en: 'Entire home · both spaces · up to 7 guests', ms: 'Seluruh rumah · kedua-dua ruang · sehingga 7 orang' }, { en: 'The whole apartment is yours: studio, living room, bedroom, 2 bathrooms and 2 kitchenettes. No other guests.', ms: 'Seluruh apartment milik anda: studio, ruang tamu, bilik tidur, 2 bilik air dan 2 kitchenette. Tiada tetamu lain.' }]
+  };
+  const plan = () => PROP !== 'kk' || !SH.plan ? '' : sec('plan', L('Floor plan', 'Pelan lantai'), L('Only the entrance foyer is shared', 'Hanya foyer pintu masuk yang dikongsi'),
+    `<div class="s-plan reveal">
+      <div class="s-tabs" role="group" aria-label="${L('Space', 'Ruang')}">${UNITS.map((u) => `<button type="button" data-pick="${u}" data-stay="1" aria-pressed="${S.unit === u}">${esc(unitName(u))}</button>`).join('')}</div>
+      <div class="s-plan-grid"><div class="s-plan-svg">${SH.plan(S.unit)}</div>
+        <div class="s-plan-txt"><div class="eyebrow">${esc(unitName())}</div><h3>${t(PLAN_TXT[S.unit][0])}</h3><p>${t(PLAN_TXT[S.unit][1])}</p>
+          ${SH.planNote(S.unit)}
+          ${S.unit !== 'entire' ? `<div class="s-plan-points">${[
+            ['door', L('Shared: the entrance foyer only (a few steps)', 'Dikongsi: foyer pintu masuk sahaja (beberapa langkah)')],
+            ['lock', L('Private: your room, bathroom and kitchenette', 'Private: bilik, bilik air dan kitchenette anda')],
+            ['shield', L('No connecting door between Room 1 and Room 2', 'Tiada pintu penghubung antara Room 1 dan Room 2')]].map(([ic, x]) => `<span>${icon(ic, 'sm')}${x}</span>`).join('')}</div>` : ''}
+          <p class="tiny muted" style="margin-top:10px">${L('Layout drawing for illustration, not to scale.', 'Lukisan susun atur untuk gambaran, bukan ikut skala.')}</p></div></div></div>`);
 
   const tour = () => {
     const vs = P.videos.filter((v) => v.unit || v.g === 'house');
@@ -297,7 +315,7 @@
   const app = $('#app');
   function render() {
     const y = window.scrollY;
-    app.innerHTML = nav() + `<main id="main">${hero()}${why()}${trip()}${spaces()}${tour()}${gallery()}${amen()}${where()}${book()}${rules()}${faq()}${final()}</main>` + bar();
+    app.innerHTML = nav() + `<main id="main">${hero()}${why()}${trip()}${spaces()}${plan()}${tour()}${gallery()}${amen()}${where()}${book()}${rules()}${faq()}${final()}</main>` + bar();
     document.title = `${P.name} · ${L('Book direct', 'Tempah terus')}`;
     window.scrollTo(0, y); bind(); reveal();
   }
@@ -305,7 +323,7 @@
   const reSec = (id, fn) => { const s = $('#' + id); if (!s) return; s.outerHTML = fn(); $('#' + id).querySelectorAll('.reveal').forEach((e) => e.classList.add('in')); bind(); };
   const go = (id) => { const el = $('#' + id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 
-  function pick(u) { S.unit = u; if (S.g > P.units[u].max) S.g = P.units[u].max; if (S.ci && S.co) { const b = busySet(); for (let d = S.ci; d < S.co; d = SH.addIso(d, 1)) if (b.has(d)) { S.ci = S.co = null; break; } } reSec('spaces', spaces); reBook(); $$('.s-rate').forEach((e, i) => e.classList.toggle('on', UNITS[i] === u)); }
+  function pick(u) { S.unit = u; if (S.g > P.units[u].max) S.g = P.units[u].max; if (S.ci && S.co) { const b = busySet(); for (let d = S.ci; d < S.co; d = SH.addIso(d, 1)) if (b.has(d)) { S.ci = S.co = null; break; } } reSec('spaces', spaces); reSec('plan', plan); reBook(); $$('.s-rate').forEach((e, i) => e.classList.toggle('on', UNITS[i] === u)); }
 
   function bind() {
     $$('[data-lang]').forEach((b) => b.onclick = () => { SH.setLang(b.dataset.lang); render(); });
@@ -314,8 +332,9 @@
     $$('[data-gi]').forEach((b) => b.onclick = () => { const l = shown(); SH.lightbox(l.map((x) => ({ src: SH.picPath(x.p, 1280), cap: x.cap })), +b.dataset.gi); });
     $$('[data-tab]').forEach((b) => b.onclick = () => { S.tab = b.dataset.tab; reSec('gallery', gallery); });
     $$('[data-uf]').forEach((b) => b.onclick = () => { S.uf = b.dataset.uf; S.tab = 'all'; reSec('gallery', gallery); if (b.closest('#spaces')) go('gallery'); });
+    $$('[data-plan]').forEach((b) => b.onclick = () => { pick(b.dataset.plan); go('plan'); });
     $$('[data-trip]').forEach((b) => b.onclick = () => { S.trip = +b.dataset.trip; reSec('trip', trip); });
-    $$('[data-pick]').forEach((b) => b.onclick = () => { pick(b.dataset.pick); if (!b.closest('#book')) go('book'); });
+    $$('[data-pick]').forEach((b) => b.onclick = () => { pick(b.dataset.pick); if (!b.closest('#book') && !b.dataset.stay) go('book'); });
     $$('[data-near]').forEach((b) => b.onclick = () => { S.near = Math.max(0, +b.dataset.near); const card = b.classList.contains('s-near-card'); reSec('where', where); if (card) setTimeout(() => { const e = $('.s-explore'); e && e.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30); });
     $$('[data-map]').forEach((b) => b.onclick = () => { $('#sMap').innerHTML = `<iframe title="${L('Map', 'Peta')}" src="https://maps.google.com/maps?q=${encodeURIComponent(COPY.mapQ)}&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`; });
     $$('[data-play]').forEach((b) => b.onclick = () => playVid(b.dataset.play));

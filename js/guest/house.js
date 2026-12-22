@@ -51,7 +51,7 @@
     return `${GV.pageHead(L('Inside the home', 'Dalam rumah'), L('House info & tips', 'Info & tip rumah'), 'welcome')}
     <nav class="jump" aria-label="${L('Jump to', 'Lompat ke')}">${jump.map(([id, ic, l]) => `<a href="#${id}" data-jump="${id}">${icon(ic, 'sm')}${l}</a>`).join('')}</nav>
     <div class="section" id="hs-wifi"><section class="card tint sky deco fade-in"><div class="row" style="gap:14px"><span class="ico-bubble dark">${icon('wifi')}</span><h2 class="h3">Wi-Fi</h2></div><div style="margin-top:12px">${wifi}</div></section></div>
-    ${B.prop === 'kk' ? `<div class="section"><div class="notice info">${icon('door')}<div class="small"><b>${L('Dual-key home', 'Rumah dual-key')}</b>${t(P.dualKey)}</div></div></div>` : ''}
+    ${B.prop === 'kk' ? `<div class="section">${GV.planCard()}</div>` : ''}
     <div class="section" id="hs-tips"><div class="section-h"><h2>${L('Good to know', 'Perlu tahu')}</h2></div><div class="tipgrid">${P.homeTips.map((x) => `<div class="tip"><b>${icon(x.ic, 'sm')}${t(x.t)}</b><p>${t(x.d)}</p></div>`).join('')}</div></div>
     ${P.homeGuide ? `<div class="section" id="hs-guide">${GV.homeGuideHTML()}</div>` : ''}
     ${P.outIn ? `<div class="section" id="hs-out">${GV.outInHTML()}</div>` : ''}
