@@ -51,6 +51,10 @@
     const win = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff"/><rect x="${x + 4}" y="${y + h / 2 - 4}" width="${w - 8}" height="8" rx="2" fill="${C.win}"/>`;
     const gap = (x, y, w, h, fill) => r(x, y, w, h, fill);
 
+    /* optional tap targets (sales page): open real photos of each included area */
+    const ZT = { r1studio: [T.r1 + ' · ' + T.studio, 55, 420, 317, 530, has1], r1bath: [T.r1 + ' · ' + T.bath, 55, 950, 175, 245, has1], r1kit: [T.r1 + ' · ' + T.kitchen, 230, 1090, 142, 105, has1],
+      r2living: [T.r2 + ' · ' + T.living, 384, 420, 348, 580, has2], r2kit: [T.r2 + ' · ' + T.kitchen, 560, 1012, 185, 183, has2], r2bed: [T.r2 + ' · ' + T.bedroom, 744, 560, 321, 470, has2], r2bath: [T.r2 + ' · ' + T.bath, 744, 1042, 321, 153, has2] };
+    const zones = () => Object.entries(ZT).filter(([, z]) => z[5]).map(([k, [lab, x, y, w, h]]) => `<rect class="pz" data-zone="${k}" x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="transparent" tabindex="0" role="button" aria-label="${lab}"><title>${lab}</title></rect>`).join('');
     const doorCol1 = has1 ? c1.pill : '#BDB3AA', doorCol2 = has2 ? c2.pill : '#BDB3AA';
 
     return `<svg viewBox="20 380 1080 900" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${unit}" font-family="Plus Jakarta Sans, ui-sans-serif, system-ui, sans-serif" style="width:100%;height:auto;display:block">
@@ -111,6 +115,7 @@
   <!-- entrance -->
   <path d="M445 1272 V1232 M430 1246 L445 1228 L460 1246" stroke="${C.wall}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="470" y="1266" font-size="28" font-weight="800" fill="${C.wall}">${T.entrance}</text>
+  ${o.zones ? zones() : ''}
 </svg>`;
   };
 

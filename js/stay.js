@@ -1,106 +1,203 @@
 /* =========================================================
-   SafeHauss — PUBLIC sales pages (kajang2.html, kk.html)
+   SafeHauss — PUBLIC sales pages (kajang2.html, kk.html) · V2 (Master Brief V2.0)
    For people who have NOT booked yet. Public info only:
-   area, photos, facilities, nearby places, rates and which nights are free.
+   area, real photos, facilities, nearby places, rates and which nights are free.
    NEVER: unit number, mailbox, PINs, Wi-Fi password, parking bay, guest data.
-   Availability comes from the server action public.avail (dates only).
-   No payment happens here — booking goes to WhatsApp or Airbnb.
+   Availability comes from the server action public.avail (dates only) and
+   FAILS CLOSED: unknown or failed = "host confirms availability", never "free".
+   No payment happens here — booking goes to WhatsApp (direct) or Airbnb.
    ========================================================= */
 (function () {
   const { icon, t, L, esc, $, $$ } = SH;
   const PROP = document.body.dataset.prop;
   const P = SH.PROPS[PROP];
   if (!P) return;
+  const KK = PROP === 'kk';
+  const ph = (n) => 'assets/photos/' + n + '.jpg';
+  const B = (en, ms) => ({ en, ms });
 
-  /* ---------------- sales copy (public) ---------------- */
+  /* ---------------- analytics hook (no tracker is loaded; owner can attach GA4 later) ---------------- */
+  const track = (event, d = {}) => {
+    try {
+      (window.dataLayer = window.dataLayer || []).push(Object.assign({ event, property: PROP }, d));
+      window.dispatchEvent(new CustomEvent('sh:track', { detail: Object.assign({ event, property: PROP }, d) }));
+    } catch (e) { /* ignore */ }
+  };
+
+  /* ---------------- copy (Master Brief V2.0, Part II) ---------------- */
   const COPY = {
     kj: {
-      title: { en: 'Family apartment in Kajang 2', ms: 'Apartment keluarga di Kajang 2' },
-      tag: { en: '2 bedrooms for up to 5 guests, with a pool, playground and a 24-hour CAFé by 7-Eleven downstairs. Close to UKM, UNITEN and the MRT.', ms: '2 bilik untuk sehingga 5 orang, dengan kolam, taman permainan dan CAFé by 7-Eleven 24 jam di bawah. Dekat UKM, UNITEN dan MRT.' },
-      area: { en: 'Residensi Rimbun @ Canopy Hills, Kajang 2, Selangor', ms: 'Residensi Rimbun @ Canopy Hills, Kajang 2, Selangor' },
-      facts: [['users', { en: 'Up to 5 guests', ms: 'Sehingga 5 orang' }], ['bed', { en: '2 bedrooms · 4 beds', ms: '2 bilik · 4 katil' }], ['bath', { en: '1 bathroom', ms: '1 bilik air' }], ['car', { en: '1 free parking bay', ms: '1 parking percuma' }], ['key', { en: 'Self check-in', ms: 'Self check-in' }]],
+      title: B('Your Home Away from Home.', 'Jauh dari Rumah, Tetapi Tetap Rasa Seperti di Rumah.'),
+      lead: B('A thoughtfully prepared two-bedroom apartment with a pool, a children’s playground and everyday conveniences close by.', 'Apartment dua bilik yang selesa untuk keluarga, dengan kolam renang, taman permainan dan kemudahan harian yang mudah diakses.'),
+      priceLbl: B('Entire apartment from', 'Seluruh apartment dari'),
+      cta2: B('Explore Your Stay', 'Terokai Penginapan'),
+      area: B('Residensi Rimbun @ Canopy Hills, Kajang 2, Selangor', 'Residensi Rimbun @ Canopy Hills, Kajang 2, Selangor'),
+      facts: [['bed', B('2 bedrooms', '2 bilik tidur')], ['users', B('Up to 5 guests', 'Sehingga 5 orang')], ['pool', B('Pool & playground', 'Kolam & taman permainan')], ['car', B('1 free parking', '1 parking percuma')]],
+      hero: ['kj-living', 'kj-master-wide', 'kj-kitchen-wide', 'kj-pool-wide', 'kj-playground-wide'],
+      whyEy: B('Why SafeHauss Kajang 2', 'Kenapa SafeHauss Kajang 2'),
+      whyH: B('More Space. More Comfort. More Time Together.', 'Lebih Ruang. Lebih Keselesaan. Lebih Masa Bersama.'),
+      whyP: B('A great stay is more than somewhere to drop your bags and spend the night. It’s where families reconnect, children enjoy their time, and you finally get a moment to relax.', 'Penginapan yang baik bukan hanya tempat untuk meletakkan beg dan tidur. Ia tempat untuk keluarga berkumpul, anak-anak menikmati masa mereka, dan anda berehat tanpa perlu memikirkan terlalu banyak perkara.'),
       why: [
-        ['users', { en: 'Room for the whole family', ms: 'Muat satu keluarga' }, { en: 'Queen bed in the master, single + pull-out in Room 2, and an extra mattress for the 5th guest.', ms: 'Katil queen di bilik utama, single + pull-out di Bilik 2, dan tilam tambahan untuk orang ke-5.' }],
-        ['pool', { en: 'Pool & playground', ms: 'Kolam & taman permainan' }, { en: 'Level 6 pool, kids’ playground and a Sky Garden on the rooftop.', ms: 'Kolam Tingkat 6, taman permainan kanak-kanak dan Sky Garden di rooftop.' }],
-        ['star', { en: 'Shops right downstairs', ms: 'Kedai betul-betul di bawah' }, { en: '24-hour CAFé by 7-Eleven, mini marts, a restaurant and self-service laundry in the building.', ms: 'CAFé by 7-Eleven 24 jam, mini market, restoran dan dobi layan diri dalam bangunan.' }],
-        ['car', { en: 'Free resident parking', ms: 'Parking resident percuma' }, { en: 'One covered resident bay included with your stay.', ms: 'Satu petak parking resident berbumbung disediakan.' }],
-        ['book', { en: 'Near universities', ms: 'Dekat universiti' }, { en: 'UKM, UNITEN, New Era, GMI and UniKL MFI nearby: great for convocation and registration days.', ms: 'UKM, UNITEN, New Era, GMI dan UniKL MFI berdekatan: sesuai untuk hari konvo dan pendaftaran.' }],
-        ['key', { en: 'Easy self check-in', ms: 'Self check-in mudah' }, { en: 'Step-by-step photo guide in your own stay link. Arrive any time after 3 PM.', ms: 'Panduan bergambar langkah demi langkah dalam link penginapan anda. Sampai bila-bila selepas 3 petang.' }]
+        ['kj-living-dining-tv', B('Room for the Whole Family', 'Ruang untuk Seluruh Keluarga'), B('Separate bedrooms, a living area and a dining table for meaningful moments together.', 'Bilik tidur berasingan, ruang tamu dan ruang makan untuk masa bersama yang lebih bermakna.')],
+        ['kj-pool-wide', B('A Staycation Without Going Far', 'Staycation Tanpa Perlu Pergi Jauh'), B('Quality family time at the Level 6 pool and recreation deck.', 'Luangkan masa bersama keluarga di kolam renang dan dek rekreasi Tingkat 6.')],
+        ['kj-playground-wide', B('Happy Kids, Relaxed Parents', 'Anak-anak Gembira, Ibu Bapa Tenang'), B('The playground and treehouse give little ones space to play, under your supervision.', 'Taman permainan dan rumah pokok memberi ruang untuk anak-anak bermain, dengan pengawasan anda.')],
+        ['kj-kitchen-wide', B('The Comforts of Home', 'Sentuhan Keselesaan Seperti di Rumah'), B('A full kitchen with a gas hob, fridge, microwave and Coway hot & cold water.', 'Dapur penuh dengan dapur gas, peti sejuk, microwave dan Coway air panas & sejuk.')],
+        ['kj-entrance-shops', B('Everyday Essentials Within Reach', 'Keperluan Harian Lebih Mudah'), B('A 24-hour CAFé by 7-Eleven, mini marts and a self-service laundry at the building.', 'CAFé by 7-Eleven 24 jam, mini market dan dobi layan diri di bangunan.')],
+        ['kj-resident-l5', B('One Less Thing to Worry About', 'Parking Tanpa Caj Tambahan'), B('One complimentary covered resident parking space during your stay.', 'Satu petak parking resident berbumbung disediakan untuk penginapan anda.')]
       ],
-      amen: [['tv', { en: 'Smart TV & Wi-Fi', ms: 'Smart TV & Wi-Fi' }], ['sun', { en: 'Aircond (master & living room)', ms: 'Aircond (bilik utama & ruang tamu)' }], ['cook', { en: 'Kitchen & gas hob', ms: 'Dapur & dapur gas' }], ['cook', { en: 'Fridge & microwave', ms: 'Peti sejuk & microwave' }], ['cook', { en: 'Coway hot & cold water', ms: 'Coway air panas & sejuk' }], ['bulb', { en: 'Water heater', ms: 'Water heater' }], ['home', { en: 'Iron & hair dryer', ms: 'Seterika & pengering rambut' }], ['bed', { en: 'Fresh linen & towels', ms: 'Cadar & tuala bersih' }], ['pool', { en: 'Pool, playground, surau', ms: 'Kolam, taman permainan, surau' }], ['car', { en: '1 free resident bay', ms: '1 petak resident percuma' }]],
-      near: [['book', 'uni', { en: '6 universities & colleges', ms: '6 universiti & kolej' }, 'UKM · UNITEN · New Era'], ['star', 'shop', { en: 'Malls & groceries', ms: 'Mall & barang dapur' }, 'Econsave · MYDIN · EVO Mall'], ['globe', 'needs', { en: 'KTM & MRT Kajang', ms: 'KTM & MRT Kajang' }, { en: 'Train into Kuala Lumpur', ms: 'Tren ke Kuala Lumpur' }], ['cook', 'dinner', { en: 'Sate Kajang & local food', ms: 'Sate Kajang & makanan tempatan' }, { en: 'Plus 24-hour mamak', ms: 'Serta mamak 24 jam' }]],
-      origin: SH.NEARBY_ORIGIN.kj,
-      mapQ: 'Residensi Rimbun Canopy Hills Kajang 2',
+      stayEy: B('Your apartment', 'Apartment anda'),
+      stayH: B('Your Entire Apartment. Your Own Private Space.', 'Seluruh Apartment. Ruang Peribadi Anda.'),
+      stayP: B('A comfortable two-bedroom apartment with dedicated spaces to relax, dine and spend time together. No shared living spaces with other guests: just you and your loved ones.', 'Apartment dua bilik yang menyediakan ruang untuk berehat, makan bersama keluarga dan menikmati masa anda sendiri. Tiada ruang dalaman yang dikongsi dengan tetamu lain: hanya anda dan insan tersayang.'),
+      sleep: [
+        ['kj-master-bed-1', B('Master bedroom', 'Bilik utama'), B('1 queen bed', '1 katil queen'), B('Aircond', 'Aircond')],
+        ['kj-bedroom2-single', B('Bedroom 2', 'Bilik 2'), B('1 single + 1 pull-out single', '1 single + 1 pull-out single'), B('Ceiling fan', 'Kipas siling')],
+        ['kj-extra-bed', B('Extra mattress', 'Tilam tambahan'), B('For the 5th guest', 'Untuk tetamu ke-5'), B('Prepared on request', 'Disediakan atas permintaan')]
+      ],
+      amenH: B('Fun for the Little Ones. Comfort for Everyone.', 'Keseronokan untuk Anak-anak. Keselesaan untuk Semua.'),
+      amenP: B('Enjoy an afternoon by the pool and the Sky Garden (subject to building access). With everyday conveniences within reach, you can focus on enjoying your stay.', 'Luangkan petang bersama keluarga di kolam renang dan nikmati Sky Garden (tertakluk kepada akses bangunan). Dengan kedai dan keperluan harian yang mudah didapati, anda boleh fokus menikmati penginapan anda.'),
+      big: [
+        ['kj-pool', B('Swimming pool & kids’ pool', 'Kolam renang & kolam kanak-kanak'), B('Level 6 · 7 AM – 10 PM · shared with residents', 'Tingkat 6 · 7 pagi – 10 malam · dikongsi penghuni')],
+        ['kj-playground', B('Playground & treehouse', 'Taman permainan & rumah pokok'), B('Level 6 · 7 AM – 10 PM · children supervised', 'Tingkat 6 · 7 pagi – 10 malam · kanak-kanak diawasi')],
+        ['kj-skygarden', B('Sky Garden', 'Sky Garden'), B('Level 27 · subject to building access', 'Tingkat 27 · tertakluk akses bangunan')],
+        ['kj-kitchen', B('Full kitchen', 'Dapur penuh'), B('Gas hob, fridge, microwave, Coway', 'Dapur gas, peti sejuk, microwave, Coway')]
+      ],
+      amen: [['tv', B('Smart TV & Wi-Fi', 'Smart TV & Wi-Fi')], ['sun', B('Aircond (master & living room)', 'Aircond (bilik utama & ruang tamu)')], ['cook', B('Kitchen & gas hob', 'Dapur & dapur gas')], ['cook', B('Fridge & microwave', 'Peti sejuk & microwave')], ['cook', B('Coway hot & cold water', 'Coway air panas & sejuk')], ['bulb', B('Water heater', 'Water heater')], ['home', B('Iron & hair dryer', 'Seterika & pengering rambut')], ['bed', B('Fresh linen & towels', 'Cadar & tuala bersih')], ['moon', B('Surau · Level 6', 'Surau · Tingkat 6')], ['car', B('1 covered resident bay', '1 petak resident berbumbung')]],
+      whereH: B('Stay Close to What Matters Most.', 'Berdekatan dengan Perkara yang Penting untuk Anda.'),
+      whereP: B('From universities to local food, transport and everyday shops, SafeHauss Kajang 2 is a practical base for many kinds of trips.', 'Daripada universiti hinggalah makanan tempatan, pengangkutan dan kedai harian, SafeHauss Kajang 2 ialah pilihan praktikal untuk pelbagai tujuan perjalanan.'),
+      inBld: { h: B('At your building', 'Di bangunan anda'), list: [['kj-near-7eleven', 'CAFé by 7-Eleven', B('24 hours', '24 jam')], ['kj-near-familymart', 'FamilyMart', B('Snacks & drinks', 'Snek & minuman')], ['kj-near-zus', 'ZUS Coffee', B('Coffee', 'Kopi')], ['kj-near-laundry', 'WashUpp', B('Self-service laundry', 'Dobi layan diri')]] },
+      near: [['book', 'uni', B('6 universities & colleges', '6 universiti & kolej'), 'UKM · UNITEN · New Era'], ['star', 'shop', B('Malls & groceries', 'Mall & barang dapur'), 'Econsave · MYDIN · EVO Mall'], ['globe', 'needs', B('KTM & MRT Kajang', 'KTM & MRT Kajang'), B('Train into Kuala Lumpur', 'Tren ke Kuala Lumpur')], ['cook', 'dinner', B('Sate Kajang & local food', 'Sate Kajang & makanan tempatan'), B('Plus 24-hour mamak', 'Serta mamak 24 jam')]],
+      origin: SH.NEARBY_ORIGIN.kj, mapQ: 'Residensi Rimbun Canopy Hills Kajang 2',
+      tripH: B('A Comfortable Stay for Every Occasion.', 'Penginapan Selesa untuk Setiap Tujuan.'),
       trips: [
-        ['users', { en: 'Family holiday', ms: 'Cuti keluarga' }, { en: 'Kids love the pool and playground; you get a full kitchen, a fridge and a 7-Eleven downstairs for late-night snacks.', ms: 'Anak-anak suka kolam dan taman permainan; anda dapat dapur penuh, peti sejuk dan 7-Eleven di bawah untuk snek lewat malam.' }],
-        ['book', { en: 'Convocation / university', ms: 'Konvo / universiti' }, { en: 'UKM, UNITEN, New Era and GMI are a short drive away. Room for parents and siblings, and free parking.', ms: 'UKM, UNITEN, New Era dan GMI hanya sebentar memandu. Muat untuk ibu bapa dan adik-beradik, dengan parking percuma.' }],
-        ['tool', { en: 'Work trip', ms: 'Urusan kerja' }, { en: 'Wi-Fi, a quiet home base and quick access to the highway, KTM and MRT Kajang.', ms: 'Wi-Fi, tempat tenang dan akses cepat ke lebuh raya, KTM dan MRT Kajang.' }],
-        ['sparkle', { en: 'Weekend getaway', ms: 'Hujung minggu santai' }, { en: 'Sate Kajang for dinner, Bukit Broga at sunrise, Putrajaya and KL within easy reach.', ms: 'Sate Kajang untuk makan malam, Bukit Broga waktu subuh, Putrajaya dan KL mudah dicapai.' }]
-      ]
+        ['kj-pool-loungers', B('Family Staycation', 'Staycation Keluarga'), B('Quality family time without travelling too far.', 'Luangkan masa berkualiti bersama keluarga, tanpa perjalanan yang terlalu jauh.')],
+        ['kj-living', B('Convocation & University Visits', 'Konvokesyen & Lawatan Universiti'), B('UKM, UNITEN, New Era and GMI nearby: celebrate milestones with a comfortable place to stay.', 'UKM, UNITEN, New Era dan GMI berdekatan: raikan kejayaan insan tersayang dengan penginapan yang selesa.')],
+        ['kj-dining', B('Business & Work Trips', 'Urusan Kerja'), B('A comfortable base to work, recharge and prepare for tomorrow.', 'Selesa untuk bekerja, berehat dan bersedia menghadapi hari seterusnya.')],
+        ['kj-skygarden-view', B('Weekend Escape', 'Hujung Minggu Santai'), B('Take a break from your daily routine and enjoy a little time for yourself.', 'Berehat seketika daripada rutin harian dan nikmati masa untuk diri sendiri.')]
+      ],
+      finalH: B('Make Yourself at Home.', 'Momen Terbaik Bermula dengan Ruang yang Selesa.'),
+      finalP: B('Whether you’re celebrating a special occasion, spending time with family or simply taking a well-deserved break, your next comfortable stay awaits.', 'Sama ada untuk meraikan hari istimewa, meluangkan masa bersama keluarga atau berehat daripada kesibukan harian, kami menantikan kehadiran anda di SafeHauss.'),
+      finalCta: B('Plan Your Next Stay', 'Rancang Penginapan Anda'),
+      gallery: ['kj-living', 'kj-master-wide', 'kj-dining', 'kj-kitchen-wide', 'kj-bedroom', 'kj-bathroom', 'kj-pool-wide', 'kj-playground-wide']
     },
     kk: {
-      title: { en: 'City & river views in Kota Kinabalu', ms: 'Pemandangan bandar & sungai di Kota Kinabalu' },
-      tag: { en: 'Choose a studio, a family apartment or the entire home for up to 7 guests at Sutera Bay, with a pool and self check-in.', ms: 'Pilih studio, apartment keluarga atau seluruh rumah untuk sehingga 7 orang di Sutera Bay, dengan kolam dan self check-in.' },
-      area: { en: 'Sutera Bay, Sadong Jaya, Kota Kinabalu, Sabah', ms: 'Sutera Bay, Sadong Jaya, Kota Kinabalu, Sabah' },
-      facts: [['users', { en: 'Up to 7 guests', ms: 'Sehingga 7 orang' }], ['door', { en: '3 ways to book', ms: '3 pilihan ruang' }], ['view', { en: 'City & river view', ms: 'Pemandangan bandar & sungai' }], ['pool', { en: 'Pool · Level 5', ms: 'Kolam · Tingkat 5' }], ['key', { en: 'Self check-in', ms: 'Self check-in' }]],
+      title: B('Explore Sabah by Day. Come Home to Comfort.', 'Terokai Sabah. Pulang ke Ruang yang Selesa.'),
+      lead: B('Enjoy Kota Kinabalu with comfortable accommodation, city views and flexible spaces for couples, families and groups of up to 7 guests.', 'Nikmati percutian di Kota Kinabalu dengan penginapan yang selesa, pemandangan bandar dan pilihan ruang untuk pasangan, keluarga serta kumpulan sehingga 7 tetamu.'),
+      priceLbl: B('From', 'Dari'),
+      cta2: B('Explore Our Stays', 'Terokai Penginapan Kami'),
+      area: B('Sutera Bay, Sadong Jaya, Kota Kinabalu, Sabah', 'Sutera Bay, Sadong Jaya, Kota Kinabalu, Sabah'),
+      facts: [['door', B('3 accommodation options', '3 pilihan penginapan')], ['pool', B('Swimming pool', 'Kolam renang')], ['view', B('City & river view', 'Pemandangan bandar & sungai')], ['key', B('Self check-in', 'Self check-in')]],
+      hero: ['kk-view-river', 'kk-room2-bedroom', 'kk-r2-overview-warm', 'kk-pool-garden', 'kk-exterior-2'],
+      whyEy: B('Why SafeHauss Sutera Bay', 'Kenapa SafeHauss Sutera Bay'),
+      whyH: B('Every Great Adventure Deserves a Comfortable Place to Return To.', 'Setiap Perjalanan Bermula dengan Penginapan yang Tepat.'),
+      whyP: B('After a day of exploring Sabah, discovering local flavours and making memories, return to a space where you can truly unwind. At SafeHauss, comfort is part of the journey.', 'Selepas seharian meneroka keindahan Sabah, menikmati makanan tempatan dan mencipta kenangan bersama keluarga, pulanglah ke ruang yang membuatkan anda rasa seperti di rumah sendiri.'),
       why: [
-        ['door', { en: 'Pick the space you need', ms: 'Pilih ruang ikut keperluan' }, { en: 'Studio for 3, family apartment for 4, or both together for 7. Each space has its own door.', ms: 'Studio untuk 3, apartment keluarga untuk 4, atau kedua-duanya untuk 7. Setiap ruang ada pintu sendiri.' }],
-        ['view', { en: 'Wake up to the view', ms: 'Bangun dengan pemandangan' }, { en: 'Big windows over the city and river: lovely at sunset and at night.', ms: 'Tingkap besar menghadap bandar dan sungai: cantik waktu senja dan malam.' }],
-        ['pool', { en: 'Pool & garden deck', ms: 'Kolam & dek taman' }, { en: 'Level 5 pool with shaded benches and a garden. Open 9 AM – 9 PM, closed Mondays.', ms: 'Kolam Tingkat 5 dengan bangku berteduh dan taman. Buka 9 pagi – 9 malam, tutup Isnin.' }],
-        ['cook', { en: 'Cook your own meals', ms: 'Masak sendiri' }, { en: 'Kitchenette with fridge, microwave, kettle and a water filter.', ms: 'Kitchenette dengan peti sejuk, microwave, cerek dan penapis air.' }],
-        ['map', { en: 'Easy to get around KK', ms: 'Mudah ke mana-mana di KK' }, { en: 'Imago, Suria Sabah, Tanjung Aru Beach and Jesselton Point ferries are all a short drive away.', ms: 'Imago, Suria Sabah, Pantai Tanjung Aru dan feri Jesselton Point semuanya dekat dengan kereta.' }],
-        ['key', { en: 'Simple self check-in', ms: 'Self check-in mudah' }, { en: 'Collect your card in the lobby and go straight up. Photo guide included.', ms: 'Ambil kad di lobi dan terus naik. Panduan bergambar disediakan.' }]
+        ['kk-view-river', B('Wake Up to a View', 'Bangun dengan Pemandangan'), B('Peaceful mornings overlooking the city and river before your next adventure.', 'Mulakan pagi dengan pemandangan bandar dan sungai sebelum meneruskan pengembaraan anda.')],
+        ['kk-pool-deck', B('A Little Escape Within Your Escape', 'Percutian dalam Percutian'), B('Unwind by the Level 5 pool after an exciting day exploring the city.', 'Bersantai di kolam renang Tingkat 5 selepas seharian meneroka Kota Kinabalu.')],
+        ['kk-room2-bedroom', B('Rest After a Long Day', 'Berehat Selepas Hari yang Panjang'), B('Fresh linen and a comfortable bed to recharge before tomorrow.', 'Cadar bersih dan katil yang selesa untuk recharge tenaga sebelum esok.')],
+        ['kk-r2-kitchen-wide', B('Feel at Home', 'Rasa Seperti di Rumah Sendiri'), B('Drinks, light meals and time together with your own kitchenette.', 'Nikmati minuman, makanan ringan dan masa bersama dengan kitchenette anda sendiri.')],
+        ['kk-near-citisuper', B('Everyday Needs Nearby', 'Keperluan Harian Berdekatan'), B('A 24-hour convenience store, café and coin laundry close by.', 'Kedai serbaneka 24 jam, kafe dan dobi syiling berdekatan.')],
+        ['kk-lobby', B('An Easy Arrival', 'Ketibaan yang Mudah'), B('Self check-in with a photo guide. Building parking is paid (first 15 minutes free).', 'Self check-in dengan panduan bergambar. Parking bangunan berbayar (15 minit pertama percuma).')]
       ],
-      amen: [['view', { en: 'City & river view', ms: 'Pemandangan bandar & sungai' }], ['sun', { en: 'Aircond', ms: 'Aircond' }], ['tv', { en: 'TV', ms: 'TV' }], ['cook', { en: 'Kitchenette', ms: 'Kitchenette' }], ['cook', { en: 'Fridge, microwave, kettle', ms: 'Peti sejuk, microwave, cerek' }], ['cook', { en: 'Water filter', ms: 'Penapis air' }], ['bulb', { en: 'Water heater', ms: 'Water heater' }], ['bed', { en: 'Fresh linen & towels', ms: 'Cadar & tuala bersih' }], ['pool', { en: 'Pool · Level 5', ms: 'Kolam · Tingkat 5' }], ['wifi', { en: 'Open Wi-Fi on Level 10', ms: 'Wi-Fi terbuka Tingkat 10' }], ['car', { en: 'Paid building parking', ms: 'Parking bangunan berbayar' }]],
-      near: [['star', 0, { en: 'Imago & Suria Sabah', ms: 'Imago & Suria Sabah' }, { en: 'Big malls', ms: 'Pusat beli-belah besar' }], ['sun', 0, { en: 'Tanjung Aru Beach', ms: 'Pantai Tanjung Aru' }, { en: 'Sunset by the sea', ms: 'Matahari terbenam tepi laut' }], ['book', 1, { en: 'Universiti Malaysia Sabah', ms: 'Universiti Malaysia Sabah' }, 'UMS'], ['cook', 2, { en: 'Seafood & night market', ms: 'Makanan laut & pasar malam' }, { en: 'Waterfront', ms: 'Tepi laut' }]],
-      origin: 'Sutera Bay Kota Kinabalu Sabah',
-      mapQ: 'Sutera Bay Tower A Kota Kinabalu',
+      stayEy: B('Accommodation options', 'Pilihan penginapan'),
+      stayH: B('Find Your Perfect Stay.', 'Cari Ruang yang Sempurna untuk Penginapan Anda.'),
+      stayP: B('Choose a space that suits your journey, because every getaway has a story of its own.', 'Pilih ruang yang sesuai dengan perjalanan anda, kerana setiap percutian mempunyai ceritanya tersendiri.'),
+      units: {
+        room1: { name: B('The Cozy Studio', 'The Cozy Studio'), d: B('A cosy, practical retreat for couples, solo travellers and small families. Thoughtfully prepared for relaxing after a full day of adventures.', 'Ruang yang praktikal dan selesa untuk pasangan, solo traveller atau keluarga kecil. Segala yang anda perlukan untuk berehat selepas hari yang penuh pengembaraan.'), img: 'kk-room1' },
+        room2: { name: B('The Family Suite', 'The Family Suite'), d: B('More room to relax and more privacy to enjoy. A separate bedroom and a flexible living space, ideal for families seeking extra comfort.', 'Lebih ruang untuk berehat, lebih privasi untuk dinikmati. Bilik tidur berasingan dan ruang tamu yang fleksibel, sesuai untuk keluarga yang mahukan keselesaan tambahan.'), img: 'kk-r2-overview-warm' },
+        entire: { name: B('The Entire Residence', 'The Entire Residence'), d: B('Two spaces. One memorable getaway. Book both dual-key units to stay close together while everyone keeps their own private space.', 'Dua ruang. Satu pengalaman bersama. Tempah kedua-dua unit dual-key untuk meluangkan masa bersama sambil mengekalkan privasi masing-masing.'), img: 'kk-view' }
+      },
+      amenH: B('More Than Just a Place to Sleep.', 'Bukan Sekadar Tempat untuk Bermalam.'),
+      amenP: B('From refreshing moments by the pool to preparing drinks and light meals in your kitchenette, enjoy conveniences that make your stay even better.', 'Daripada berehat di kolam renang hingga menyediakan minuman dan makanan ringan di kitchenette, nikmati kemudahan yang menjadikan penginapan anda lebih menyenangkan.'),
+      big: [
+        ['kk-pool', B('Shared swimming pool', 'Kolam renang berkongsi'), B('Level 5 · 9 AM – 9 PM · closed Monday', 'Tingkat 5 · 9 pagi – 9 malam · tutup Isnin')],
+        ['kk-view-city', B('City & river view', 'Pemandangan bandar & sungai'), B('From your window, day and night', 'Dari tingkap anda, siang dan malam')],
+        ['kk-r2-kitchenette', B('Your own kitchenette', 'Kitchenette sendiri'), B('Fridge, microwave, kettle, water filter', 'Peti sejuk, microwave, cerek, penapis air')],
+        ['kk-near-laundry-2', B('24-hour coin laundry', 'Dobi syiling 24 jam'), B('Nearby, for longer stays', 'Berdekatan, untuk penginapan lebih lama')]
+      ],
+      amen: [['view', B('City & river view', 'Pemandangan bandar & sungai')], ['sun', B('Aircond', 'Aircond')], ['tv', B('TV', 'TV')], ['cook', B('Kitchenette', 'Kitchenette')], ['cook', B('Fridge, microwave, kettle', 'Peti sejuk, microwave, cerek')], ['cook', B('Water filter', 'Penapis air')], ['bulb', B('Water heater', 'Water heater')], ['bed', B('Fresh linen & towels', 'Cadar & tuala bersih')], ['wifi', B('Open Wi-Fi on Level 10 (not a private in-unit network)', 'Wi-Fi terbuka Tingkat 10 (bukan rangkaian peribadi dalam unit)')], ['car', B('Paid building parking', 'Parking bangunan berbayar')]],
+      whereH: B('Your Sabah Adventure Starts Here.', 'Pengembaraan Sabah Anda Bermula di Sini.'),
+      whereP: B('Chase sunsets at Tanjung Aru, discover tropical islands, enjoy local seafood and the vibrant charm of Kota Kinabalu. Whatever your plans, SafeHauss is a comfortable place to come back to.', 'Saksikan matahari terbenam di Tanjung Aru, terokai pulau-pulau tropika, nikmati makanan laut tempatan dan rasai keunikan Kota Kinabalu. Apa pun rancangan anda, SafeHauss menyediakan ruang selesa untuk kembali berehat.'),
+      inBld: { h: B('Everyday needs nearby', 'Keperluan harian berdekatan'), list: [['kk-near-citisuper', 'CitiSuper', B('24-hour convenience store', 'Kedai serbaneka 24 jam')], ['kk-near-secretrecipe', 'Secret Recipe', B('Café', 'Kafe')], ['kk-near-laundry-2', 'MyDobi', B('24-hour coin laundry', 'Dobi syiling 24 jam')], ['kk-atm', 'ATM', B('In the building', 'Dalam bangunan')]] },
+      near: [['star', 0, B('Imago & Suria Sabah', 'Imago & Suria Sabah'), B('Big malls', 'Pusat beli-belah besar')], ['sun', 0, B('Tanjung Aru Beach', 'Pantai Tanjung Aru'), B('Sunset by the sea', 'Matahari terbenam tepi laut')], ['book', 1, B('Universiti Malaysia Sabah', 'Universiti Malaysia Sabah'), 'UMS'], ['cook', 2, B('Seafood & night market', 'Makanan laut & pasar malam'), B('Waterfront', 'Tepi laut')]],
+      origin: 'Sutera Bay Kota Kinabalu Sabah', mapQ: 'Sutera Bay Tower A Kota Kinabalu',
+      tripH: B('Made for Every Kind of Journey.', 'Penginapan untuk Setiap Jenis Perjalanan.'),
       trips: [
-        ['users', { en: 'Family / big group', ms: 'Keluarga / kumpulan besar' }, { en: 'Book the Entire Home: 5 beds for up to 7 guests, two kitchenettes and the pool downstairs.', ms: 'Tempah Seluruh Rumah: 5 katil untuk sehingga 7 orang, dua kitchenette dan kolam di bawah.' }, 'entire'],
-        ['sparkle', { en: 'Couple / small trip', ms: 'Pasangan / trip kecil' }, { en: 'Room 1 studio: queen + single bed, a kitchenette and the night view, at the best price.', ms: 'Studio Room 1: katil queen + single, kitchenette dan pemandangan malam, dengan harga paling jimat.' }, 'room1'],
-        ['book', { en: 'Convocation / UMS', ms: 'Konvo / UMS' }, { en: 'Room 2 fits 4: a queen bedroom plus 2 singles in the living area, with a dining table for the family.', ms: 'Room 2 muat 4: bilik queen serta 2 single di ruang tamu, dengan meja makan untuk keluarga.' }, 'room2'],
-        ['map', { en: 'Island hopping & city', ms: 'Pulau & bandar' }, { en: 'Jesselton Point ferries and the city centre are a short drive away. Come back to the pool after the beach.', ms: 'Feri Jesselton Point dan pusat bandar dekat dengan kereta. Balik dari pantai terus ke kolam.' }, 'room2']
-      ]
+        ['kk-r1-night', B('Couple Escape', 'Percutian Berdua'), B('Escape the everyday and make memories together.', 'Cipta kenangan berdua, jauh daripada kesibukan harian.'), 'room1'],
+        ['kk-r2-beds-dining', B('Family Holiday', 'Percutian Keluarga'), B('More time together, more memories to take home.', 'Lebih masa bersama, lebih banyak kenangan.'), 'room2'],
+        ['kk-pool-garden', B('Friends Getaway', 'Trip Bersama Kawan'), B('Great adventures are even better with great company.', 'Pengembaraan lebih menyeronokkan bersama kawan-kawan.'), 'entire'],
+        ['kk-view-city', B('Special Occasions & UMS', 'Majlis Istimewa & UMS'), B('Celebrate life’s milestones, from convocation to family events.', 'Raikan perjalanan dan pencapaian yang bermakna, daripada konvokesyen hingga majlis keluarga.'), 'room2']
+      ],
+      finalH: B('Sabah Is Calling.', 'Sabah Menanti Anda.'),
+      finalP: B('Unforgettable journeys begin with the right place to stay. Bring your favourite people, create new memories and let SafeHauss be part of your next adventure.', 'Perjalanan yang tidak dapat dilupakan bermula dengan pilihan penginapan yang tepat. Bawa insan tersayang, cipta kenangan baharu dan biarkan SafeHauss menjadi sebahagian daripada perjalanan anda.'),
+      finalCta: B('Plan Your Sabah Getaway', 'Rancang Percutian Sabah Anda'),
+      gallery: ['kk-room1', 'kk-r2-overview-warm', 'kk-room2-bedroom', 'kk-view', 'kk-pool-deck', 'kk-r2-kitchen-wide', 'kk-r1-night', 'kk-r2-living-day']
     }
   }[PROP];
 
-  const FAQ = [
-    [{ en: 'How do I book direct?', ms: 'Bagaimana cara tempah terus?' }, { en: 'Pick your dates below and tap “Book on WhatsApp”. Your dates, guests and estimate are filled in for you. The host confirms availability and sends payment details. No payment happens on this page.', ms: 'Pilih tarikh di bawah dan tekan “Tempah di WhatsApp”. Tarikh, bilangan tetamu dan anggaran harga diisi automatik. Host sahkan kekosongan dan beri cara bayaran. Tiada bayaran dibuat di laman ini.' }],
-    [{ en: 'Is there a deposit?', ms: 'Ada deposit?' }, () => ({ en: `Direct bookings pay a refundable RM${dep()} deposit. It is returned within ${P.refundDays || 3} days after checkout if there is no damage or missing item.`, ms: `Tempahan terus ada deposit RM${dep()} yang dikembalikan. Ia dipulangkan dalam ${P.refundDays || 3} hari selepas checkout jika tiada kerosakan atau barang hilang.` })],
-    [{ en: 'Why is Airbnb a different price?', ms: 'Kenapa harga Airbnb lain?' }, { en: 'Airbnb adds its own platform fees, so the total there is usually higher. Booking direct gets you our direct rate. Airbnb bookings follow Airbnb’s own terms.', ms: 'Airbnb ada caj platform sendiri, jadi jumlah di sana biasanya lebih tinggi. Tempah terus dapat harga direct kami. Tempahan Airbnb ikut terma Airbnb.' }],
-    [{ en: 'Check-in and checkout times?', ms: 'Waktu check-in dan checkout?' }, { en: `Check-in from ${P.checkIn}, checkout by ${P.checkOut}. Early check-in or late checkout depends on the calendar: just ask.`, ms: `Check-in dari ${SH.fmtTime('15:00')}, checkout sebelum ${SH.fmtTime('11:00')}. Check-in awal atau checkout lewat bergantung kalendar: tanya sahaja.` }],
-    [{ en: 'How does self check-in work?', ms: 'Bagaimana self check-in?' }, { en: 'After you book, you get your own stay link with a step-by-step photo guide. Access details open on your arrival day.', ms: 'Selepas tempah, anda dapat link penginapan sendiri dengan panduan bergambar langkah demi langkah. Maklumat akses dibuka pada hari ketibaan.' }],
-    PROP === 'kj'
-      ? [{ en: 'Is parking included?', ms: 'Parking disediakan?' }, { en: 'Yes, one resident bay is included. Bringing a second car? Tell us at least 3 days before so we can arrange visitor parking.', ms: 'Ya, satu petak resident disediakan. Bawa kereta kedua? Beritahu sekurang-kurangnya 3 hari awal supaya kami uruskan parking pelawat.' }]
-      : [{ en: 'Is parking included?', ms: 'Parking disediakan?' }, { en: 'Parking is paid, inside the building: first 15 min free, RM2 for the first 2 hours, then RM1 per hour. Park in any empty bay not marked RESERVED.', ms: 'Parking berbayar dalam bangunan: 15 minit pertama percuma, RM2 untuk 2 jam pertama, kemudian RM1 sejam. Parking di mana-mana petak kosong tanpa label RESERVED.' }],
-    PROP === 'kk'
-      ? [{ en: 'Do Room 1 and Room 2 share space?', ms: 'Room 1 dan Room 2 berkongsi ruang?' }, P.dualKey]
-      : [{ en: 'How many guests can stay?', ms: 'Berapa ramai boleh menginap?' }, { en: 'Up to 5 guests, strictly. This keeps the home comfortable and within building rules.', ms: 'Maksimum 5 orang, tetap. Ini supaya rumah selesa dan ikut peraturan bangunan.' }],
-    [{ en: 'Smoking, pets or parties?', ms: 'Merokok, haiwan atau parti?' }, { en: 'Sorry, no smoking, no pets and no parties. Quiet hours are 10 PM – 8 AM.', ms: 'Maaf, tiada merokok, haiwan peliharaan atau parti. Waktu senyap 10 malam – 8 pagi.' }]
-  ];
+  /* KK: what each space includes (for cards + comparison) */
+  const SPEC = {
+    room1: { beds: B('1 queen + 1 single', '1 queen + 1 single'), rooms: B('Open-plan studio', 'Studio terbuka'), bath: 1, kit: 1, priv: B('Own locked door · shares the entrance foyer only', 'Pintu berkunci sendiri · kongsi foyer pintu masuk sahaja') },
+    room2: { beds: B('Queen (bedroom) + 2 singles (living)', 'Queen (bilik) + 2 single (ruang tamu)'), rooms: B('1 bedroom + living room', '1 bilik tidur + ruang tamu'), bath: 1, kit: 1, priv: B('Own locked door · shares the entrance foyer only', 'Pintu berkunci sendiri · kongsi foyer pintu masuk sahaja') },
+    entire: { beds: B('2 queens + 3 singles (5 beds)', '2 queen + 3 single (5 katil)'), rooms: B('Studio + 1 bedroom + living room', 'Studio + 1 bilik tidur + ruang tamu'), bath: 2, kit: 2, priv: B('Both lockable units · no other guests', 'Kedua-dua unit berkunci · tiada tetamu lain') }
+  };
+  /* KK floor plan: tap an area → real photos of it */
+  const ZONES = {
+    r1studio: ['kk-room1', 'kk-r1-beds-window', 'kk-r1-beds-tv', 'kk-r1-night', 'kk-r1-beds-ironing', 'kk-view'],
+    r1bath: ['kk-r1-bathroom', 'kk-r1-bathroom-2', 'kk-r1-shower'], r1kit: ['kk-room1-kitchen'],
+    r2living: ['kk-room2-living', 'kk-r2-beds-dining', 'kk-r2-living-day', 'kk-r2-dining-tv', 'kk-r2-overview-warm', 'kk-r2-beds-window', 'kk-r2-living-tv', 'kk-room2-dining'],
+    r2bed: ['kk-room2-bedroom', 'kk-r2-bedroom-window', 'kk-r2-bed-detail', 'kk-r2-bedroom-night'],
+    r2kit: ['kk-room2-kitchen', 'kk-r2-kitchenette', 'kk-r2-kitchen-wide', 'kk-r2-sink'], r2bath: ['kk-r2-bathroom', 'kk-r2-bathroom-2']
+  };
+  const PLAN_TXT = {
+    room1: B('Your own studio, bathroom and kitchenette, behind your own locked door. Only the small entrance foyer is shared.', 'Studio, bilik air dan kitchenette anda sendiri, di sebalik pintu berkunci sendiri. Hanya foyer kecil di pintu masuk yang dikongsi.'),
+    room2: B('Living room, a separate queen bedroom, your own bathroom and L-shaped kitchenette, behind your own locked door. Only the small entrance foyer is shared.', 'Ruang tamu, bilik tidur queen berasingan, bilik air sendiri dan kitchenette L, di sebalik pintu berkunci sendiri. Hanya foyer kecil di pintu masuk yang dikongsi.'),
+    entire: B('Both dual-key units are yours: the studio and the suite, each with its own lockable door, bathroom and kitchenette, joined by the entrance foyer. No other guests.', 'Kedua-dua unit dual-key milik anda: studio dan suite, masing-masing dengan pintu berkunci, bilik air dan kitchenette sendiri, dihubungkan oleh foyer pintu masuk. Tiada tetamu lain.')
+  };
+
+  const FAQ = () => [
+    [B('How many guests, and what are the beds?', 'Berapa ramai boleh menginap, dan apa susunan katil?'), KK
+      ? B('Room 1: up to 3 (1 queen + 1 single). Room 2: up to 4 (queen bedroom + 2 singles in the living area). Entire Residence: up to 7 (2 queens + 3 singles). Please stay within the maximum for your space.', 'Room 1: sehingga 3 orang (1 queen + 1 single). Room 2: sehingga 4 orang (bilik queen + 2 single di ruang tamu). Seluruh Rumah: sehingga 7 orang (2 queen + 3 single). Sila ikut had maksimum ruang anda.')
+      : B('Up to 5 guests: a queen in the master bedroom, a single + pull-out single in Bedroom 2, and an extra mattress for the 5th guest.', 'Sehingga 5 orang: katil queen di bilik utama, single + pull-out single di Bilik 2, dan tilam tambahan untuk tetamu ke-5.')],
+    KK ? [B('Do Room 1 and Room 2 share any space?', 'Adakah Room 1 dan Room 2 berkongsi ruang?'), B('Only the entrance foyer is shared. Each space has its own lockable door, bathroom and kitchenette, with no internal connecting door. Please use only the space you reserved.', 'Hanya foyer pintu masuk yang dikongsi. Setiap ruang mempunyai pintu berkunci, bilik air dan kitchenette sendiri, tanpa pintu dalaman yang menghubungkan kedua-dua unit. Gunakan ruang yang ditempah sahaja.')] : null,
+    [B('Is parking included?', 'Adakah parking disediakan?'), KK
+      ? B('Building parking is paid: first 15 minutes free, RM2 for the first 2 hours, then RM1 per hour. Park in any empty bay not marked RESERVED. Parking is not free.', 'Parking bangunan berbayar: 15 minit pertama percuma, RM2 untuk 2 jam pertama, kemudian RM1 sejam. Parking di mana-mana petak kosong tanpa label RESERVED. Parking tidak percuma.')
+      : B('Yes, one covered resident parking bay is included. Bringing a second car? Tell us at least 3 days before so we can help with visitor parking.', 'Ya, satu petak parking resident berbumbung disediakan. Bawa kereta kedua? Beritahu sekurang-kurangnya 3 hari awal supaya kami bantu urusan parking pelawat.')],
+    [B('When can we use the pool?', 'Bila boleh guna kolam renang?'), KK
+      ? B('The shared pool is on Level 5, open 9 AM – 9 PM and closed on Mondays. Hours may change during maintenance.', 'Kolam berkongsi di Tingkat 5, buka 9 pagi – 9 malam dan tutup pada hari Isnin. Waktu boleh berubah semasa penyelenggaraan.')
+      : B('The pool and playground are on Level 6, 7 AM – 10 PM. Children must be supervised. Sky Garden (Level 27) is subject to building access.', 'Kolam dan taman permainan di Tingkat 6, 7 pagi – 10 malam. Kanak-kanak mesti diawasi. Sky Garden (Tingkat 27) tertakluk akses bangunan.')],
+    [B('Is there Wi-Fi?', 'Ada Wi-Fi?'), KK
+      ? B('There is open Wi-Fi on Level 10, but it is not a private in-unit network. If you need reliable internet for work, please bring mobile data.', 'Ada Wi-Fi terbuka di Tingkat 10, tetapi ia bukan rangkaian peribadi dalam unit. Jika perlu internet yang stabil untuk kerja, sila bawa data mudah alih.')
+      : B('Yes, the apartment has Wi-Fi and a Smart TV.', 'Ya, apartment ada Wi-Fi dan Smart TV.')],
+    [B('Can we cook?', 'Boleh memasak?'), KK
+      ? B('Each space has a kitchenette with a fridge, microwave, kettle and water filter: ideal for drinks and light meals.', 'Setiap ruang ada kitchenette dengan peti sejuk, microwave, cerek dan penapis air: sesuai untuk minuman dan makanan ringan.')
+      : B('Yes, there is a full kitchen with a gas hob, fridge, microwave and Coway hot & cold water.', 'Ya, ada dapur penuh dengan dapur gas, peti sejuk, microwave dan Coway air panas & sejuk.')],
+    [B('How does self check-in work? Can we arrive late?', 'Bagaimana self check-in? Boleh tiba lewat?'), B(`After your booking is confirmed you receive your own stay link with a step-by-step photo guide. Check in any time from ${P.checkIn}, including late at night.`, `Selepas tempahan disahkan, anda terima link penginapan sendiri dengan panduan bergambar langkah demi langkah. Check-in bila-bila masa dari ${SH.fmtTime('15:00')}, termasuk lewat malam.`)],
+    [B('Early check-in or late checkout?', 'Check-in awal atau checkout lewat?'), B(`Check-in is from ${P.checkIn} and checkout by ${P.checkOut}. Early check-in or late checkout depends on the calendar: ask the host on WhatsApp.`, `Check-in dari ${SH.fmtTime('15:00')} dan checkout sebelum ${SH.fmtTime('11:00')}. Check-in awal atau checkout lewat bergantung kalendar: tanya host di WhatsApp.`)],
+    [B('How do payment, deposit and cancellation work?', 'Bagaimana bayaran, deposit dan pembatalan?'), B(`No payment is taken on this page. The host confirms availability, the final price, payment method and cancellation terms before you pay. Direct bookings have a refundable RM${dep()} security deposit, shown separately and returned within ${P.refundDays || 3} days after checkout if there is no damage or missing item.`, `Tiada bayaran di laman ini. Host akan sahkan kekosongan, harga akhir, cara bayaran dan terma pembatalan sebelum anda membayar. Tempahan terus ada deposit keselamatan RM${dep()} yang dinyatakan berasingan dan dipulangkan dalam ${P.refundDays || 3} hari selepas checkout jika tiada kerosakan atau barang hilang.`)],
+    [B('Can we bring extra guests?', 'Boleh bawa tetamu tambahan?'), B('Please keep within the maximum for your space. This keeps everyone comfortable and follows building rules.', 'Sila ikut had maksimum ruang anda. Ini supaya semua selesa dan mematuhi peraturan bangunan.')],
+    [B('Weekday, weekend and public holiday rates?', 'Harga hari biasa, hujung minggu dan cuti umum?'), B('Sunday–Thursday nights use the weekday rate; Friday and Saturday nights use the weekend rate. Public holiday and festive season prices are confirmed by the host.', 'Malam Ahad–Khamis ikut harga hari biasa; malam Jumaat dan Sabtu ikut harga hujung minggu. Harga cuti umum dan musim perayaan disahkan oleh host.')],
+    [B('Why is Airbnb a different price?', 'Kenapa harga Airbnb berbeza?'), B('Airbnb sets its own fees and terms, so the price there may differ from our direct rate. Airbnb bookings follow Airbnb’s terms.', 'Airbnb ada caj dan terma sendiri, jadi harga di sana mungkin berbeza daripada harga terus kami. Tempahan Airbnb ikut terma Airbnb.')],
+    [B('Smoking, pets or parties?', 'Merokok, haiwan atau parti?'), B('Sorry, no smoking or vaping, no pets and no unauthorised parties. Quiet hours are 10 PM – 8 AM.', 'Maaf, tiada merokok atau vape, tiada haiwan peliharaan dan tiada parti tanpa kebenaran. Waktu senyap 10 malam – 8 pagi.')]
+  ].filter(Boolean);
 
   /* ---------------- state ---------------- */
   const UNITS = Object.keys(P.units);
   const qs = new URLSearchParams(location.search);
-  const S = {
-    unit: UNITS.includes(qs.get('unit')) ? qs.get('unit') : UNITS[0] === 'kj' ? 'kj' : 'room2',
-    ci: null, co: null, g: 2, mo: null, tab: 'all', near: 0, trip: null, uf: 'all'
-  };
-  const AV = { busy: {}, rates: null, deposit: null, live: false, loading: true, updated: null };
+  const S = { unit: UNITS.includes(qs.get('unit')) ? qs.get('unit') : UNITS[0] === 'kj' ? 'kj' : 'room2', ci: null, co: null, g: 2, mo: null, tab: 'all', near: 0, uf: 'all', galAll: false, q: '' };
+  const AV = { busy: {}, rates: null, deposit: null, live: false, loading: true, err: false };
   const today = SH.myToday();
   { const d = SH.parse(today); S.mo = [d.getFullYear(), d.getMonth()]; }
 
   const rate = (u = S.unit) => { const r = AV.rates && AV.rates[u]; return r && r.wd ? r : SH.RATES[PROP][u]; };
-  const ota = (u = S.unit) => (SH.OTA_RATES[PROP] || {})[u] || {};
-  const dep = () => AV.deposit || P.units[S.unit].deposit || 100;
+  function dep() { return AV.deposit || P.units[S.unit].deposit || 100; }
   const nightRate = (iso, u) => { const r = rate(u); return SH.isWeekend(SH.parse(iso)) ? r.we : r.wd; };
   const fromPrice = () => Math.min(...UNITS.map((u) => rate(u).wd));
   const busySet = (u = S.unit) => { const s = new Set(); (AV.busy[u] || []).forEach(([a, b]) => { for (let d = a; d < b; d = SH.addIso(d, 1)) s.add(d); }); return s; };
   const airbnb = () => P.units[S.unit].airbnb || P.airbnb;
-  const unitName = (u = S.unit) => PROP === 'kj' ? L('Entire apartment', 'Seluruh apartment') : t(P.units[u].label).split(' · ')[0];
-  const unitSub = (u) => t(P.units[u].label).split(' · ')[1] || '';
+  const unitName = (u = S.unit) => KK ? t(P.units[u].label).split(' · ')[0] : L('Entire apartment', 'Seluruh apartment');
+  const fullName = (u = S.unit) => KK ? `${unitName(u)} · ${t(COPY.units[u].name)}` : P.name;
 
-  /* ---------------- gallery ---------------- */
+  /* ---------------- photos ---------------- */
   const kindOf = (g) => {
     if (g[4] === 'near') return 'near'; if (g[4] === 'fac') return 'fac'; if (g[4] === 'bld') return 'bld';
     const f = g[0];
@@ -108,272 +205,446 @@
     if (/kitchen|fridge|microwave|sink|kitchenette/.test(f)) return 'kitchen';
     if (/living|dining|tv|overview|sofa/.test(f) && !/beds-|bed-|bedroom/.test(f)) return 'living';
     if (/bed|room1$|room1\.|night|window|ironing|iron/.test(f)) return 'bed';
+    if (/view/.test(f)) return 'bld';
     return 'living';
   };
-  const TABS = [['all', { en: 'All', ms: 'Semua' }], ['bed', { en: 'Bedrooms', ms: 'Bilik tidur' }], ['living', { en: 'Living & dining', ms: 'Ruang tamu' }], ['kitchen', { en: 'Kitchen', ms: 'Dapur' }], ['bath', { en: 'Bathroom', ms: 'Bilik air' }], ['fac', { en: 'Facilities', ms: 'Kemudahan' }], ['bld', { en: 'Building & view', ms: 'Bangunan & view' }], ['near', { en: 'Nearby', ms: 'Sekitar' }]];
-  const photos = P.gallery.map((g) => ({ p: g[0].startsWith('../') ? 'assets/photos/' + g[0] : 'assets/photos/' + g[0], cap: t({ en: g[1], ms: g[2] }), kind: kindOf(g), unit: g[3] }));
+  const TABS = [['all', B('All', 'Semua')], ['bed', B('Bedrooms', 'Bilik tidur')], ['living', B('Living & dining', 'Ruang tamu & makan')], ['kitchen', B('Kitchen', 'Dapur')], ['bath', B('Bathroom', 'Bilik air')], ['fac', B('Facilities', 'Kemudahan')], ['bld', B('Building & view', 'Bangunan & pemandangan')], ['near', B('Nearby', 'Sekitar')]];
+  /* public gallery leaves out step-by-step access photos (guest-only guide) */
+  const GUEST_ONLY = /step\d|cards|refuse|visitor/;
+  const photos = P.gallery.filter((g) => !GUEST_ONLY.test(g[0])).map((g) => ({ p: 'assets/photos/' + g[0], cap: t(B(g[1], g[2])), kind: kindOf(g), unit: g[3] }));
+  const byName = (n) => photos.find((x) => x.p.endsWith('/' + n + '.jpg')) || { p: ph(n), cap: '' };
   const shown = () => photos.filter((x) => (S.tab === 'all' || x.kind === S.tab) && (S.uf === 'all' || x.unit === 'all' || x.unit === S.uf));
-  const heroPics = (P.galleryHome || []).map((f) => photos.find((x) => x.p.endsWith('/' + f))).filter(Boolean);
+  const lbItems = (list) => list.map((x) => ({ src: SH.picPath(x.p, 1280), cap: x.cap }));
 
-  /* ---------------- sections ---------------- */
-  const sec = (id, eyebrow, title, body, cls = '') => `<section class="s-sec ${cls}" id="${id}"><div class="s-wrap"><div class="s-head reveal">${eyebrow ? `<div class="eyebrow">${eyebrow}</div>` : ''}<h2>${title}</h2></div>${body}</div></section>`;
+  /* accessible lightbox: focus moves in, Tab is trapped, focus returns on close */
+  function openLb(list, i, from) {
+    const back = from || document.activeElement;
+    SH.lightbox(lbItems(list), Math.max(0, i));
+    track('view_gallery', { index: i });
+    const box = $('#sh-lb'); if (!box) return;
+    setTimeout(() => { const c = box.querySelector('.close'); c && c.focus(); }, 40);
+    const trap = (e) => {
+      if (e.key !== 'Tab' || !box.classList.contains('on')) return;
+      const f = [...box.querySelectorAll('button:not([disabled]):not([hidden])')].filter((b) => b.offsetParent); if (!f.length) return;
+      const a = f[0], z = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    };
+    document.addEventListener('keydown', trap);
+    const mo = new MutationObserver(() => { if (!box.classList.contains('on')) { mo.disconnect(); document.removeEventListener('keydown', trap); back && back.focus && back.focus(); } });
+    mo.observe(box, { attributes: true, attributeFilter: ['class'] });
+  }
 
-  const nav = () => `<header class="s-top" id="sTop"><div class="s-wrap row spread">
-    <a href="#" class="row" style="gap:10px;text-decoration:none" aria-label="SafeHauss"><img class="logo" src="assets/brand/safehauss-logo.png" alt="SafeHauss" height="30"></a>
-    <nav class="s-links" aria-label="${L('Sections', 'Bahagian')}"><a href="#gallery">${L('Photos', 'Gambar')}</a>${PROP === 'kk' ? `<a href="#spaces">${L('Spaces', 'Ruang')}</a><a href="#plan">${L('Floor plan', 'Pelan')}</a>` : ''}<a href="#amen">${L('Facilities', 'Kemudahan')}</a><a href="#where">${L('Location', 'Lokasi')}</a><a href="#book">${L('Rates', 'Harga')}</a></nav>
-    <div class="row" style="gap:8px"><span id="langSlot">${SH.langToggle()}</span><a class="btn primary sm s-hide-m" href="#book">${icon('calendar', 'sm')}${L('Check dates', 'Semak tarikh')}</a></div>
+  /* ---------------- dates: validation (fails closed) ---------------- */
+  function check() {
+    const U = P.units[S.unit];
+    if (S.g > U.max) return { code: 'cap', msg: L('Guest count exceeds this space’s capacity.', 'Bilangan tetamu melebihi kapasiti ruang ini.') };
+    if (!S.ci) return null;
+    if (S.ci < today) return { code: 'past', msg: L('Please choose a check-in date from today onwards.', 'Sila pilih tarikh daftar masuk mulai hari ini.') };
+    if (!S.co) return null;
+    if (S.co <= S.ci) return { code: 'order', msg: L('Please choose a check-out date after check-in.', 'Sila pilih tarikh daftar keluar selepas tarikh daftar masuk.') };
+    if (SH.nights(S.ci, S.co) > 30) return { code: 'long', msg: L('For stays over 30 nights, please chat with the host.', 'Untuk penginapan lebih 30 malam, sila chat dengan host.') };
+    const b = busySet(); for (let d = S.ci; d < S.co; d = SH.addIso(d, 1)) if (b.has(d)) return { code: 'busy', msg: L('Some of these nights are already booked. Please choose other dates.', 'Sebahagian malam ini sudah ditempah. Sila pilih tarikh lain.') };
+    return null;
+  }
+  function quote() {
+    if (!S.ci || !S.co) return null;
+    const e = check(); if (e && e.code !== 'cap') return null;
+    let wdN = 0, weN = 0, sum = 0; const r = rate();
+    for (let d = S.ci; d < S.co; d = SH.addIso(d, 1)) { const we = SH.isWeekend(SH.parse(d)); we ? weN++ : wdN++; sum += we ? r.we : r.wd; }
+    return { n: wdN + weN, wdN, weN, sum, dep: dep() };
+  }
+  const waMsg = (q) => [
+    L(`Hi SafeHauss! I'd like to book ${P.name}.`, `Hai SafeHauss! Saya nak tempah ${P.name}.`),
+    KK ? `${L('Space', 'Ruang')}: ${fullName()}` : '',
+    q ? `Check-in: ${SH.fmtDate(S.ci)}` : '', q ? `Checkout: ${SH.fmtDate(S.co)}` : '',
+    q ? `${q.n} ${L('night(s)', 'malam')} · ${S.g} ${L('guest(s)', 'tetamu')}` : `${S.g} ${L('guest(s)', 'tetamu')}`,
+    q ? `${L('Estimate', 'Anggaran')}: ${SH.rm(q.sum)} (${L('stay', 'penginapan')}) + ${SH.rm(q.dep)} ${L('refundable security deposit', 'deposit keselamatan dikembalikan')}` : '',
+    L('Could you please confirm availability?', 'Boleh sahkan kekosongan?')
+  ].filter(Boolean).join('\n');
+  const waLink = (q) => SH.wa(P.whatsapp, waMsg(q));
+
+  /* ---------------- building blocks ---------------- */
+  const sec = (id, eyebrow, title, lead, body, cls = '') => `<section class="s-sec ${cls}" id="${id}" aria-labelledby="${id}-h"><div class="s-wrap"><div class="s-head reveal">${eyebrow ? `<div class="eyebrow">${eyebrow}</div>` : ''}<h2 id="${id}-h">${title}</h2>${lead ? `<p class="s-lead2">${lead}</p>` : ''}</div>${body}</div></section>`;
+  const img = (n, alt, sizes, eager) => SH.pic(byName(n).p, { alt, sizes: sizes || '(max-width:760px) 90vw, 420px', eager });
+  const ctaMain = (cls = 'primary lg') => `<a class="btn ${cls}" href="#book" data-cta="book">${icon('calendar')}${L('Check Dates & Rates', 'Semak Tarikh & Harga')}</a>`;
+  const rateBasis = () => L('Direct booking rate · weekday', 'Harga tempahan terus · hari biasa');
+
+  /* 1. navigation */
+  const nav = () => `<header class="s-top" id="sTop"><div class="s-wrap s-top-in">
+    <a href="./${KK ? 'kk.html' : 'kajang2.html'}" class="s-brand" aria-label="SafeHauss ${esc(P.name)}"><img class="logo" src="assets/brand/safehauss-logo.png" alt="SafeHauss" width="96" height="30"></a>
+    <nav class="s-links" aria-label="${L('Sections', 'Bahagian')}"><a href="#spaces">${KK ? L('Stays', 'Penginapan') : L('Apartment', 'Apartment')}</a>${KK ? `<a href="#plan">${L('Floor plan', 'Susun atur')}</a>` : ''}<a href="#gallery">${L('Photos', 'Gambar')}</a><a href="#amen">${L('Facilities', 'Kemudahan')}</a><a href="#where">${L('Location', 'Lokasi')}</a><a href="#faq">FAQ</a></nav>
+    <div class="s-top-r"><span id="langSlot">${SH.langToggle()}</span><a class="btn primary sm s-top-cta" href="#book" data-cta="book">${icon('calendar', 'sm')}<span class="s-hide-m">${L('Check Dates & Rates', 'Semak Tarikh & Harga')}</span><span class="s-show-m">${L('Rates', 'Harga')}</span></a></div>
   </div></header>`;
 
+  /* 2. hero */
   const hero = () => {
-    const pics = heroPics.length >= 5 ? heroPics : photos.slice(0, 5);
-    return `<section class="s-hero"><div class="s-wrap">
-      <div class="s-mosaic">${pics.slice(0, 5).map((x, i) => `<button type="button" class="m${i}" data-pic="${esc(x.p)}" aria-label="${esc(x.cap)}">${SH.pic(x.p, { alt: x.cap, eager: i === 0, sizes: i === 0 ? '(max-width:760px) 100vw, 640px' : '320px' })}</button>`).join('')}
-        <button type="button" class="s-allpics" data-allpics>${icon('image', 'sm')}${L(`All ${photos.length} photos`, `Semua ${photos.length} gambar`)}</button></div>
-      <div class="s-hero-txt reveal">
-        <div class="row wrapf" style="gap:8px"><span class="chip neutral">${icon('map', 'sm')}${t(COPY.area)}</span>${P.videos.some((v) => v.unit) ? `<a class="chip info" href="#tour">${icon('play', 'sm')}${L('Room tour videos', 'Video room tour')}</a>` : ''}</div>
+    const pics = COPY.hero.map(byName);
+    return `<section class="s-hero" aria-label="${esc(P.name)}"><div class="s-wrap s-hero-grid">
+      <div class="s-hero-media">
+        <div class="s-hs" id="sHs" tabindex="0" aria-label="${L('Photos', 'Gambar')}">${pics.map((x, i) => `<button type="button" class="s-hs-i m${i}" data-pic="${esc(x.p)}" aria-label="${L('Open photo', 'Buka gambar')} ${i + 1}: ${esc(x.cap)}">${SH.pic(x.p, { alt: x.cap, eager: i === 0, sizes: i === 0 ? '(max-width:900px) 100vw, 720px' : '(max-width:900px) 100vw, 360px' })}</button>`).join('')}</div>
+        <div class="s-hs-ui"><button type="button" class="s-hs-b" data-hs="-1" aria-label="${L('Previous photo', 'Gambar sebelum')}">${icon('left', 'sm')}</button><span class="s-hs-n" id="sHsN" aria-live="polite">1 / ${pics.length}</span><button type="button" class="s-hs-b" data-hs="1" aria-label="${L('Next photo', 'Gambar seterusnya')}">${icon('right', 'sm')}</button></div>
+        <button type="button" class="s-allpics" data-allpics>${icon('image', 'sm')}${L('View All Photos', 'Lihat Semua Gambar')} · ${photos.length}</button>
+      </div>
+      <div class="s-hero-txt">
+        <p class="s-loc">${icon('map', 'sm')}<span>${t(COPY.area)}</span></p>
         <h1>${t(COPY.title)}</h1>
-        <p class="s-lead">${t(COPY.tag)}</p>
-        <div class="s-facts">${COPY.facts.map(([ic, x]) => `<span>${icon(ic, 'sm')}${t(x)}</span>`).join('')}</div>
-        <div class="s-price-row"><div><span class="muted small">${L('From', 'Dari')}</span> <b class="amount s-from" data-from>${SH.rm(fromPrice())}</b><span class="muted small"> / ${L('night', 'malam')}</span><div class="tiny muted">${L('Direct rate · weekday', 'Harga terus · hari biasa')}</div></div>
-          <div class="row wrapf" style="gap:8px"><a class="btn primary lg" href="#book">${icon('calendar')}${L('Check dates & price', 'Semak tarikh & harga')}</a>${P.videos.some((v) => v.unit) ? `<a class="btn ghost lg" href="#tour">${icon('play')}${L('Watch tour', 'Tonton tour')}</a>` : ''}</div></div>
+        <p class="s-lead">${t(COPY.lead)}</p>
+        <ul class="s-facts">${COPY.facts.map(([ic, x]) => `<li>${icon(ic, 'sm')}${t(x)}</li>`).join('')}</ul>
+        <div class="s-price"><span class="s-price-l">${t(COPY.priceLbl)}</span> <b class="amount" data-from>${SH.rm(fromPrice())}</b><span class="s-price-u">/${L('night', 'malam')}</span><div class="s-price-b">${rateBasis()}</div></div>
+        <div class="s-hero-cta">${ctaMain()}<a class="btn ghost lg" href="#spaces">${t(COPY.cta2)}</a></div>
       </div></div></section>`;
   };
 
-  const why = () => sec('why', L('Why guests choose us', 'Kenapa tetamu pilih kami'), L('Everything you need for an easy stay', 'Semua yang anda perlu untuk menginap dengan selesa'),
-    `<div class="s-why">${COPY.why.map(([ic, h, d]) => `<div class="s-card reveal"><span class="s-ic">${icon(ic)}</span><h3>${t(h)}</h3><p>${t(d)}</p></div>`).join('')}</div>`);
+  /* 3. quick booking (shares state with the full calendar) */
+  const quick = () => `<section class="s-quick" id="quick" aria-labelledby="quick-h"><div class="s-wrap"><form class="s-qk" id="sQk" novalidate onsubmit="return false">
+      <h2 id="quick-h" class="sr-only">${L('Quick booking', 'Tempahan pantas')}</h2>
+      ${KK ? `<label class="s-qf"><span>${L('Space', 'Ruang')}</span><select id="qUnit">${UNITS.map((u) => `<option value="${u}" ${S.unit === u ? 'selected' : ''}>${esc(unitName(u))} · ${L('up to', 'sehingga')} ${P.units[u].max}</option>`).join('')}</select></label>` : ''}
+      <label class="s-qf"><span>${L('Check-in', 'Daftar masuk')}</span><input type="date" id="qCi" min="${today}" value="${S.ci || ''}"></label>
+      <label class="s-qf"><span>${L('Check-out', 'Daftar keluar')}</span><input type="date" id="qCo" min="${S.ci ? SH.addIso(S.ci, 1) : SH.addIso(today, 1)}" value="${S.co || ''}"></label>
+      <div class="s-qf"><span id="qGl">${L('Guests', 'Tetamu')}</span><div class="s-step" role="group" aria-labelledby="qGl"><button type="button" data-g="-1" aria-label="${L('Fewer guests', 'Kurang tetamu')}">−</button><output id="qG" aria-live="polite">${S.g}</output><button type="button" data-g="1" aria-label="${L('More guests', 'Tambah tetamu')}">+</button></div></div>
+      <button type="button" class="btn primary lg s-qbtn" data-cta="book">${icon('calendar')}${L('Check Dates & Rates', 'Semak Tarikh & Harga')}</button>
+      <div class="s-qout" id="qOut" aria-live="polite">${quickOut()}</div>
+    </form></div></section>`;
+  function quickOut() {
+    const e = check(), q = quote();
+    if (e) return `<span class="s-err">${icon('alert', 'sm')}${e.msg}</span>`;
+    if (q) return `<span><b>${q.n} ${L('night(s)', 'malam')} · ${SH.rm(q.sum)}</b> ${L('estimated stay', 'anggaran penginapan')} · ${L('deposit', 'deposit')} ${SH.rm(q.dep)} ${L('separate', 'berasingan')}</span><span class="muted">${avLine()}</span>`;
+    return `<span class="muted">${L('No payment is required to check rates.', 'Tiada bayaran diperlukan untuk membuat semakan.')} ${L('Availability is subject to host confirmation.', 'Kekosongan tertakluk kepada pengesahan host.')}</span>`;
+  }
+  const avLine = () => AV.loading ? L('Checking your dates…', 'Sedang menyemak tarikh…') : AV.live ? L('Nights shown as free on our live calendar; the host confirms your booking.', 'Malam ini kosong di kalendar terkini; host akan sahkan tempahan anda.') : L('Check availability with your host.', 'Semak kekosongan dengan host.');
 
-  const trip = () => sec('trip', L('Quick match', 'Padanan pantas'), L('What kind of trip are you planning?', 'Trip anda macam mana?'),
-    `<div class="s-trip reveal"><div class="s-trip-chips" role="group">${COPY.trips.map(([ic, h], i) => `<button type="button" data-trip="${i}" aria-pressed="${S.trip === i}">${icon(ic)}<span>${t(h)}</span></button>`).join('')}</div>
-    <div class="s-trip-out" aria-live="polite">${S.trip == null ? `<p class="muted">${L('Tap one: we’ll show why this home fits.', 'Tekan satu: kami tunjuk kenapa rumah ini sesuai.')}</p>` : (() => { const x = COPY.trips[S.trip]; return `<div class="row" style="gap:14px;align-items:flex-start"><span class="s-ic big">${icon(x[0])}</span><div><h3>${t(x[1])}</h3><p style="margin-top:4px">${t(x[2])}</p>
-      <div class="row wrapf" style="gap:8px;margin-top:12px">${x[3] ? `<button type="button" class="btn primary" data-pick="${x[3]}">${L('Choose', 'Pilih')} ${esc(unitName(x[3]))} · ${L('from', 'dari')} ${SH.rm(rate(x[3]).wd)}</button>` : `<a class="btn primary" href="#book">${L('See dates & price', 'Lihat tarikh & harga')}</a>`}</div></div></div>`; })()}</div></div>`);
+  /* 4. why: image-led experience cards */
+  const why = () => sec('why', t(COPY.whyEy), t(COPY.whyH), t(COPY.whyP),
+    `<div class="s-xp s-rail" role="list">${COPY.why.map(([n, h, d]) => `<div class="s-xp-c reveal" role="listitem"><button type="button" class="s-xp-img" data-pic="${esc(byName(n).p)}" aria-label="${L('Open photo', 'Buka gambar')}: ${esc(t(h))}">${img(n, byName(n).cap || t(h), '(max-width:760px) 80vw, 400px')}</button><div class="s-xp-b"><h3>${t(h)}</h3><p>${t(d)}</p></div></div>`).join('')}</div>`);
 
-  const spaces = () => PROP !== 'kk' ? '' : sec('spaces', L('Choose your space', 'Pilih ruang anda'), L('Three ways to stay', 'Tiga cara menginap'),
-    `<p class="s-sub reveal">${t(P.dualKey)}</p>
-    <div class="s-units">${UNITS.map((u) => { const U = P.units[u], v = P.videos.find((x) => x.unit === u); return `<article class="s-unit reveal${S.unit === u ? ' on' : ''}">
-      <button type="button" class="s-unit-img" data-pic="${esc(U.hero)}">${SH.pic(U.hero, { alt: t(U.label), sizes: '(max-width:760px) 100vw, 380px' })}<span class="chip neutral">${icon('users', 'sm')}${L('Up to', 'Sehingga')} ${U.max}</span></button>
-      <div class="s-unit-b"><h3>${esc(unitName(u))}</h3><p class="muted small">${esc(unitSub(u))}</p>
-        <ul class="s-beds">${U.beds.map((b) => `<li>${icon('bed', 'sm')}${t(b)}</li>`).join('')}</ul>
-        <div class="s-unit-p"><b class="amount">${SH.rm(rate(u).wd)}</b><span class="muted small"> / ${L('night', 'malam')} · ${L('weekend', 'hujung minggu')} ${SH.rm(rate(u).we)}</span></div>
-        <div class="row wrapf" style="gap:8px;margin-top:12px"><button type="button" class="btn ${S.unit === u ? 'primary' : 'ghost'} sm" data-pick="${u}">${S.unit === u ? icon('check', 'sm') + L('Selected', 'Dipilih') : L('Choose', 'Pilih')}</button>${v ? `<a class="btn soft sm" href="#tour" data-tour="${v.id}">${icon('play', 'sm')}${L('Tour', 'Tour')}</a>` : ''}<button type="button" class="btn soft sm" data-plan="${u}">${icon('grid', 'sm')}${L('Plan', 'Pelan')}</button><button type="button" class="btn soft sm" data-uf="${u === 'entire' ? 'all' : u}">${icon('image', 'sm')}${L('Photos', 'Gambar')}</button></div>
-      </div></article>`; }).join('')}</div>`);
-
-  /* floor plan (KK dual-key): one plan per space, synced with the chosen space */
-  const PLAN_TXT = {
-    room1: [{ en: 'Private studio · up to 3 guests', ms: 'Studio private · sehingga 3 orang' }, { en: 'Your own studio, bathroom and kitchenette behind your own locked door.', ms: 'Studio, bilik air dan kitchenette anda sendiri, di sebalik pintu berkunci sendiri.' }],
-    room2: [{ en: 'One-bedroom suite · up to 4 guests', ms: 'Suite 1 bilik · sehingga 4 orang' }, { en: 'Living room, a separate bedroom, your own bathroom and an L-shaped kitchenette, all behind your own locked door.', ms: 'Ruang tamu, bilik tidur berasingan, bilik air sendiri dan kitchenette L, semuanya di sebalik pintu berkunci sendiri.' }],
-    entire: [{ en: 'Entire home · both spaces · up to 7 guests', ms: 'Seluruh rumah · kedua-dua ruang · sehingga 7 orang' }, { en: 'The whole apartment is yours: studio, living room, bedroom, 2 bathrooms and 2 kitchenettes. No other guests.', ms: 'Seluruh apartment milik anda: studio, ruang tamu, bilik tidur, 2 bilik air dan 2 kitchenette. Tiada tetamu lain.' }]
+  /* 5. accommodation: KK rooms + comparison / KJ apartment + sleeping */
+  const roomCard = (u) => {
+    const U = P.units[u], C = COPY.units[u], v = P.videos.find((x) => x.unit === u), r = rate(u), fit = U.max >= S.g, on = S.unit === u;
+    return `<article class="s-room reveal${on ? ' on' : ''}${fit ? '' : ' dim'}" aria-label="${esc(fullName(u))}">
+      <button type="button" class="s-room-img" data-uf-open="${u}">${img(C.img, t(C.name), '(max-width:760px) 92vw, 400px')}<span class="s-tag">${esc(unitName(u))}</span>${on ? `<span class="s-sel">${icon('check', 'sm')}${L('Selected', 'Dipilih')}</span>` : ''}</button>
+      <div class="s-room-b"><h3>${t(C.name)}</h3><p class="s-room-d">${t(C.d)}</p>
+        <ul class="s-specs"><li>${icon('users', 'sm')}${L('Up to', 'Sehingga')} ${U.max} ${L('guests', 'tetamu')}</li><li>${icon('bed', 'sm')}${t(SPEC[u].beds)}</li><li>${icon('bath', 'sm')}${SPEC[u].bath} ${L(SPEC[u].bath > 1 ? 'private bathrooms' : 'private bathroom', 'bilik air sendiri')}</li><li>${icon('cook', 'sm')}${SPEC[u].kit} kitchenette</li></ul>
+        ${fit ? '' : `<p class="s-warn-l">${icon('alert', 'sm')}${L(`Too small for ${S.g} guests`, `Terlalu kecil untuk ${S.g} orang`)}</p>`}
+        <div class="s-room-p"><div><b class="amount">${SH.rm(r.wd)}</b><span>/${L('night', 'malam')}</span></div><div class="s-room-we">${L('Weekend', 'Hujung minggu')} ${SH.rm(r.we)}</div></div>
+        <div class="s-room-a"><button type="button" class="btn ${on ? 'primary' : 'dark-ghost'}" data-pick="${u}" data-go="book">${on ? icon('check', 'sm') + L('Selected · Check Dates', 'Dipilih · Semak Tarikh') : L('Select This Stay', 'Pilih Penginapan Ini')}</button>
+          <div class="s-room-l"><button type="button" class="s-lnk" data-plan="${u}">${icon('grid', 'sm')}${L('View Floor Plan', 'Lihat Susun Atur')}</button>${v ? `<button type="button" class="s-lnk" data-tour="${v.id}">${icon('play', 'sm')}${L('Watch the Room Tour', 'Tonton Room Tour')}</button>` : ''}<button type="button" class="s-lnk" data-uf-open="${u}">${icon('image', 'sm')}${L('Photos', 'Gambar')}</button></div></div>
+      </div></article>`;
   };
-  const plan = () => PROP !== 'kk' || !SH.plan ? '' : sec('plan', L('Floor plan', 'Pelan lantai'), L('Only the entrance foyer is shared', 'Hanya foyer pintu masuk yang dikongsi'),
-    `<div class="s-plan reveal">
-      <div class="s-tabs" role="group" aria-label="${L('Space', 'Ruang')}">${UNITS.map((u) => `<button type="button" data-pick="${u}" data-stay="1" aria-pressed="${S.unit === u}">${esc(unitName(u))}</button>`).join('')}</div>
-      <div class="s-plan-grid"><div class="s-plan-svg">${SH.plan(S.unit)}</div>
-        <div class="s-plan-txt"><div class="eyebrow">${esc(unitName())}</div><h3>${t(PLAN_TXT[S.unit][0])}</h3><p>${t(PLAN_TXT[S.unit][1])}</p>
-          ${SH.planNote(S.unit)}
-          ${S.unit !== 'entire' ? `<div class="s-plan-points">${[
-            ['door', L('Shared: the entrance foyer only (a few steps)', 'Dikongsi: foyer pintu masuk sahaja (beberapa langkah)')],
-            ['lock', L('Private: your room, bathroom and kitchenette', 'Private: bilik, bilik air dan kitchenette anda')],
-            ['shield', L('No connecting door between Room 1 and Room 2', 'Tiada pintu penghubung antara Room 1 dan Room 2')]].map(([ic, x]) => `<span>${icon(ic, 'sm')}${x}</span>`).join('')}</div>` : ''}
-          <p class="tiny muted" style="margin-top:10px">${L('Layout drawing for illustration, not to scale.', 'Lukisan susun atur untuk gambaran, bukan ikut skala.')}</p></div></div></div>`);
+  const compare = () => {
+    const rows = [
+      [L('Capacity', 'Kapasiti'), (u) => `${L('Up to', 'Sehingga')} ${P.units[u].max}`],
+      [L('Beds', 'Katil'), (u) => t(SPEC[u].beds)],
+      [L('Layout', 'Susun atur'), (u) => t(SPEC[u].rooms)],
+      [L('Bathrooms', 'Bilik air'), (u) => `${SPEC[u].bath}`],
+      [L('Kitchenette', 'Kitchenette'), (u) => `${SPEC[u].kit}`],
+      [L('Privacy', 'Privasi'), (u) => t(SPEC[u].priv)],
+      [L('Sun–Thu night', 'Malam Ahad–Khamis'), (u) => `<b>${SH.rm(rate(u).wd)}</b>`],
+      [L('Fri & Sat night', 'Malam Jumaat & Sabtu'), (u) => `<b>${SH.rm(rate(u).we)}</b>`]
+    ];
+    return `<div class="s-cmp reveal"><h3 class="s-h3">${L('Compare the stays', 'Bandingkan penginapan')}</h3><div class="s-cmp-w" tabindex="0" role="region" aria-label="${L('Comparison table', 'Jadual perbandingan')}"><table><thead><tr><th scope="col"><span class="sr-only">${L('Feature', 'Ciri')}</span></th>${UNITS.map((u) => `<th scope="col" class="${S.unit === u ? 'on' : ''}">${esc(unitName(u))}<small>${t(COPY.units[u].name)}</small></th>`).join('')}</tr></thead>
+      <tbody>${rows.map(([h, f]) => `<tr><th scope="row">${h}</th>${UNITS.map((u) => `<td class="${S.unit === u ? 'on' : ''}">${f(u)}</td>`).join('')}</tr>`).join('')}
+      <tr><th scope="row"><span class="sr-only">${L('Action', 'Tindakan')}</span></th>${UNITS.map((u) => `<td class="${S.unit === u ? 'on' : ''}"><button type="button" class="btn sm ${S.unit === u ? 'primary' : 'dark-ghost'}" data-pick="${u}" data-go="book">${S.unit === u ? L('Selected', 'Dipilih') : L('Select', 'Pilih')}</button></td>`).join('')}</tr></tbody></table></div></div>`;
+  };
+  const privacy = () => `<div class="s-priv reveal">${icon('door')}<div><b>${L('Your privacy in a dual-key home', 'Privasi anda di rumah dual-key')}</b><p>${L('Only the entrance foyer is shared. Each accommodation has its own lockable door, bathroom and kitchenette, with no internal connecting door. Use only the space you have reserved.', 'Hanya foyer pintu masuk yang dikongsi. Setiap ruang mempunyai pintu berkunci, bilik air dan kitchenette sendiri, tanpa pintu dalaman yang menghubungkan kedua-dua unit. Gunakan ruang yang ditempah sahaja.')}</p><button type="button" class="s-lnk" data-go="plan">${icon('grid', 'sm')}${L('View Floor Plan', 'Lihat Susun Atur')}</button></div></div>`;
+  const spaces = () => KK
+    ? sec('spaces', t(COPY.stayEy), t(COPY.stayH), t(COPY.stayP),
+      `<div class="s-gsize reveal"><span id="gsL">${L('How many guests?', 'Berapa orang?')}</span><div class="s-step" role="group" aria-labelledby="gsL"><button type="button" data-g="-1" aria-label="${L('Fewer guests', 'Kurang tetamu')}">−</button><output aria-live="polite">${S.g}</output><button type="button" data-g="1" aria-label="${L('More guests', 'Tambah tetamu')}">+</button></div><span class="muted small">${L('We highlight the stays that fit.', 'Kami serlahkan penginapan yang sesuai.')}</span></div>
+      <div class="s-rooms">${UNITS.map(roomCard).join('')}</div>${privacy()}${compare()}`)
+    : sec('spaces', t(COPY.stayEy), t(COPY.stayH), t(COPY.stayP),
+      `<div class="s-apt reveal">${['kj-living', 'kj-master-wide', 'kj-dining'].map((n, i) => `<button type="button" class="a${i}" data-pic="${esc(byName(n).p)}" aria-label="${L('Open photo', 'Buka gambar')}: ${esc(byName(n).cap)}">${img(n, byName(n).cap, i ? '(max-width:760px) 45vw, 300px' : '(max-width:760px) 92vw, 600px')}</button>`).join('')}</div>
+      <ul class="s-specs s-specs-row reveal"><li>${icon('users', 'sm')}${L('Up to 5 guests', 'Sehingga 5 orang')}</li><li>${icon('bed', 'sm')}${L('2 bedrooms', '2 bilik tidur')}</li><li>${icon('bath', 'sm')}${L('1 bathroom', '1 bilik air')}</li><li>${icon('cook', 'sm')}${L('Full kitchen', 'Dapur penuh')}</li><li>${icon('car', 'sm')}${L('1 covered parking', '1 parking berbumbung')}</li></ul>
+      <h3 class="s-h3 reveal">${L('Sleeping arrangement', 'Susunan tidur')}</h3>
+      <div class="s-sleep">${COPY.sleep.map(([n, h, b, x]) => `<article class="s-sleep-c reveal"><button type="button" data-pic="${esc(byName(n).p)}" aria-label="${L('Open photo', 'Buka gambar')}: ${esc(t(h))}">${img(n, t(h), '(max-width:760px) 45vw, 300px')}</button><div><b>${t(h)}</b><span>${icon('bed', 'sm')}${t(b)}</span><small>${t(x)}</small></div></article>`).join('')}</div>
+      <div class="s-room-a reveal" style="margin-top:18px">${ctaMain()}</div>`);
 
+  /* 6. KK floor plan */
+  const plan = () => !KK || !SH.plan ? '' : sec('plan', L('Floor plan', 'Susun atur'), L('Know Your Space. Enjoy Your Privacy.', 'Kenali Ruang, Nikmati Privasi'), L('Only the entrance foyer is shared. Tap a coloured area to see real photos.', 'Hanya foyer pintu masuk yang dikongsi. Tekan kawasan berwarna untuk lihat gambar sebenar.'),
+    `<div class="s-plan reveal">
+      <div class="s-seg" role="tablist" aria-label="${L('Space', 'Ruang')}">${UNITS.map((u) => `<button type="button" role="tab" aria-selected="${S.unit === u}" data-pick="${u}">${esc(unitName(u))}</button>`).join('')}</div>
+      <div class="s-plan-grid"><div class="s-plan-svg" role="tabpanel">${SH.plan(S.unit, { zones: true })}<button type="button" class="s-zoom" data-planbig aria-label="${L('Full-screen floor plan', 'Pelan skrin penuh')}">${icon('search', 'sm')}${L('Enlarge', 'Besarkan')}</button></div>
+        <div class="s-plan-txt"><div class="eyebrow">${esc(fullName())}</div><h3>${L('Up to', 'Sehingga')} ${P.units[S.unit].max} ${L('guests', 'tetamu')} · ${t(SPEC[S.unit].beds)}</h3><p>${t(PLAN_TXT[S.unit])}</p>
+          ${SH.planNote(S.unit)}
+          <div class="s-zchips">${Object.keys(ZONES).filter((z) => (S.unit === 'entire') || z.startsWith(S.unit === 'room1' ? 'r1' : 'r2')).map((z) => `<button type="button" class="chip" data-zone="${z}">${icon('image', 'sm')}${esc(zoneName(z))}</button>`).join('')}</div>
+          <p class="tiny muted">${L('Layout drawing for illustration, not to scale.', 'Lukisan susun atur untuk gambaran, bukan ikut skala.')}</p>
+          <div class="s-room-a">${ctaMain('primary')}</div></div></div></div>`);
+  const zoneName = (z) => ({ r1studio: L('Room 1 · Studio', 'Room 1 · Studio'), r1bath: L('Room 1 · Bathroom', 'Room 1 · Bilik air'), r1kit: L('Room 1 · Kitchenette', 'Room 1 · Kitchenette'), r2living: L('Room 2 · Living', 'Room 2 · Ruang tamu'), r2bed: L('Room 2 · Bedroom', 'Room 2 · Bilik tidur'), r2kit: L('Room 2 · Kitchenette', 'Room 2 · Kitchenette'), r2bath: L('Room 2 · Bathroom', 'Room 2 · Bilik air') })[z];
+
+  /* trips */
+  const trip = () => sec('trip', L('Trip types', 'Jenis perjalanan'), t(COPY.tripH), '',
+    `<div class="s-trips s-rail" role="list">${COPY.trips.map(([n, h, d, u], i) => `<div class="s-trip-c reveal" role="listitem">${img(n, t(h), '(max-width:760px) 72vw, 300px')}<div class="s-trip-b"><h3>${t(h)}</h3><p>${t(d)}</p>
+      ${u ? `<button type="button" class="btn white sm" data-pick="${u}" data-go="book">${esc(unitName(u))} · ${L('from', 'dari')} ${SH.rm(rate(u).wd)}</button>` : `<a class="btn white sm" href="#book" data-cta="book">${L('Check Dates & Rates', 'Semak Tarikh & Harga')}</a>`}</div></div>`).join('')}</div>`);
+
+  /* 7. gallery + video */
+  const gallery = () => {
+    const cur = COPY.gallery.map(byName);
+    const counts = Object.fromEntries(TABS.map(([k]) => [k, photos.filter((x) => (k === 'all' || x.kind === k) && (S.uf === 'all' || x.unit === 'all' || x.unit === S.uf)).length]));
+    const list = shown();
+    return sec('gallery', L('Photo gallery', 'Galeri gambar'), L('Picture Yourself Here.', 'Lihat Sendiri Sebelum Anda Tiba.'), L('Take a closer look at our bedrooms, living spaces and facilities: every photo is of the actual property.', 'Terokai setiap sudut penginapan kami, daripada bilik tidur dan ruang tamu hingga kemudahan: semua gambar ialah gambar sebenar.'),
+      `${S.galAll ? '' : `<div class="s-cur reveal">${cur.map((x, i) => `<button type="button" class="g${i}" data-pic="${esc(x.p)}" aria-label="${L('Open photo', 'Buka gambar')}: ${esc(x.cap)}">${SH.pic(x.p, { alt: x.cap, sizes: i === 0 ? '(max-width:760px) 92vw, 640px' : '(max-width:760px) 45vw, 300px' })}</button>`).join('')}</div>
+      <div class="s-center reveal"><button type="button" class="btn dark-ghost lg" data-galall aria-expanded="false" aria-controls="sGalAll">${icon('image')}${L('View All Photos', 'Lihat Semua Gambar')} (${photos.length})</button></div>`}
+      ${S.galAll ? `<div id="sGalAll">
+        ${KK ? `<div class="s-seg s-uf" role="group" aria-label="${L('Space', 'Ruang')}">${[['all', L('All spaces', 'Semua ruang')], ['room1', 'Room 1'], ['room2', 'Room 2']].map(([k, l]) => `<button type="button" data-uf="${k}" aria-pressed="${S.uf === k}">${l}</button>`).join('')}</div>` : ''}
+        <div class="s-tabs" role="group" aria-label="${L('Photo type', 'Jenis gambar')}">${TABS.filter(([k]) => counts[k]).map(([k, l]) => `<button type="button" data-tab="${k}" aria-pressed="${S.tab === k}">${t(l)} <span>${counts[k]}</span></button>`).join('')}</div>
+        <div class="s-gal">${list.map((x, i) => `<button type="button" data-gi="${i}">${SH.pic(x.p, { alt: x.cap, sizes: '(max-width:760px) 46vw, 280px' })}<span>${esc(x.cap)}</span></button>`).join('')}</div>
+        <div class="s-center"><button type="button" class="btn ghost" data-galall aria-expanded="true" aria-controls="sGalAll">${L('Show fewer photos', 'Tunjuk kurang gambar')}</button></div></div>` : ''}
+      ${tour()}`);
+  };
   const tour = () => {
     const vs = P.videos.filter((v) => v.unit || v.g === 'house');
     if (!vs.length) return '';
     const isTour = vs.some((v) => v.unit);
-    return sec('tour', isTour ? L('Room tour', 'Room tour') : L('Facility videos', 'Video kemudahan'), isTour ? L('Walk through before you book', 'Lihat dulu sebelum tempah') : L('Take a look around', 'Jom tengok kemudahan'),
-      `<div class="s-vids">${vs.map((v) => `<figure class="s-vid reveal" data-vid="${v.id}"><button type="button" class="s-vid-th" data-play="${v.id}" aria-label="${L('Play video', 'Main video')}: ${esc(t(v.t))}"><img src="assets/video/${v.id}.webp" alt="" loading="lazy"><span class="pl">${icon('play', 'lg')}</span></button><figcaption>${esc(t(v.t))}</figcaption></figure>`).join('')}</div>
-      <p class="tiny muted reveal" style="margin-top:10px">${L('Videos play from YouTube.', 'Video dimainkan dari YouTube.')} <a href="${P.youtube}" target="_blank" rel="noopener">YouTube ›</a></p>`);
+    return `<div class="s-tour" id="tour"><div class="s-head reveal"><div class="eyebrow">${isTour ? L('Room tour', 'Room tour') : L('Facility videos', 'Video kemudahan')}</div><h3 class="s-h2b">${isTour ? L('Step Inside Before You Arrive.', 'Masuk, Lihat dan Rasai Suasananya.') : L('Take a Look Around the Facilities.', 'Lihat Kemudahan Sebelum Anda Tiba.')}</h3><p class="s-lead2">${isTour ? L('Explore each space through a video walkthrough before booking.', 'Kenali ruang penginapan anda melalui video walkthrough sebelum membuat tempahan.') : L('Short videos of the Level 6 pool and the rooftop Sky Garden.', 'Video ringkas kolam Tingkat 6 dan Sky Garden di rooftop.')}</p></div>
+      <div class="s-vids">${vs.map((v) => `<figure class="s-vid reveal" data-vid="${v.id}"><button type="button" class="s-vid-th" data-play="${v.id}" aria-label="${L('Play video', 'Main video')}: ${esc(t(v.t))}"><img src="assets/video/${v.id}.webp" alt="" loading="lazy" width="480" height="854"><span class="pl">${icon('play', 'lg')}</span></button><figcaption>${esc(t(v.t))}</figcaption></figure>`).join('')}</div>
+      <p class="tiny muted reveal" style="margin-top:10px">${L('Videos play from YouTube when you tap them.', 'Video dimainkan dari YouTube apabila ditekan.')} <a href="${P.youtube}" target="_blank" rel="noopener">YouTube ›</a></p></div>`;
   };
 
-  const gallery = () => {
-    const list = shown(), counts = Object.fromEntries(TABS.map(([k]) => [k, photos.filter((x) => (k === 'all' || x.kind === k) && (S.uf === 'all' || x.unit === 'all' || x.unit === S.uf)).length]));
-    return sec('gallery', L('Photo gallery', 'Galeri gambar'), L('See every corner', 'Lihat setiap sudut'),
-      `${PROP === 'kk' ? `<div class="s-tabs s-uf" role="group" aria-label="${L('Space', 'Ruang')}">${[['all', L('All spaces', 'Semua ruang')], ['room1', 'Room 1'], ['room2', 'Room 2']].map(([k, l]) => `<button type="button" data-uf="${k}" aria-pressed="${S.uf === k}">${l}</button>`).join('')}</div>` : ''}
-      <div class="s-tabs" role="group" aria-label="${L('Photo type', 'Jenis gambar')}">${TABS.filter(([k]) => counts[k]).map(([k, l]) => `<button type="button" data-tab="${k}" aria-pressed="${S.tab === k}">${t(l)} <span>${counts[k]}</span></button>`).join('')}</div>
-      <div class="s-gal">${list.map((x, i) => `<button type="button" data-gi="${i}" class="${i % 7 === 0 ? 'wide' : ''}">${SH.pic(x.p, { alt: x.cap, sizes: '(max-width:760px) 50vw, 300px' })}<span>${esc(x.cap)}</span></button>`).join('')}</div>`);
-  };
+  /* 8. facilities */
+  const amen = () => sec('amen', L('Facilities', 'Kemudahan'), t(COPY.amenH), t(COPY.amenP),
+    `<div class="s-big">${COPY.big.map(([n, h, d]) => `<article class="s-big-c reveal"><button type="button" data-pic="${esc(byName(n).p)}" aria-label="${L('Open photo', 'Buka gambar')}: ${esc(t(h))}">${img(n, t(h), '(max-width:760px) 92vw, 320px')}</button><div><h3>${t(h)}</h3><p>${t(d)}</p></div></article>`).join('')}</div>
+    <h3 class="s-h3 reveal">${L('Thoughtfully Prepared for Your Comfort', 'Disediakan untuk Keselesaan Anda')}</h3>
+    <ul class="s-amen reveal">${COPY.amen.map(([ic, x]) => `<li>${icon(ic, 'sm')}${t(x)}</li>`).join('')}</ul>
+    ${KK ? `<div class="s-note reveal">${icon('parking')}<div><b>${L('Paid building parking', 'Parking bangunan berbayar')}</b><p>${P.parking.rates.map((r) => `${t(r)} <b>${t(r.v)}</b>`).join(' · ')}. ${L('Park in any empty bay not marked RESERVED.', 'Parking di mana-mana petak kosong tanpa label RESERVED.')}</p></div></div>` : ''}
+    <p class="tiny muted reveal" style="margin-top:12px">${L('Building facilities are shared with residents and follow management rules and hours.', 'Kemudahan bangunan dikongsi dengan penghuni dan tertakluk kepada peraturan serta waktu pengurusan.')}</p>`);
 
-  const amen = () => {
-    const fac = (P.facilities || []).map((f) => `<div class="s-fac reveal"><span class="s-ic">${icon(f.ic)}</span><div><b>${t(f.t)}</b><div class="small muted">${esc(f.where)}${t(f.hours) && t(f.hours) !== '—' ? ' · ' + t(f.hours) : ''}</div></div></div>`).join('');
-    return sec('amen', L('Amenities & facilities', 'Kemudahan'), L('What’s included', 'Apa yang disediakan'),
-      `<div class="s-amen reveal">${COPY.amen.map(([ic, x]) => `<span>${icon(ic, 'sm')}${t(x)}</span>`).join('')}</div>
-      ${fac ? `<h3 class="s-h3 reveal">${L('Building facilities', 'Kemudahan bangunan')}</h3><div class="s-facs">${fac}</div>` : ''}
-      ${PROP === 'kk' ? `<div class="notice info reveal" style="margin-top:16px">${icon('parking')}<div class="small"><b>${L('Paid building parking', 'Parking bangunan berbayar')}</b>${P.parking.rates.map((r) => `${t(r)} <b style="display:inline">${t(r.v)}</b>`).join(' · ')}<br>${L('Park in any empty bay not marked RESERVED.', 'Parking di mana-mana petak kosong tanpa label RESERVED.')}</div></div>` : ''}`);
-  };
-
+  /* 10. destination */
   const where = () => {
     const cats = SH.NEARBY[PROP], c = cats[S.near] || cats[0];
     const route = (it) => SH.mapsRoute(COPY.origin, it.q || `${it.n} ${it.area || ''}`);
-    return sec('where', L('Location', 'Lokasi'), t(COPY.area),
-      `<div class="s-near-top">${COPY.near.map(([ic, key, h, d]) => { const idx = typeof key === 'number' ? key : cats.findIndex((x) => x.key === key); return `<button type="button" class="s-card s-near-card reveal" data-near="${idx}"><span class="s-ic">${icon(ic)}</span><b>${t(h)}</b><span class="small muted">${t(d)}</span></button>`; }).join('')}</div>
-      <div class="s-map reveal" id="sMap"><div class="s-map-ph"><span class="s-ic big">${icon('map')}</span><p><b>${esc(t(COPY.area))}</b></p><p class="small muted">${L('Exact unit details are shared only after booking.', 'Butiran unit dikongsi selepas tempahan sahaja.')}</p>
-        <div class="row wrapf" style="gap:8px;justify-content:center;margin-top:10px"><button type="button" class="btn primary sm" data-map>${icon('map', 'sm')}${L('Show map', 'Tunjuk peta')}</button><a class="btn ghost sm" href="${P.maps}" target="_blank" rel="noopener">Google Maps</a><a class="btn ghost sm" href="${P.waze}" target="_blank" rel="noopener">Waze</a></div></div></div>
-      <div class="s-explore reveal"><h3 class="s-h3">${L('Explore nearby', 'Terokai sekitar')}</h3>
-        <div class="s-tabs" role="group">${cats.map((x, i) => `<button type="button" data-near="${i}" aria-pressed="${S.near === i}">${icon(x.ic, 'sm')}${t(x.t)}</button>`).join('')}</div>
+    return sec('where', L('Location', 'Lokasi'), t(COPY.whereH), t(COPY.whereP),
+      `<p class="s-loc reveal">${icon('map', 'sm')}<span>${t(COPY.area)}</span></p>
+      <div class="s-inb reveal"><h3 class="s-h3">${t(COPY.inBld.h)}</h3><div class="s-inb-l s-rail">${COPY.inBld.list.map(([n, name, d]) => `<button type="button" class="s-inb-c" data-pic="${esc(byName(n).p)}" aria-label="${esc(name)}">${img(n, name, '(max-width:760px) 44vw, 220px')}<span><b>${esc(name)}</b><small>${t(d)}</small></span></button>`).join('')}</div></div>
+      <div class="s-near-top">${COPY.near.map(([ic, key, h, d]) => { const idx = typeof key === 'number' ? key : cats.findIndex((x) => x.key === key); return `<button type="button" class="s-near-card reveal" data-near="${idx}" aria-pressed="${S.near === idx}"><span class="s-ic">${icon(ic)}</span><b>${t(h)}</b><span class="small muted">${t(d)}</span></button>`; }).join('')}</div>
+      <div class="s-explore reveal" id="sExplore"><div class="s-tabs" role="group" aria-label="${L('Category', 'Kategori')}">${cats.map((x, i) => `<button type="button" data-near="${i}" aria-pressed="${S.near === i}">${icon(x.ic, 'sm')}${t(x.t)}</button>`).join('')}</div>
         ${c.note ? `<p class="small muted" style="margin:4px 0 10px">${t(c.note)}</p>` : ''}
         <div class="s-places">${c.items.map((it) => `<div class="s-place"><div style="min-width:0"><b>${esc(it.n)}</b>${it.area ? `<div class="tiny muted">${esc(it.area)}</div>` : ''}<p class="small">${t(it.d)}</p>${it.op ? `<p class="tiny muted">${icon('clock', 'sm')} ${t(it.op)}</p>` : ''}</div><a class="btn soft sm" href="${route(it)}" target="_blank" rel="noopener" aria-label="${L('Route to', 'Laluan ke')} ${esc(it.n)}">${icon('nav', 'sm')}${L('Route', 'Laluan')}</a></div>`).join('')}</div>
-        <p class="tiny muted" style="margin-top:8px">${L('“Route” opens Google Maps from the homestay, with live travel time.', '“Laluan” buka Google Maps dari homestay, dengan masa perjalanan semasa.')}</p></div>`);
+        <p class="tiny muted" style="margin-top:8px">${L('“Route” opens Google Maps from the building with live travel time. Opening hours may change.', '“Laluan” buka Google Maps dari bangunan dengan masa perjalanan semasa. Waktu operasi boleh berubah.')}</p></div>
+      <div class="s-map reveal" id="sMap"><div class="s-map-ph"><span class="s-ic big">${icon('map')}</span><p><b>${esc(t(COPY.area))}</b></p><p class="small muted">${L('The map shows the building only. Unit access details are shared with confirmed guests only.', 'Peta menunjukkan bangunan sahaja. Butiran akses unit diberikan kepada tetamu yang disahkan sahaja.')}</p>
+        <div class="s-btns"><button type="button" class="btn primary sm" data-map>${icon('map', 'sm')}${L('Show map', 'Tunjuk peta')}</button><a class="btn ghost sm" href="${P.maps}" target="_blank" rel="noopener">Google Maps</a><a class="btn ghost sm" href="${P.waze}" target="_blank" rel="noopener">Waze</a></div></div></div>`);
   };
 
-  /* ---------------- booking: calendar + price ---------------- */
+  /* 11. pricing & availability */
   function calMonth(y, m, busy, maxCo) {
     const first = new Date(y, m, 1), days = new Date(y, m + 1, 0).getDate(), lead = (first.getDay() + 6) % 7;
     const wd = [L('Mo', 'Is'), L('Tu', 'Se'), L('We', 'Ra'), L('Th', 'Kh'), L('Fr', 'Ju'), L('Sa', 'Sa'), L('Su', 'Ah')];
     let cells = '';
     for (let i = 0; i < lead; i++) cells += '<span></span>';
     for (let d = 1; d <= days; d++) {
-      const iso = SH.iso(new Date(y, m, d)), past = iso < today, taken = busy.has(iso);
-      const picking = S.ci && !S.co;
-      let ok, cls = [];
-      if (picking) ok = iso > S.ci && iso <= maxCo; else ok = !past && !taken;
+      const iso = SH.iso(new Date(y, m, d)), past = iso < today, taken = busy.has(iso), picking = S.ci && !S.co;
+      const ok = picking ? iso > S.ci && iso <= maxCo : !past && !taken, cls = [];
       if (taken) cls.push('busy'); if (past) cls.push('past');
       if (S.ci && iso === S.ci) cls.push('ci'); if (S.co && iso === S.co) cls.push('co');
       if (S.ci && S.co && iso > S.ci && iso < S.co) cls.push('in');
       if (SH.isWeekend(new Date(y, m, d))) cls.push('we');
       const price = !past && !taken ? nightRate(iso) : null;
-      cells += `<button type="button" class="${cls.join(' ')}" data-day="${iso}" ${ok ? '' : 'disabled'} aria-label="${SH.fmtDate(iso)}${taken ? ' · ' + L('booked', 'penuh') : ''}"><b>${d}</b><i>${taken && !(picking && ok) ? L('full', 'penuh') : price ? price : ''}</i></button>`;
+      cells += `<button type="button" class="${cls.join(' ')}" data-day="${iso}" ${ok ? '' : 'disabled'} aria-pressed="${iso === S.ci || iso === S.co}"><span class="sr-only">${SH.fmtDate(iso)}${taken ? ' · ' + L('booked', 'sudah ditempah') : price ? ' · ' + SH.rm(price) : ''}</span><b aria-hidden="true">${d}</b><i aria-hidden="true">${taken && !(picking && ok) ? L('full', 'penuh') : price || ''}</i></button>`;
     }
-    return `<div class="s-cal-m"><div class="s-cal-t">${SH.fmtMonth(y, m + 1)}</div><div class="s-cal-g">${wd.map((w) => `<em>${w}</em>`).join('')}${cells}</div></div>`;
+    return `<div class="s-cal-m"><div class="s-cal-t">${SH.fmtMonth(y, m + 1)}</div><div class="s-cal-g">${wd.map((w) => `<em aria-hidden="true">${w}</em>`).join('')}${cells}</div></div>`;
   }
-
-  function quote() {
-    if (!S.ci || !S.co) return null;
-    const n = SH.nights(S.ci, S.co); let wdN = 0, weN = 0, sum = 0, otaSum = 0; const r = rate(), o = ota();
-    for (let d = S.ci; d < S.co; d = SH.addIso(d, 1)) { const we = SH.isWeekend(SH.parse(d)); we ? weN++ : wdN++; sum += we ? r.we : r.wd; if (o.wd) otaSum += we ? o.we : o.wd; }
-    return { n, wdN, weN, sum, dep: dep(), save: otaSum ? Math.max(0, otaSum - sum) : 0 };
-  }
-
-  const waMsg = (q) => [
-    L(`Hi SafeHauss! I'd like to book ${P.name}`, `Hai SafeHauss! Saya nak tempah ${P.name}`),
-    PROP === 'kk' ? `${L('Space', 'Ruang')}: ${unitName()}` : '',
-    q ? `Check-in: ${SH.fmtDate(S.ci)}` : '', q ? `Checkout: ${SH.fmtDate(S.co)}` : '',
-    q ? `${q.n} ${L('night(s)', 'malam')} · ${S.g} ${L('guest(s)', 'tetamu')}` : `${S.g} ${L('guest(s)', 'tetamu')}`,
-    q ? `${L('Estimate', 'Anggaran')}: ${SH.rm(q.sum)} + ${L('refundable deposit', 'deposit dikembalikan')} ${SH.rm(q.dep)}` : '',
-    L('Is it available?', 'Masih kosong?')
-  ].filter(Boolean).join('\n');
-
+  const status = () => AV.loading ? `<span class="chip neutral">${L('Checking your dates…', 'Sedang menyemak tarikh…')}</span>`
+    : AV.live ? `<span class="chip ok">${icon('check', 'sm')}${L('Live calendar', 'Kalendar terkini')}</span>`
+      : `<span class="chip warn">${L('Check availability with your host', 'Semak kekosongan dengan host')}</span>`;
   function bookBox() {
-    const U = P.units[S.unit], busy = busySet(), q = quote();
+    const U = P.units[S.unit], busy = busySet(), q = quote(), e = check();
     let maxCo = null;
     if (S.ci && !S.co) { maxCo = SH.addIso(S.ci, 30); for (let d = S.ci; d < maxCo; d = SH.addIso(d, 1)) if (busy.has(d) && d > S.ci) { maxCo = d; break; } }
-    const [y, m] = S.mo, two = window.innerWidth >= 900;
-    const m2 = new Date(y, m + 1, 1);
+    const [y, m] = S.mo, two = window.innerWidth >= 900, m2 = new Date(y, m + 1, 1);
     const minMo = SH.parse(today), canPrev = y > minMo.getFullYear() || (y === minMo.getFullYear() && m > minMo.getMonth());
     const tooMany = S.g > U.max, bigger = UNITS.find((u) => P.units[u].max >= S.g);
-    const status = AV.loading ? `<span class="chip neutral">${L('Loading calendar…', 'Memuat kalendar…')}</span>` : AV.live ? `<span class="chip ok">${icon('check', 'sm')}${L('Live calendar', 'Kalendar terkini')}</span>` : `<span class="chip warn">${L('Host confirms availability', 'Host sahkan kekosongan')}</span>`;
     return `<div class="s-book-grid">
-      <div class="s-card s-cal reveal">
-        ${PROP === 'kk' ? `<div class="s-tabs s-unit-pick" role="group" aria-label="${L('Space', 'Ruang')}">${UNITS.map((u) => `<button type="button" data-pick="${u}" aria-pressed="${S.unit === u}">${esc(unitName(u))}<span>${SH.rm(rate(u).wd)}+</span></button>`).join('')}</div>` : ''}
-        <div class="row spread" style="margin-bottom:6px"><div class="small"><b>${S.ci && !S.co ? L('Now pick your checkout date', 'Sekarang pilih tarikh checkout') : L('Pick your check-in date', 'Pilih tarikh check-in')}</b></div>${status}</div>
+      <div class="s-card s-cal">
+        ${KK ? `<div class="s-seg s-unit-pick" role="group" aria-label="${L('Space', 'Ruang')}">${UNITS.map((u) => `<button type="button" data-pick="${u}" aria-pressed="${S.unit === u}">${esc(unitName(u))}<span>${SH.rm(rate(u).wd)}+</span></button>`).join('')}</div>` : ''}
+        <div class="s-cal-h"><b>${S.ci && !S.co ? L('Now pick your check-out date', 'Sekarang pilih tarikh daftar keluar') : L('Pick your check-in date', 'Pilih tarikh daftar masuk')}</b>${status()}</div>
+        ${!AV.loading && !AV.live ? `<div class="s-unk">${icon('info', 'sm')}<span>${AV.err ? L('We couldn’t load the live calendar. Prices below are estimates; the host confirms availability.', 'Kalendar terkini tidak dapat dimuatkan. Harga di bawah ialah anggaran; host akan sahkan kekosongan.') : L('Live availability isn’t shown yet. Prices are estimates; availability is subject to host confirmation.', 'Kekosongan terkini belum dipaparkan. Harga ialah anggaran; kekosongan tertakluk kepada pengesahan host.')}</span>${AV.err ? `<button type="button" class="btn ghost sm" data-retry>${icon('refresh', 'sm')}${L('Retry', 'Cuba lagi')}</button>` : ''}</div>` : ''}
         <div class="s-cal-nav"><button type="button" class="btn ghost sm" data-mo="-1" ${canPrev ? '' : 'disabled'} aria-label="${L('Previous month', 'Bulan sebelum')}">${icon('left', 'sm')}</button><button type="button" class="btn ghost sm" data-mo="1" aria-label="${L('Next month', 'Bulan seterusnya')}">${icon('right', 'sm')}</button></div>
         <div class="s-cal-ms${two ? ' two' : ''}">${calMonth(y, m, busy, maxCo)}${two ? calMonth(m2.getFullYear(), m2.getMonth(), busy, maxCo) : ''}</div>
-        <div class="s-legend tiny muted"><span><i class="lg-we"></i>${L('Fri & Sat nights', 'Malam Jumaat & Sabtu')} ${SH.rm(rate().we)}</span><span><i class="lg-wd"></i>${L('Other nights', 'Malam lain')} ${SH.rm(rate().wd)}</span><span><i class="lg-busy"></i>${L('Booked', 'Penuh')}</span></div>
+        <div class="s-legend tiny muted"><span><i class="lg-we"></i>${L('Fri & Sat nights', 'Malam Jumaat & Sabtu')} ${SH.rm(rate().we)}</span><span><i class="lg-wd"></i>${L('Other nights', 'Malam lain')} ${SH.rm(rate().wd)}</span>${AV.live ? `<span><i class="lg-busy"></i>${L('Booked', 'Sudah ditempah')}</span>` : ''}</div>
         ${S.ci ? `<button type="button" class="btn ghost sm" data-clear style="margin-top:8px">${icon('x', 'sm')}${L('Clear dates', 'Padam tarikh')}</button>` : ''}
       </div>
-      <aside class="s-card s-sum reveal" id="sSum">
-        <div class="eyebrow">${PROP === 'kk' ? esc(unitName()) : L('Your stay', 'Penginapan anda')}</div>
-        <div class="s-sum-dates"><div><span class="tiny muted">Check-in</span><b>${S.ci ? SH.fmtDate(S.ci) : '—'}</b><span class="tiny muted">${SH.fmtTime('15:00')}</span></div><span>${icon('right', 'sm')}</span><div><span class="tiny muted">Checkout</span><b>${S.co ? SH.fmtDate(S.co) : '—'}</b><span class="tiny muted">${SH.fmtTime('11:00')}</span></div></div>
-        <div class="s-guests"><span>${icon('users', 'sm')}${L('Guests', 'Tetamu')}</span><div class="row" style="gap:6px"><button type="button" class="btn ghost sm" data-g="-1" aria-label="${L('Fewer guests', 'Kurang tetamu')}" ${S.g <= 1 ? 'disabled' : ''}>−</button><b class="amount" style="min-width:26px;text-align:center">${S.g}</b><button type="button" class="btn ghost sm" data-g="1" aria-label="${L('More guests', 'Tambah tetamu')}" ${S.g >= 7 || (PROP === 'kj' && S.g >= U.max) ? 'disabled' : ''}>+</button></div></div>
+      <aside class="s-card s-sum" id="sSum" aria-live="polite">
+        <div class="eyebrow">${esc(fullName())}</div>
+        <div class="s-sum-dates"><div><span class="tiny muted">${L('Check-in', 'Daftar masuk')}</span><b>${S.ci ? SH.fmtDate(S.ci) : '—'}</b><span class="tiny muted">${L('from', 'dari')} ${SH.fmtTime('15:00')}</span></div><span aria-hidden="true">${icon('right', 'sm')}</span><div><span class="tiny muted">${L('Check-out', 'Daftar keluar')}</span><b>${S.co ? SH.fmtDate(S.co) : '—'}</b><span class="tiny muted">${L('by', 'sebelum')} ${SH.fmtTime('11:00')}</span></div></div>
+        <div class="s-guests"><span id="bgL">${icon('users', 'sm')}${L('Guests', 'Tetamu')}</span><div class="s-step" role="group" aria-labelledby="bgL"><button type="button" data-g="-1" aria-label="${L('Fewer guests', 'Kurang tetamu')}" ${S.g <= 1 ? 'disabled' : ''}>−</button><output>${S.g}</output><button type="button" data-g="1" aria-label="${L('More guests', 'Tambah tetamu')}" ${S.g >= Math.max(...UNITS.map((u) => P.units[u].max)) ? 'disabled' : ''}>+</button></div></div>
         <p class="tiny muted">${L('Max', 'Maks')} ${U.max} ${L('guests for this space', 'tetamu untuk ruang ini')}</p>
-        ${tooMany ? `<div class="notice warn" style="margin-top:8px">${icon('alert')}<div class="small"><b>${L('Too many guests for this space', 'Terlalu ramai untuk ruang ini')}</b>${bigger ? `<button type="button" class="btn sm primary" data-pick="${bigger}" style="margin-top:6px">${L('Switch to', 'Tukar ke')} ${esc(unitName(bigger))} (${L('up to', 'sehingga')} ${P.units[bigger].max})</button>` : ''}</div></div>` : ''}
+        ${tooMany ? `<div class="notice warn" style="margin-top:8px">${icon('alert')}<div class="small"><b>${L('Guest count exceeds this space’s capacity.', 'Bilangan tetamu melebihi kapasiti ruang ini.')}</b>${bigger && bigger !== S.unit ? `<button type="button" class="btn sm primary" data-pick="${bigger}" style="margin-top:6px">${L('Switch to', 'Tukar ke')} ${esc(unitName(bigger))} (${L('up to', 'sehingga')} ${P.units[bigger].max})</button>` : ''}</div></div>` : ''}
+        ${e && e.code !== 'cap' ? `<div class="notice warn" style="margin-top:8px">${icon('alert')}<div class="small">${e.msg}</div></div>` : ''}
         ${q ? `<div class="s-lines">
             ${q.wdN ? `<div><span>${q.wdN} × ${L('weeknight', 'malam biasa')} ${SH.rm(rate().wd)}</span><b>${SH.rm(q.wdN * rate().wd)}</b></div>` : ''}
             ${q.weN ? `<div><span>${q.weN} × ${L('Fri/Sat night', 'malam Jumaat/Sabtu')} ${SH.rm(rate().we)}</span><b>${SH.rm(q.weN * rate().we)}</b></div>` : ''}
-            <div class="tot"><span>${L('Rent', 'Sewa')} · ${q.n} ${L('night(s)', 'malam')}</span><b>${SH.rm(q.sum)}</b></div>
-            <div><span>${L('Refundable deposit', 'Deposit (dikembalikan)')}</span><b>${SH.rm(q.dep)}</b></div>
-            <div class="grand"><span>${L('Pay when booking direct', 'Bayar bila tempah terus')}</span><b>${SH.rm(q.sum + q.dep)}</b></div>
-          </div>
-          ${q.save ? `<div class="s-save">${icon('sparkle', 'sm')}${L(`Save about ${SH.rm(q.save)} vs the usual Airbnb rate`, `Jimat kira-kira ${SH.rm(q.save)} berbanding harga Airbnb biasa`)}</div>` : ''}`
-        : `<div class="s-empty"><b class="amount">${SH.rm(rate().wd)}</b><span class="muted small"> / ${L('night', 'malam')}</span><p class="small muted">${L(`Fri & Sat nights ${SH.rm(rate().we)}. Pick dates to see your total.`, `Malam Jumaat & Sabtu ${SH.rm(rate().we)}. Pilih tarikh untuk lihat jumlah.`)}</p></div>`}
-        <a class="btn lg block s-wa" href="${SH.wa(P.whatsapp, waMsg(q))}" target="_blank" rel="noopener" ${tooMany ? 'aria-disabled="true"' : ''}>${SH.waIcon()}${q ? L('Book direct on WhatsApp', 'Tempah terus di WhatsApp') : L('Ask on WhatsApp', 'Tanya di WhatsApp')}</a>
-        <p class="tiny muted" style="text-align:center;margin-top:6px">${L(`Direct: best rate · RM${dep()} refundable deposit · no payment on this page`, `Terus: harga terbaik · deposit RM${dep()} dikembalikan · tiada bayaran di laman ini`)}</p>
+            <div class="tot"><span>${L('Estimated stay', 'Anggaran penginapan')} · ${q.n} ${L('night(s)', 'malam')}</span><b data-total>${SH.rm(q.sum)}</b></div>
+            <div class="dep"><span>${L('Refundable security deposit (separate)', 'Deposit keselamatan dikembalikan (berasingan)')}</span><b>${SH.rm(q.dep)}</b></div>
+          </div><p class="tiny muted">${L('Final rates will be confirmed before payment.', 'Harga akhir akan disahkan sebelum bayaran.')} ${avLine()}</p>`
+        : `<div class="s-empty"><b class="amount">${SH.rm(rate().wd)}</b><span class="muted small"> / ${L('night', 'malam')}</span><p class="small muted">${L(`Weekday rate. Fri & Sat nights ${SH.rm(rate().we)}. Pick your dates to see an itemised estimate.`, `Harga hari biasa. Malam Jumaat & Sabtu ${SH.rm(rate().we)}. Pilih tarikh untuk lihat pecahan anggaran.`)}</p></div>`}
+        <a class="btn lg block s-wa" href="${waLink(q)}" target="_blank" rel="noopener" data-wa ${tooMany ? 'aria-disabled="true"' : ''}>${SH.waIcon()}${q ? L('Confirm Your Booking with Host', 'Dapatkan Pengesahan Tempahan') : L('Chat with Your Host', 'Chat dengan Host')}</a>
+        <p class="tiny muted s-c">${L('Connect directly with your SafeHauss host. No payment is required to check rates.', 'Berhubung terus dengan host SafeHauss. Tiada bayaran diperlukan untuk membuat semakan.')}</p>
         ${airbnb() ? `<div class="s-or"><span>${L('or', 'atau')}</span></div>
-        <a class="btn ghost block s-airbnb" href="${airbnb()}" target="_blank" rel="noopener">${icon('globe', 'sm')}${L('Book on Airbnb', 'Tempah di Airbnb')}</a>
-        <p class="tiny muted" style="text-align:center;margin-top:6px">${L('Airbnb prices differ from our direct rate (platform fees apply). Airbnb terms and pricing apply.', 'Harga Airbnb berbeza dari harga direct (ada caj platform). Ikut harga dan terma Airbnb.')}</p>` : ''}
+        <a class="btn ghost block s-airbnb" href="${airbnb()}" target="_blank" rel="noopener" data-airbnb>${icon('globe', 'sm')}${L('Book on Airbnb', 'Tempah di Airbnb')}</a>
+        <p class="tiny muted s-c">${L('Airbnb rates and terms may differ.', 'Harga dan terma Airbnb mungkin berbeza.')}</p>` : ''}
       </aside></div>`;
   }
-
-  const book = () => sec('book', L('Rates & availability', 'Harga & kekosongan'), L('Pick your dates, see your price', 'Pilih tarikh, terus dapat harga'),
-    `<div class="s-rates reveal">${UNITS.map((u) => `<div class="s-rate${S.unit === u ? ' on' : ''}"><div class="small"><b>${esc(unitName(u))}</b>${PROP === 'kk' ? `<span class="muted"> · ${L('up to', 'sehingga')} ${P.units[u].max}</span>` : `<span class="muted"> · ${L('up to', 'sehingga')} ${P.units[u].max} ${L('guests', 'orang')}</span>`}</div><div class="s-rate-v"><span><em>${L('Sun–Thu night', 'Malam Ahad–Khamis')}</em><b class="amount">${SH.rm(rate(u).wd)}</b></span><span><em>${L('Fri & Sat night', 'Malam Jumaat & Sabtu')}</em><b class="amount">${SH.rm(rate(u).we)}</b></span></div></div>`).join('')}</div>
+  const book = () => sec('book', L('Rates & availability', 'Harga & kekosongan'), L('Find Your Dates. Plan Your Stay.', 'Pilih Tarikh, Rancang Penginapan.'), L('Choose your dates and see your estimated rate before confirming your reservation with your host.', 'Pilih tarikh penginapan dan semak anggaran harga sebelum mendapatkan pengesahan tempahan daripada host.'),
+    `<div class="s-rates reveal">${UNITS.map((u) => `<div class="s-rate${S.unit === u ? ' on' : ''}"><div class="small"><b>${esc(unitName(u))}</b><span class="muted"> · ${L('up to', 'sehingga')} ${P.units[u].max} ${L('guests', 'tetamu')}</span></div><div class="s-rate-v"><span><em>${L('Sun–Thu night', 'Malam Ahad–Khamis')}</em><b class="amount">${SH.rm(rate(u).wd)}</b></span><span><em>${L('Fri & Sat night', 'Malam Jumaat & Sabtu')}</em><b class="amount">${SH.rm(rate(u).we)}</b></span></div></div>`).join('')}</div>
+    <p class="tiny muted reveal" style="margin:-6px 0 14px">${L('Direct booking rates. Public holiday and festive prices are confirmed by the host.', 'Harga tempahan terus. Harga cuti umum dan musim perayaan disahkan oleh host.')}</p>
     <div id="sBook">${bookBox()}</div>`, 's-book-sec');
 
-  const rules = () => sec('rules', L('Good to know', 'Perlu tahu'), L('House rules', 'Peraturan rumah'),
-    `<div class="s-rules reveal">${P.rules.slice(0, 8).map((r) => `<span>${icon(r.ic, 'sm')}${t(r)}</span>`).join('')}</div>`);
+  /* 12. direct booking value */
+  const direct = () => sec('direct', L('Book direct', 'Tempah terus'), L('Book Direct. Stay with Confidence.', 'Tempah Terus. Menginap dengan Lebih Yakin.'), L('Connect directly with your host, see a clear price breakdown and enjoy a simpler booking journey.', 'Berhubung terus dengan host, semak harga dengan jelas dan uruskan tempahan anda dengan lebih mudah.'),
+    `<ul class="s-dir reveal">${[['wallet', L('Direct booking rates', 'Harga tempahan terus'), L('Review the price breakdown before paying.', 'Semak pecahan harga sebelum membuat bayaran.')], ['send', L('Personal communication with your host', 'Komunikasi langsung dengan host'), L('Ask anything on WhatsApp before and during your stay.', 'Tanya apa sahaja di WhatsApp sebelum dan semasa penginapan.')], ['list', L('Digital check-in guide', 'Panduan check-in digital'), L('Step-by-step photos for arrival, the home and checkout.', 'Gambar langkah demi langkah untuk ketibaan, rumah dan checkout.')], ['check', L('Personalised booking confirmation', 'Pengesahan tempahan secara peribadi'), L('Confirm your preferred space and dates with your host.', 'Sahkan ruang dan tarikh pilihan anda dengan host.')]].map(([ic, h, d]) => `<li><span class="s-ic">${icon(ic)}</span><div><b>${h}</b><p>${d}</p></div></li>`).join('')}</ul>
+    <p class="small muted reveal">${L('Prefer Airbnb? You can book there too; Airbnb rates and terms may differ.', 'Lebih suka Airbnb? Anda juga boleh tempah di sana; harga dan terma Airbnb mungkin berbeza.')}</p>`);
 
-  const faq = () => sec('faq', 'FAQ', L('Questions before booking', 'Soalan sebelum tempah'),
-    `<div class="s-faq">${FAQ.map(([q, a]) => `<details class="reveal"><summary>${t(q)}${icon('chevron', 'sm')}</summary><p>${t(typeof a === 'function' ? a() : a)}</p></details>`).join('')}</div>`);
+  /* 13. how to book + digital guide */
+  const how = () => sec('how', L('How to book', 'Cara tempah'), L('Easy Booking. Effortless Stays.', 'Tempahan Mudah. Penginapan Lebih Menyenangkan.'), '',
+    `<ol class="s-steps reveal">${[['calendar', L('Find your stay and select your dates', 'Pilih penginapan dan tarikh anda')], ['send', L('Get confirmation from your host', 'Terima pengesahan daripada host')], ['wallet', L('Complete your reservation', 'Lengkapkan tempahan anda')], ['list', L('Receive your digital guest guide', 'Terima panduan penginapan digital')], ['key', L('Check in and enjoy your stay', 'Check-in dan nikmati penginapan')]].map(([ic, x], i) => `<li><span class="s-step-n">${icon(ic)}</span><b>${x}</b><span class="sr-only">${L('Step', 'Langkah')} ${i + 1}</span></li>`).join('')}</ol>
+    <div class="s-guide reveal"><div><div class="eyebrow">${L('Digital guest guide', 'Panduan tetamu digital')}</div><h3>${L('Everything You Need, in Your Pocket.', 'Semua yang Anda Perlukan, dalam Genggaman.')}</h3><p>${L('Once your booking is confirmed, receive a personalised digital guide with stay information, check-in steps and helpful details for your visit.', 'Selepas tempahan disahkan, anda akan menerima pautan panduan digital yang mengandungi maklumat penginapan, langkah check-in dan panduan sepanjang penginapan anda.')}</p><p class="tiny muted">${L('Unit access details are shared with confirmed guests only.', 'Butiran akses unit diberikan kepada tetamu yang disahkan sahaja.')}</p></div>
+      <div class="s-phone" aria-hidden="true"><div class="s-phone-s"><div class="s-ph-top"><img src="assets/brand/safehauss-logo.png" alt="" width="70" height="22"><span>${L('Sample', 'Contoh')}</span></div><div class="s-ph-hi">${L('Welcome!', 'Selamat datang!')}<small>${esc(P.name)}</small></div>${[['list', L('Self check-in steps', 'Langkah self check-in')], ['home', L('House guide', 'Panduan rumah')], ['map', L('Nearby places', 'Tempat berdekatan')], ['clock', L('Checkout guide', 'Panduan checkout')]].map(([ic, x]) => `<div class="s-ph-i">${icon(ic, 'sm')}${x}</div>`).join('')}</div></div></div>`);
 
-  const final = () => `<section class="s-final"><div class="s-wrap"><div class="s-final-card reveal">
-    <h2>${L('Ready when you are', 'Sedia bila anda sedia')}</h2>
-    <p>${L(`From ${SH.rm(fromPrice())} a night direct. Check-in ${P.checkIn}, checkout ${P.checkOut}.`, `Dari ${SH.rm(fromPrice())} semalam (harga terus). Check-in ${SH.fmtTime('15:00')}, checkout ${SH.fmtTime('11:00')}.`)}</p>
-    <div class="row wrapf" style="gap:10px;justify-content:center;margin-top:16px"><a class="btn white lg" href="#book">${icon('calendar')}${L('Check dates', 'Semak tarikh')}</a><a class="btn lg s-wa" href="${SH.wa(P.whatsapp, waMsg(null))}" target="_blank" rel="noopener">${SH.waIcon()}WhatsApp</a></div>
-  </div>
-  <footer class="s-foot"><img src="assets/brand/safehauss-logo.png" alt="SafeHauss" height="26"><div class="row wrapf" style="gap:14px;justify-content:center"><a href="${PROP === 'kj' ? 'kk.html' : 'kajang2.html'}">${PROP === 'kj' ? L('Also: SafeHauss Kota Kinabalu ›', 'Juga: SafeHauss Kota Kinabalu ›') : L('Also: SafeHauss Kajang 2 ›', 'Juga: SafeHauss Kajang 2 ›')}</a><a href="${P.youtube}" target="_blank" rel="noopener">YouTube</a><button type="button" class="s-linkbtn" data-share>${L('Share this page', 'Kongsi laman ini')}</button></div><p class="tiny muted">© SafeHauss · ${L('Prices shown are direct rates and may change; the host confirms your final price on WhatsApp.', 'Harga yang ditunjuk ialah harga terus dan boleh berubah; host sahkan harga akhir di WhatsApp.')}</p></footer></div></section>`;
+  /* 14. FAQ + house rules */
+  const faq = () => {
+    const items = FAQ(), qq = S.q.trim().toLowerCase();
+    const hit = items.map(([q, a]) => [t(q), t(a)]).filter(([q, a]) => !qq || (q + ' ' + a).toLowerCase().includes(qq));
+    return sec('faq', 'FAQ', L('A Few Things You Might Want to Know.', 'Ada Soalan Sebelum Menginap?'), L('Helpful answers so you can plan and book with confidence.', 'Jawapan kepada soalan lazim supaya anda boleh membuat tempahan dengan lebih yakin.'),
+      `<label class="s-search reveal">${icon('search', 'sm')}<span class="sr-only">${L('Search questions', 'Cari soalan')}</span><input type="search" id="faqQ" placeholder="${L('Search, e.g. parking, pool, deposit', 'Cari, cth. parking, kolam, deposit')}" value="${esc(S.q)}" autocomplete="off"></label>
+      <div class="s-faq" id="faqList">${faqList(hit)}</div>
+      <div class="s-rules reveal" id="rules"><h3 class="s-h3">${L('A Comfortable Stay for Everyone', 'Penginapan Selesa untuk Semua')}</h3><p class="small muted">${L('Thank you for respecting our spaces, facilities and residential community.', 'Terima kasih kerana menghormati ruang, kemudahan dan komuniti kediaman kami.')}</p><ul>${P.rules.slice(0, 8).map((r) => `<li>${icon(r.ic, 'sm')}${t(r)}</li>`).join('')}</ul></div>`);
+  };
+  const faqList = (hit) => hit.length ? hit.map(([q, a]) => `<details><summary>${esc(q)}${icon('chevron', 'sm')}</summary><p>${esc(a)}</p></details>`).join('') : `<p class="muted small">${L('No matching question.', 'Tiada soalan yang sepadan.')} <a href="${waLink(null)}" target="_blank" rel="noopener" data-wa>${L('Ask the host on WhatsApp', 'Tanya host di WhatsApp')} ›</a></p>`;
 
-  const bar = () => { const q = quote(); return `<div class="s-bar" id="sBar"><div><b class="amount">${q ? SH.rm(q.sum) : SH.rm(rate().wd)}</b><span class="tiny muted">${q ? ` · ${q.n} ${L('night(s)', 'malam')}` : ` / ${L('night', 'malam')}`}</span><div class="tiny muted">${q ? `${SH.fmtDate(S.ci, { wd: false })} – ${SH.fmtDate(S.co, { wd: false })}` : PROP === 'kk' ? esc(unitName()) : L('Direct rate', 'Harga terus')}</div></div>${q ? `<a class="btn s-wa" href="${SH.wa(P.whatsapp, waMsg(q))}" target="_blank" rel="noopener">${SH.waIcon('sm')}${L('Book', 'Tempah')}</a>` : `<a class="btn primary" href="#book">${L('Check dates', 'Semak tarikh')}</a>`}</div>`; };
+  /* 15–16. final CTA + footer */
+  const final = () => `<section class="s-final" aria-labelledby="final-h"><div class="s-final-bg">${img(COPY.hero[0], '', '100vw')}</div><div class="s-wrap"><div class="s-final-card reveal">
+    <h2 id="final-h">${t(COPY.finalH)}</h2><p>${t(COPY.finalP)}</p>
+    <p class="s-final-p">${t(COPY.priceLbl)} <b>${SH.rm(fromPrice())}</b>/${L('night', 'malam')} · ${rateBasis()}</p>
+    <div class="s-btns"><a class="btn white lg" href="#book" data-cta="book">${icon('calendar')}${t(COPY.finalCta)}</a><a class="btn lg s-wa" href="${waLink(null)}" target="_blank" rel="noopener" data-wa>${SH.waIcon()}${L('Chat with Your Host', 'Chat dengan Host')}</a></div></div></div></section>`;
+  const foot = () => `<footer class="s-foot"><div class="s-wrap s-foot-g">
+    <div><span class="s-foot-logo"><img src="assets/brand/safehauss-logo.png" alt="SafeHauss" width="96" height="30"></span><p class="small">${L('Stay Well. Travel Better.', 'Menginap Selesa. Perjalanan Lebih Bermakna.')}</p></div>
+    <div><b>${L('Our homes', 'Penginapan kami')}</b><a href="kk.html">SafeHauss Sutera Bay, Kota Kinabalu</a><a href="kajang2.html">SafeHauss Kajang 2 @ Canopy Hills</a></div>
+    <div><b>${L('Contact', 'Hubungi')}</b><a href="${waLink(null)}" target="_blank" rel="noopener" data-wa>WhatsApp +60 17-769 9017</a><a href="${P.maps}" target="_blank" rel="noopener">${L('Location on Google Maps', 'Lokasi di Google Maps')}</a><a href="${P.youtube}" target="_blank" rel="noopener">YouTube @safehauss.101</a><button type="button" class="s-lnk" data-share>${L('Share this page', 'Kongsi laman ini')}</button></div>
+    <div><b>${L('Good to know', 'Perlu tahu')}</b><a href="#faq">${L('FAQ & payment terms', 'FAQ & terma bayaran')}</a><a href="#rules">${L('House rules', 'Peraturan rumah')}</a><a href="#direct">${L('Book direct', 'Tempah terus')}</a></div>
+  </div><p class="tiny muted s-wrap s-foot-n">© SafeHauss · ${L('Prices shown are direct booking rates and may change; the host confirms your final price before payment. Availability is subject to host confirmation.', 'Harga yang ditunjuk ialah harga tempahan terus dan boleh berubah; host sahkan harga akhir sebelum bayaran. Kekosongan tertakluk kepada pengesahan host.')}</p></footer>`;
 
-  /* ---------------- render & bind ---------------- */
+  const bar = () => { const q = quote(); return `<div class="s-bar" id="sBar" role="region" aria-label="${L('Booking', 'Tempahan')}"><div class="s-bar-t"><b class="amount">${q ? SH.rm(q.sum) : SH.rm(rate().wd)}</b><span class="tiny muted">${q ? ` · ${q.n} ${L('night(s)', 'malam')}` : ` /${L('night', 'malam')} · ${L('weekday', 'hari biasa')}`}</span><div class="tiny muted">${q ? `${SH.fmtDate(S.ci, { wd: false })} – ${SH.fmtDate(S.co, { wd: false })}` : esc(KK ? fullName() : L('Entire apartment · direct rate', 'Seluruh apartment · harga terus'))}</div></div>${q ? `<a class="btn s-wa" href="${waLink(q)}" target="_blank" rel="noopener" data-wa>${SH.waIcon('sm')}${L('Confirm with Host', 'Sahkan dengan Host')}</a>` : `<a class="btn primary" href="#book" data-cta="book">${L('Check Dates & Rates', 'Semak Tarikh & Harga')}</a>`}</div>`; };
+
+  /* ---------------- render ---------------- */
   const app = $('#app');
+  const META = {
+    kk: [B('SafeHauss Sutera Bay KK | Your Cozy Stay in Kota Kinabalu', 'SafeHauss Sutera Bay KK | Penginapan Selesa di Kota Kinabalu'), B('Studio, family suite or entire residence in Kota Kinabalu. Direct rates from RM120/night; check dates and rates.', 'Studio, family suite atau seluruh rumah di Kota Kinabalu. Harga terus dari RM120/malam; semak tarikh dan harga.')],
+    kj: [B('SafeHauss Kajang 2 | Family Apartment at Canopy Hills', 'SafeHauss Kajang 2 | Apartment Keluarga di Canopy Hills'), B('Comfortable family apartment with pool access, playground and one parking space. Direct rates from RM170/night.', 'Apartment keluarga yang selesa dengan kolam renang, taman permainan dan satu parking. Harga terus dari RM170/malam.')]
+  }[PROP];
   function render() {
     const y = window.scrollY;
-    app.innerHTML = nav() + `<main id="main">${hero()}${why()}${trip()}${spaces()}${plan()}${tour()}${gallery()}${amen()}${where()}${book()}${rules()}${faq()}${final()}</main>` + bar();
-    document.title = `${P.name} · ${L('Book direct', 'Tempah terus')}`;
-    window.scrollTo(0, y); bind(); reveal();
+    app.innerHTML = nav() + `<main id="main">${hero()}${quick()}${why()}${spaces()}${plan()}${trip()}${gallery()}${amen()}${where()}${book()}${direct()}${how()}${faq()}${final()}</main>` + foot() + bar();
+    document.documentElement.lang = SH.lang === 'ms' ? 'ms' : 'en';
+    document.title = t(META[0]);
+    const md = document.querySelector('meta[name="description"]'); if (md) md.content = t(META[1]);
+    window.scrollTo(0, y); reveal(); heroSlider();
   }
-  const reBook = () => { const b = $('#sBook'); if (b) { b.innerHTML = bookBox(); b.querySelectorAll('.reveal').forEach((e) => e.classList.add('in')); } const bb = $('#sBar'); if (bb) bb.outerHTML = bar(); bind(); };
-  const reSec = (id, fn) => { const s = $('#' + id); if (!s) return; s.outerHTML = fn(); $('#' + id).querySelectorAll('.reveal').forEach((e) => e.classList.add('in')); bind(); };
-  const go = (id) => { const el = $('#' + id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  /* partial refreshes keep focus where it is */
+  const refreshQuick = () => { const o = $('#qOut'); if (o) o.innerHTML = quickOut(); const g = $('#qG'); if (g) g.textContent = S.g; const ci = $('#qCi'), co = $('#qCo'), qu = $('#qUnit'); if (ci && ci.value !== (S.ci || '')) ci.value = S.ci || ''; if (co) { co.min = S.ci ? SH.addIso(S.ci, 1) : SH.addIso(today, 1); if (co.value !== (S.co || '')) co.value = S.co || ''; } if (qu) qu.value = S.unit; };
+  const reBook = () => { const b = $('#sBook'); if (b) b.innerHTML = bookBox(); const bb = $('#sBar'); if (bb) { const on = bb.classList.contains('on'); bb.outerHTML = bar(); $('#sBar').classList.toggle('on', on); } refreshQuick(); $$('.s-gsize output').forEach((o) => o.textContent = S.g); };
+  const reSec = (id, fn) => { const s = $('#' + id); if (!s) return; s.outerHTML = fn(); $('#' + id).querySelectorAll('.reveal').forEach((e) => e.classList.add('in')); };
+  const go = (id) => { const el = $('#' + id); if (el) { el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); } };
+  const syncUrl = () => { if (!KK) return; try { const u = new URL(location.href); u.searchParams.set('unit', S.unit); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) { /* ignore */ } };
+  const keepMonth = () => { if (S.ci) { const d = SH.parse(S.ci); S.mo = [d.getFullYear(), d.getMonth()]; } };
 
-  function pick(u) { S.unit = u; if (S.g > P.units[u].max) S.g = P.units[u].max; if (S.ci && S.co) { const b = busySet(); for (let d = S.ci; d < S.co; d = SH.addIso(d, 1)) if (b.has(d)) { S.ci = S.co = null; break; } } reSec('spaces', spaces); reSec('plan', plan); reBook(); $$('.s-rate').forEach((e, i) => e.classList.toggle('on', UNITS[i] === u)); }
-
-  function bind() {
-    $$('[data-lang]').forEach((b) => b.onclick = () => { SH.setLang(b.dataset.lang); render(); });
-    $$('[data-pic]').forEach((b) => b.onclick = () => { const i = photos.findIndex((x) => x.p === b.dataset.pic); SH.lightbox(photos.map((x) => ({ src: SH.picPath(x.p, 1280), cap: x.cap })), Math.max(0, i)); });
-    $$('[data-allpics]').forEach((b) => b.onclick = () => go('gallery'));
-    $$('[data-gi]').forEach((b) => b.onclick = () => { const l = shown(); SH.lightbox(l.map((x) => ({ src: SH.picPath(x.p, 1280), cap: x.cap })), +b.dataset.gi); });
-    $$('[data-tab]').forEach((b) => b.onclick = () => { S.tab = b.dataset.tab; reSec('gallery', gallery); });
-    $$('[data-uf]').forEach((b) => b.onclick = () => { S.uf = b.dataset.uf; S.tab = 'all'; reSec('gallery', gallery); if (b.closest('#spaces')) go('gallery'); });
-    $$('[data-plan]').forEach((b) => b.onclick = () => { pick(b.dataset.plan); go('plan'); });
-    $$('[data-trip]').forEach((b) => b.onclick = () => { S.trip = +b.dataset.trip; reSec('trip', trip); });
-    $$('[data-pick]').forEach((b) => b.onclick = () => { pick(b.dataset.pick); if (!b.closest('#book') && !b.dataset.stay) go('book'); });
-    $$('[data-near]').forEach((b) => b.onclick = () => { S.near = Math.max(0, +b.dataset.near); const card = b.classList.contains('s-near-card'); reSec('where', where); if (card) setTimeout(() => { const e = $('.s-explore'); e && e.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30); });
-    $$('[data-map]').forEach((b) => b.onclick = () => { $('#sMap').innerHTML = `<iframe title="${L('Map', 'Peta')}" src="https://maps.google.com/maps?q=${encodeURIComponent(COPY.mapQ)}&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`; });
-    $$('[data-play]').forEach((b) => b.onclick = () => playVid(b.dataset.play));
-    $$('[data-tour]').forEach((b) => b.onclick = (e) => { e.preventDefault(); go('tour'); setTimeout(() => playVid(b.dataset.tour), 500); });
-    $$('[data-mo]').forEach((b) => b.onclick = () => { const d = new Date(S.mo[0], S.mo[1] + +b.dataset.mo, 1); S.mo = [d.getFullYear(), d.getMonth()]; reBook(); });
-    $$('[data-day]').forEach((b) => b.onclick = () => { const iso = b.dataset.day; if (!S.ci || S.co) { S.ci = iso; S.co = null; } else if (iso > S.ci) S.co = iso; else S.ci = iso; reBook(); if (S.co && window.innerWidth < 900) setTimeout(() => { const s = $('#sSum'); s && s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); });
-    $$('[data-clear]').forEach((b) => b.onclick = () => { S.ci = S.co = null; reBook(); });
-    $$('[data-g]').forEach((b) => b.onclick = () => { S.g = Math.min(7, Math.max(1, S.g + +b.dataset.g)); reBook(); });
-    $$('[data-share]').forEach((b) => b.onclick = async () => { const url = location.href.split('#')[0]; try { if (navigator.share) await navigator.share({ title: P.name, url }); else SH.copy(url); } catch (e) { /* closed */ } });
-    $$('.s-wa[aria-disabled=true]').forEach((a) => a.onclick = (e) => { e.preventDefault(); SH.toast(L('Choose a bigger space or fewer guests first', 'Pilih ruang lebih besar atau kurangkan tetamu dulu')); });
+  function pick(u) {
+    if (!UNITS.includes(u)) return;
+    const changed = S.unit !== u; S.unit = u;
+    if (S.ci && S.co && check() && check().code === 'busy') { S.co = null; }
+    if (KK) { reSec('spaces', spaces); reSec('plan', plan); }
+    reBook(); $$('.s-rate').forEach((e, i) => e.classList.toggle('on', UNITS[i] === u));
+    if (changed) { syncUrl(); track('select_room', { unit: u }); }
   }
+  function setGuests(d) {
+    const max = Math.max(...UNITS.map((u) => P.units[u].max));
+    S.g = Math.min(max, Math.max(1, S.g + d));
+    if (KK) reSec('spaces', spaces);
+    reBook();
+  }
+  function afterDates() { keepMonth(); reBook(); const q = quote(); if (q) { track('select_date', { nights: q.n }); track('view_price', { unit: S.unit, total: q.sum }); } }
+
+  /* one delegated listener: survives partial re-renders */
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('button, a, [data-zone]'); if (!el || !app.contains(el) && !el.closest('.s-bar')) return;
+    const d = el.dataset;
+    if (d.lang) { SH.setLang(d.lang); render(); return; }
+    if (d.pic) { const i = photos.findIndex((x) => x.p === d.pic); if (i >= 0) openLb(photos, i, el); else openLb([{ p: d.pic, cap: '' }], 0, el); return; }
+    if (d.allpics !== undefined) { S.galAll = true; reSec('gallery', gallery); go('gallery'); return; }
+    if (d.galall !== undefined) { S.galAll = !S.galAll; reSec('gallery', gallery); if (S.galAll) { const f = $('#sGalAll button'); f && f.focus(); track('view_gallery', { all: true }); } else go('gallery'); return; }
+    if (d.gi) { openLb(shown(), +d.gi, el); return; }
+    if (d.tab) { S.tab = d.tab; reSec('gallery', gallery); return; }
+    if (d.uf) { S.uf = d.uf; S.tab = 'all'; reSec('gallery', gallery); return; }
+    if (d.ufOpen) { S.uf = d.ufOpen === 'entire' ? 'all' : d.ufOpen; S.tab = 'all'; S.galAll = true; reSec('gallery', gallery); go('gallery'); return; }
+    if (d.plan) { pick(d.plan); go('plan'); return; }
+    if (d.zone) { const l = (ZONES[d.zone] || []).map(byName); if (l.length) openLb(l, 0, el); return; }
+    if (d.planbig !== undefined) { SH.sheet(fullName(), `<div class="plan-big">${SH.plan(S.unit)}</div>${SH.planNote(S.unit)}<p class="tiny muted" style="margin-top:8px">${L('Pinch to zoom on your phone. Not to scale.', 'Cubit untuk zum di telefon. Bukan ikut skala.')}</p>`, { wide: true }); return; }
+    if (d.pick) { pick(d.pick); if (d.go) go(d.go); return; }
+    if (d.go) { go(d.go); return; }
+    if (d.cta === 'book') { if (el.tagName === 'A') e.preventDefault(); go('book'); return; }
+    if (d.g) { setGuests(+d.g); return; }
+    if (d.near) { S.near = Math.max(0, +d.near); const card = el.classList.contains('s-near-card'); reSec('where', where); if (card) setTimeout(() => go('sExplore'), 30); return; }
+    if (d.map !== undefined) { $('#sMap').innerHTML = `<iframe title="${L('Map of the building', 'Peta bangunan')}" src="https://maps.google.com/maps?q=${encodeURIComponent(COPY.mapQ)}&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>`; return; }
+    if (d.play) { playVid(d.play); return; }
+    if (d.tour) { e.preventDefault(); go('tour'); setTimeout(() => playVid(d.tour), 500); return; }
+    if (d.hs) { slide(+d.hs); return; }
+    if (d.mo) { const m = new Date(S.mo[0], S.mo[1] + +d.mo, 1); S.mo = [m.getFullYear(), m.getMonth()]; reBook(); return; }
+    if (d.day) { const iso = d.day; if (!S.ci || S.co) { S.ci = iso; S.co = null; } else if (iso > S.ci) S.co = iso; else S.ci = iso; reBook(); if (S.co) { afterDates(); if (window.innerWidth < 900) setTimeout(() => { const s = $('#sSum'); s && s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); } const b = $(`[data-day="${iso}"]`); b && b.focus(); return; }
+    if (d.clear !== undefined) { S.ci = S.co = null; reBook(); return; }
+    if (d.retry !== undefined) { AV.loading = true; reBook(); loadAvail(); return; }
+    if (d.share !== undefined) { const url = location.href.split('#')[0]; (async () => { try { if (navigator.share) await navigator.share({ title: P.name, url }); else SH.copy(url); } catch (x) { /* closed */ } })(); return; }
+    if (d.wa !== undefined) { if (el.getAttribute('aria-disabled') === 'true') { e.preventDefault(); SH.toast(L('Choose a bigger space or fewer guests first', 'Pilih ruang lebih besar atau kurangkan tetamu dulu')); return; } track('click_whatsapp', { unit: S.unit, has_dates: !!quote() }); return; }
+    if (d.airbnb !== undefined) { track('click_airbnb', { unit: S.unit }); return; }
+    if (el.tagName === 'A' && (el.getAttribute('href') || '').startsWith('#') && el.getAttribute('href').length > 1) { e.preventDefault(); go(el.getAttribute('href').slice(1)); }
+  });
+  document.addEventListener('keydown', (e) => { const z = e.target.closest && e.target.closest('rect[data-zone]'); if (z && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); const l = (ZONES[z.dataset.zone] || []).map(byName); if (l.length) openLb(l, 0, z); } });
+  document.addEventListener('change', (e) => {
+    const id = e.target.id;
+    if (id === 'qUnit') { pick(e.target.value); return; }
+    if (id === 'qCi') { S.ci = e.target.value || null; if (S.co && S.ci && S.co <= S.ci) S.co = null; afterDates(); return; }
+    if (id === 'qCo') { S.co = e.target.value || null; afterDates(); }
+  });
+  document.addEventListener('input', (e) => { if (e.target.id === 'faqQ') { S.q = e.target.value; const items = FAQ().map(([q, a]) => [t(q), t(a)]).filter(([q, a]) => !S.q.trim() || (q + ' ' + a).toLowerCase().includes(S.q.trim().toLowerCase())); $('#faqList').innerHTML = faqList(items); } });
+
   function playVid(id) {
     const f = $(`[data-vid="${id}"]`); if (!f) return;
     const v = P.videos.find((x) => x.id === id);
-    f.querySelector('.s-vid-th').outerHTML = `<div class="s-vid-frame${v && v.short ? ' short' : ''}"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0" title="${esc(t(v ? v.t : ''))}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
+    f.querySelector('.s-vid-th') && (f.querySelector('.s-vid-th').outerHTML = `<div class="s-vid-frame${v && v.short ? ' short' : ''}"><iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0" title="${esc(t(v ? v.t : ''))}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`);
+    track('play_room_tour', { video: id });
   }
+  /* hero slider (no autoplay) */
+  function heroSlider() { const s = $('#sHs'); if (!s) return; s.addEventListener('scroll', () => { const i = Math.round(s.scrollLeft / Math.max(1, s.clientWidth)); const n = $('#sHsN'); if (n) n.textContent = `${i + 1} / ${s.children.length}`; }, { passive: true }); s.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); slide(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); slide(-1); } }); }
+  function slide(d) { const s = $('#sHs'); if (!s) return; s.scrollBy({ left: d * s.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+
   let io;
   function reveal() {
     if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { $$('.reveal').forEach((e) => e.classList.add('in')); return; }
     io && io.disconnect();
-    io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
     $$('.reveal:not(.in)').forEach((e) => io.observe(e));
   }
-  window.addEventListener('scroll', () => { const top = $('#sTop'); if (top) top.classList.toggle('scrolled', window.scrollY > 10); const bar = $('#sBar'); if (bar) bar.classList.toggle('on', window.scrollY > 500 && !inView('#book')); }, { passive: true });
   const inView = (sel) => { const e = $(sel); if (!e) return false; const r = e.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; };
-  let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(reBook, 200); });
+  window.addEventListener('scroll', () => {
+    const top = $('#sTop'); if (top) top.classList.toggle('scrolled', window.scrollY > 10);
+    const bar = $('#sBar'), cta = $('.s-hero-cta'); if (!bar) return;
+    const past = cta ? cta.getBoundingClientRect().bottom < 0 : window.scrollY > 500;
+    bar.classList.toggle('on', past && !inView('#book') && !inView('.s-final'));
+  }, { passive: true });
+  let rz, lastW = window.innerWidth; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if ((lastW >= 900) !== (window.innerWidth >= 900)) reBook(); lastW = window.innerWidth; }, 200); });
 
   async function loadAvail() {
+    AV.err = false;
     try {
-      if (!SH.api || !SH.api.live()) throw new Error('offline');
-      const r = await SH.api.call('public.avail', { prop: PROP });
-      Object.assign(AV, { busy: r.busy || {}, rates: r.rates, deposit: r.deposit, updated: r.updated, live: true });
-    } catch (e) { AV.live = false; }
+      if (!SH.api || !SH.api.live()) { AV.live = false; }
+      else {
+        const r = await SH.api.call('public.avail', { prop: PROP });
+        if (!r || typeof r.busy !== 'object') throw new Error('bad response');
+        Object.assign(AV, { busy: r.busy || {}, rates: r.rates, deposit: r.deposit, live: true });
+      }
+    } catch (e) { AV.live = false; AV.err = true; AV.busy = {}; }
     AV.loading = false;
     const h = $('[data-from]'); if (h) h.textContent = SH.rm(fromPrice());
-    reBook(); if (PROP === 'kk') reSec('spaces', spaces);
+    reBook(); if (KK) reSec('spaces', spaces);
   }
 
-  document.documentElement.lang = SH.lang === 'ms' ? 'ms' : 'en';
   render();
+  if (location.hash.length > 1) requestAnimationFrame(() => { const el = document.getElementById(location.hash.slice(1)); el && el.scrollIntoView(); });
+  track('view_property', { unit: KK ? S.unit : 'kj' });
   loadAvail();
 })();
