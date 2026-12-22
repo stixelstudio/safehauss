@@ -788,7 +788,7 @@ SH.mapsRoute = (from, to) => 'https://www.google.com/maps/dir/?api=1&origin=' + 
 SH.mapsDir = (q) => 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(q);
 
 /* Direct nightly rates — editable in Host → Settings. Weekend = Fri & Sat nights.
-   Kajang 2 confirmed by owner; Sutera Bay values are examples until confirmed. */
+   Kajang 2 and Sutera Bay rates confirmed by owner. */
 SH.RATES = {
   kk: { room1: { wd: 120, we: 140 }, room2: { wd: 220, we: 250 }, entire: { wd: 320, we: 340 } },
   kj: { kj: { wd: 170, we: 180 } } // Kajang 2 direct rate (owner-confirmed)
