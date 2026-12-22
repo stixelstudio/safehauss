@@ -18,9 +18,9 @@
     const nights = n.checkIn && n.checkOut ? SH.nights(n.checkIn, n.checkOut) : 0, ota = n.channel !== 'direct', r = rateSet(n.prop, n.unit, n.channel);
     const res = { nights: Math.max(0, nights), ota, wd: has(r.wd) ? Number(r.wd) : null, we: has(r.we) ? Number(r.we) : null, wdN: 0, weN: 0, lines: [], calc: null };
     if (!(nights > 0)) return res;
-    for (let i = 0; i < nights; i++) { const d = SH.addDays(SH.parse(n.checkIn), i), we = SH.isWeekend(d); res.lines.push({ d: SH.iso(d), we, rate: we ? res.we : res.wd }); we ? res.weN++ : res.wdN++; }
+    for (let i = 0; i < nights; i++) { const d = SH.addDays(SH.parse(n.checkIn), i), we = SH.isWeekend(d), iso = SH.iso(d), cu = !ota && SH.rateOn ? SH.rateOn(n.prop, n.unit, iso, { wd: res.wd, we: res.we }, (SH.state.settings.dateRates || {})[n.prop]) : null, custom = cu && cu.kind === 'custom'; res.lines.push({ d: iso, we, custom, rate: custom ? cu.v : we ? res.we : res.wd }); if (custom) { res.cuN = (res.cuN || 0) + 1; res.cuSum = (res.cuSum || 0) + cu.v; } else we ? res.weN++ : res.wdN++; }
     const ok = (!res.wdN || res.wd != null) && (!res.weN || res.we != null);
-    res.calc = ok ? res.wdN * (res.wd || 0) + res.weN * (res.we || 0) : null;
+    res.calc = ok ? res.wdN * (res.wd || 0) + res.weN * (res.we || 0) + (res.cuSum || 0) : null;
     return res;
   }
   const REASONS = () => [['special', L('Special rate', 'Harga khas')], ['promo', L('Promotion', 'Promosi')], ['negotiated', L('Negotiated', 'Dirunding')], ['repeat', L('Repeat guest', 'Tetamu berulang')], ['other', L('Other', 'Lain-lain')]];
@@ -42,6 +42,7 @@
     let h = `<div class="pb">`;
     h += ratePart(q.wdN, q.wd, q.ota ? L('Weekday (reference)', 'Hari biasa (rujukan)') : L('Weekday nights', 'Malam hari biasa'));
     h += ratePart(q.weN, q.we, q.ota ? L('Weekend (reference)', 'Hujung minggu (rujukan)') : L('Weekend nights (Fri–Sat)', 'Malam hujung minggu (Jum–Sab)'));
+    if (q.cuN) h += row(`${L('Custom date price', 'Harga tarikh khas')} · ${q.cuN} ${L('night(s)', 'malam')}`, SH.rm(q.cuSum), q.mode === 'auto' ? '' : 'muted strike');
     if (q.mode === 'estimate' && q.calc != null) h += `<p class="tiny muted pb-note">${L(`Estimate only — ${ch} price varies with fees & promotions. Key in the actual platform amount if you have it.`, `Anggaran sahaja — harga ${ch} berubah ikut caj & promosi. Masukkan jumlah sebenar platform jika ada.`)}</p>`;
     if (q.mode === 'platform') h += row(L(`Actual ${ch} amount`, `Jumlah sebenar ${ch}`), SH.rm(q.platform));
     if (q.mode === 'override') h += row(`${L('Manual price', 'Harga manual')} · ${H.reasonLabel(q.reason)}`, SH.rm(q.over));

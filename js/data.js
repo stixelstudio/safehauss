@@ -22,6 +22,62 @@ SH.PROTECTED_FIELDS = [
 ];
 
 /* ---------------- Properties ---------------- */
+/* ================================================================
+   SH.FACTS — the ONE place for operational facts (owner-confirmed 22 Dec 2026).
+   Sales pages, FAQ, booking calculator, guest app and host app all read from here.
+   ok: true  = confirmed by the owner → may be shown as fact.
+   ok: false = NOT confirmed → never shown as fact; pages say "confirmed by host".
+   ================================================================ */
+SH.FACTS = {
+  checkIn: { t: '15:00', label: '3:00 PM' },
+  checkOut: { t: '11:00', label: '11:00 AM' },
+  /* early check-in / late checkout: on request, subject to availability; no standard fee yet */
+  earlyLate: { ok: true, fee: null, feeOk: false },
+  /* public holiday / festive prices: confirmed by host per date (see SH.DATE_RATES) */
+  holidayRates: { ok: false },
+  /* opening hours of shops and nearby places are NOT verified → shown as "subject to premises' hours" */
+  shopHoursOk: false,
+  /* verified guest reviews only — none published yet */
+  reviews: [],
+  kj: {
+    maxGuests: 5,
+    beds: { en: 'Master: 1 queen · Bedroom 2: 1 single + 1 pull-out single · extra mattress for the 5th guest', ms: 'Bilik utama: 1 queen · Bilik 2: 1 single + 1 pull-out single · tilam tambahan untuk tetamu ke-5' },
+    deposit: 100,
+    refundDays: 3, refundOk: true, // calendar days after checkout & inspection
+    /* direct booking: the RM100 booking advance (NOT the security deposit) */
+    cancel: { ok: true, days: 7, advance: 100 },
+    pool: { ok: true, where: 'Level 6', hours: '7:00 AM – 10:00 PM' },
+    playground: { ok: true, where: 'Level 6', hours: '7:00 AM – 10:00 PM' },
+    gym: { where: 'Level 6', hoursOk: false },
+    surau: { where: 'Level 6', hoursOk: false },
+    skyGarden: { where: 'Level 27', hoursOk: false, note: { en: 'Subject to building access', ms: 'Tertakluk akses bangunan' } },
+    parking: { resident: 'Level 5', visitor: 'Level 1', freeBays: 1 }
+  },
+  kk: {
+    max: { room1: 3, room2: 4, entire: 7 },
+    deposit: 100,
+    refundDays: 3, refundOk: false, // internal window only — exact refund period not yet confirmed by the owner
+    cancel: { ok: false },
+    pool: { ok: true, src: 'guest guide', where: 'Level 5', hours: { en: '9:00 AM – 9:00 PM · closed Monday', ms: '9:00 pagi – 9:00 malam · tutup Isnin' }, note: { en: 'Subject to building management', ms: 'Tertakluk kepada pengurusan bangunan' } },
+    wifi: { where: 'Level 10', inUnit: false },
+    parking: { paid: true, freeBays: 0 }
+  }
+};
+SH.SHOP_HOURS_NOTE = { en: 'Subject to the premises’ opening hours', ms: 'Tertakluk kepada waktu operasi premis' };
+
+/* Custom date prices (public holidays, festive season, school holidays).
+   Empty = normal weekday/weekend rates. Add only prices the owner has confirmed, e.g.
+   kj: { '2027-02-06': { kj: 220 } }   kk: { '2027-03-20': { room1: 160, entire: 380 } }
+   The live API may also send dateRates (Settings → dateRates). */
+SH.DATE_RATES = { kj: {}, kk: {} };
+/* nightly rate for one date: a custom date price wins, else Fri/Sat = weekend, else weekday */
+SH.rateOn = (prop, unit, iso, base, over) => {
+  const o = ((over || SH.DATE_RATES[prop] || {})[iso] || {})[unit];
+  if (o > 0) return { v: Number(o), kind: 'custom' };
+  const we = SH.isWeekend ? SH.isWeekend(SH.parse(iso)) : [5, 6].includes(new Date(iso + 'T00:00:00').getDay());
+  return { v: we ? base.we : base.wd, kind: we ? 'we' : 'wd' };
+};
+
 SH.PROPS = {
   kj: {
     id: 'kj', short: 'Kajang 2',
@@ -46,16 +102,16 @@ SH.PROPS = {
       { ic: 'bulb', t: { en: 'Water heater', ms: 'Water heater' }, d: { en: 'RIGHT switch outside the bathroom (red light). On 5 minutes before showering; off after use.', ms: 'Suis KANAN di luar bilik air (lampu merah). Hidupkan 5 minit sebelum mandi; matikan selepas guna.' } },
       { ic: 'trash', t: { en: 'Rubbish', ms: 'Sampah' }, d: { en: 'Refuse Room: middle door of three on the residence level (video 04).', ms: 'Refuse Room: pintu tengah antara tiga pintu di aras kediaman (video 04).' } }
     ],
-    checkIn: '3:00 PM', checkOut: '11:00 AM',
+    checkIn: SH.FACTS.checkIn.label, checkOut: SH.FACTS.checkOut.label,
     support: { en: 'WhatsApp host anytime for check-in issues', ms: 'WhatsApp host jika ada masalah check-in' },
     whatsapp: '60177699017',
     youtube: 'https://www.youtube.com/@safehauss.101',
     review: 'https://g.page/r/CVzALs-36EydEAE/review',
     airbnb: 'https://airbnb.com/h/safehauss-canopyhills',
     units: {
-      kj: { label: { en: 'Entire apartment (2BR)', ms: 'Apartment penuh (2 bilik)' }, max: 5,
+      kj: { label: { en: 'Entire apartment (2BR)', ms: 'Apartment penuh (2 bilik)' }, max: SH.FACTS.kj.maxGuests,
         beds: [{ en: 'Master: 1 queen', ms: 'Bilik utama: 1 queen' }, { en: 'Room 2: 1 single + 1 pull-out single', ms: 'Bilik 2: 1 single + 1 pull-out single' }, { en: 'Extra mattress for 5th guest', ms: 'Tilam tambahan untuk tetamu ke-5' }],
-        deposit: 100 }
+        deposit: SH.FACTS.kj.deposit }
     },
     highlights: [
       { ic: 'users', en: 'Max 5 guests (fixed)', ms: 'Maksimum 5 tetamu (tetap)' },
@@ -123,9 +179,9 @@ SH.PROPS = {
       ['kj-near-laundry.jpg', 'WashUpp self-service laundry', 'Dobi layan diri WashUpp', 'all', 'near']
     ],
     facilities: [
-      { ic: 'pool', t: { en: 'Swimming pool', ms: 'Kolam renang' }, where: 'Level 6', hours: '7:00 AM – 10:00 PM', notes: { en: 'Proper swimwear · shower first · children supervised at all times · no running or unsafe diving.', ms: 'Pakaian renang sesuai · mandi dahulu · kanak-kanak diawasi setiap masa · jangan berlari atau terjun.' } },
-      { ic: 'kid', t: { en: 'Playground', ms: 'Taman permainan' }, where: 'Level 6', hours: '7:00 AM – 10:00 PM', notes: { en: 'Children must be supervised by a parent/guardian. No pets.', ms: 'Kanak-kanak mesti diawasi ibu bapa/penjaga. Tiada haiwan.' } },
-      { ic: 'moon', t: { en: 'Surau / prayer room', ms: 'Surau' }, where: 'Level 6', hours: '—', notes: { en: 'Please keep it clean. Bring your access card.', ms: 'Sila jaga kebersihan. Bawa kad akses.' } },
+      { ic: 'pool', t: { en: 'Swimming pool', ms: 'Kolam renang' }, where: SH.FACTS.kj.pool.where, hours: SH.FACTS.kj.pool.hours, notes: { en: 'Proper swimwear · shower first · children supervised at all times · no running or unsafe diving.', ms: 'Pakaian renang sesuai · mandi dahulu · kanak-kanak diawasi setiap masa · jangan berlari atau terjun.' } },
+      { ic: 'kid', t: { en: 'Playground', ms: 'Taman permainan' }, where: SH.FACTS.kj.playground.where, hours: SH.FACTS.kj.playground.hours, notes: { en: 'Children must be supervised by a parent/guardian. No pets.', ms: 'Kanak-kanak mesti diawasi ibu bapa/penjaga. Tiada haiwan.' } },
+      { ic: 'moon', t: { en: 'Surau / prayer room', ms: 'Surau' }, where: SH.FACTS.kj.surau.where, hours: { en: 'Hours to be confirmed', ms: 'Waktu belum disahkan' }, notes: { en: 'Please keep it clean. Bring your access card.', ms: 'Sila jaga kebersihan. Bawa kad akses.' } },
       { ic: 'sun', t: { en: 'Sky Garden', ms: 'Sky Garden' }, where: 'Level 27', hours: { en: 'Subject to building access', ms: 'Tertakluk akses bangunan' }, notes: { en: 'Access subject to management policy.', ms: 'Akses tertakluk polisi pengurusan.' } }
     ],
     facRoute: [
@@ -489,11 +545,11 @@ SH.PROPS = {
       { ic: 'broom', en: 'Used the mop, vacuum or cloths? Clean them and put them back neatly', ms: 'Guna mop, vakum atau kain lap? Bersihkan dan simpan semula dengan kemas' },
       { ic: 'alert', en: 'Damage or stained sheets? WhatsApp the host right away — unreported damage may be deducted from the deposit', ms: 'Ada kerosakan atau cadar kotor? WhatsApp host segera — kerosakan yang tidak dimaklumkan berisiko dipotong daripada deposit' },
       { ic: 'sofa', en: 'Handle items with care; don’t move furniture without permission', ms: 'Jaga barang; jangan alih perabot tanpa izin' },
-      { ic: 'users', en: 'Maximum 5 guests — strictly enforced', ms: 'Maksimum 5 tetamu — dikuatkuasakan' },
+      { ic: 'users', en: 'Maximum ' + SH.FACTS.kj.maxGuests + ' guests — strictly enforced', ms: 'Maksimum ' + SH.FACTS.kj.maxGuests + ' tetamu — dikuatkuasakan' },
       { ic: 'kid', en: 'Supervise children at the pool & playground', ms: 'Awasi kanak-kanak di kolam & taman permainan' },
       { ic: 'clock', en: 'Check out by 11:00 AM', ms: 'Checkout sebelum 11:00 pagi' }
     ],
-    refundDays: 3
+    refundDays: SH.FACTS.kj.refundDays, refundOk: SH.FACTS.kj.refundOk
   },
 
   kk: {
@@ -515,20 +571,20 @@ SH.PROPS = {
       { ic: 'cook', t: { en: 'Kitchenette', ms: 'Kitchenette' }, d: { en: 'Never leave cooking unattended. Wash used items before checkout.', ms: 'Jangan tinggal masakan tanpa pengawasan. Basuh barang sebelum checkout.' } },
       { ic: 'trash', t: { en: 'Rubbish', ms: 'Sampah' }, d: { en: 'Tie bags; nothing left in the corridor.', ms: 'Ikat beg sampah; jangan tinggal di koridor.' } }
     ],
-    checkIn: '3:00 PM', checkOut: '11:00 AM',
+    checkIn: SH.FACTS.checkIn.label, checkOut: SH.FACTS.checkOut.label,
     support: { en: 'Host support 9:00 AM – 9:00 PM', ms: 'Bantuan host 9:00 pagi – 9:00 malam' },
     whatsapp: '60177699017',
     youtube: 'https://www.youtube.com/@safehauss.101',
     review: null,
     units: {
-      room1: { label: { en: 'Room 1 · Studio', ms: 'Room 1 · Studio' }, max: 3, card: 'ROOM 1',
-        beds: [{ en: '1 queen + 1 single', ms: '1 queen + 1 single' }], deposit: 100,
+      room1: { label: { en: 'Room 1 · Studio', ms: 'Room 1 · Studio' }, max: SH.FACTS.kk.max.room1, card: 'ROOM 1',
+        beds: [{ en: '1 queen + 1 single', ms: '1 queen + 1 single' }], deposit: SH.FACTS.kk.deposit,
         airbnb: 'https://airbnb.com/h/safehauss-suterabay-room1', hero: 'assets/photos/kk-room1.jpg' },
-      room2: { label: { en: 'Room 2 · Family apartment', ms: 'Room 2 · Apartment keluarga' }, max: 4, card: 'ROOM 2',
-        beds: [{ en: 'Bedroom: 1 queen', ms: 'Bilik: 1 queen' }, { en: 'Living area: 2 singles', ms: 'Ruang tamu: 2 single' }], deposit: 100,
+      room2: { label: { en: 'Room 2 · Family apartment', ms: 'Room 2 · Apartment keluarga' }, max: SH.FACTS.kk.max.room2, card: 'ROOM 2',
+        beds: [{ en: 'Bedroom: 1 queen', ms: 'Bilik: 1 queen' }, { en: 'Living area: 2 singles', ms: 'Ruang tamu: 2 single' }], deposit: SH.FACTS.kk.deposit,
         airbnb: 'https://airbnb.com/h/safehauss-suterabay-room2', hero: 'assets/photos/kk-room2-living.jpg' },
-      entire: { label: { en: 'Entire Home · both spaces', ms: 'Seluruh Rumah · kedua-dua ruang' }, max: 7, card: 'MASTER ROOM',
-        beds: [{ en: '2 queens + 3 singles (5 beds)', ms: '2 queen + 3 single (5 katil)' }], deposit: 100,
+      entire: { label: { en: 'Entire Home · both spaces', ms: 'Seluruh Rumah · kedua-dua ruang' }, max: SH.FACTS.kk.max.entire, card: 'MASTER ROOM',
+        beds: [{ en: '2 queens + 3 singles (5 beds)', ms: '2 queen + 3 single (5 katil)' }], deposit: SH.FACTS.kk.deposit,
         airbnb: 'https://airbnb.com/h/safehauss-suterabay-entirehome', hero: 'assets/photos/kk-exterior-1.jpg' }
     },
     dualKey: { en: 'Dual-key home: Room 1 and Room 2 share one main entrance, but each has its own door. There is no internal connecting door. Stay only within your booked space.', ms: 'Rumah dual-key: Room 1 dan Room 2 berkongsi pintu masuk utama, tetapi setiap satu ada pintu sendiri. Tiada pintu dalaman yang menyambung. Gunakan ruang yang ditempah sahaja.' },
@@ -585,14 +641,14 @@ SH.PROPS = {
       ['../guide/kk-step1-lobby-left.jpg', 'Step 1 · Lobby → turn LEFT', 'Langkah 1 · Lobi → belok KIRI', 'all', 'bld'],
       ['../guide/kk-step3-cards.jpg', 'Step 3 · Card labels', 'Langkah 3 · Label kad', 'all', 'bld'],
       ['../guide/kk-step4-lift.jpg', 'Step 4 · Lobby → RIGHT to lift', 'Langkah 4 · Lobi → KANAN ke lif', 'all', 'bld'],
-      ['kk-near-citisuper.jpg', 'CitiSuper 24h convenience store', 'Kedai serbaneka CitiSuper 24 jam', 'all', 'near'],
+      ['kk-near-citisuper.jpg', 'CitiSuper convenience store', 'Kedai serbaneka CitiSuper', 'all', 'near'],
       ['kk-near-secretrecipe.jpg', 'Secret Recipe café', 'Kafe Secret Recipe', 'all', 'near'],
       ['kk-near-laundry.jpg', 'Self-service laundry', 'Dobi layan diri', 'all', 'near'],
-      ['kk-near-laundry-2.jpg', 'MyDobi 24h coin laundry', 'Dobi syiling MyDobi 24 jam', 'all', 'near']
+      ['kk-near-laundry-2.jpg', 'MyDobi coin laundry', 'Dobi syiling MyDobi', 'all', 'near']
     ],
     facilities: [
-      { ic: 'pool', t: { en: 'Shared swimming pool', ms: 'Kolam renang berkongsi' }, where: 'Level 5', hours: { en: '9:00 AM – 9:00 PM · closed Monday', ms: '9:00 pagi – 9:00 malam · tutup Isnin' }, notes: { en: 'Shared with residents. Proper swimwear, supervise children, follow management notices. Hours may change during maintenance.', ms: 'Dikongsi dengan penghuni. Pakaian renang sesuai, awasi kanak-kanak, patuhi notis pengurusan. Waktu boleh berubah semasa penyelenggaraan.' } },
-      { ic: 'wifi', t: { en: 'Open Wi-Fi', ms: 'Wi-Fi terbuka' }, where: 'Level 10', hours: '24h', notes: { en: 'Open Wi-Fi for Level 10. Open your phone’s Wi-Fi settings and choose the open network available on Level 10.', ms: 'Wi-Fi terbuka untuk Tingkat 10. Buka tetapan Wi-Fi telefon dan pilih rangkaian terbuka di Tingkat 10.' } }
+      { ic: 'pool', t: { en: 'Shared swimming pool', ms: 'Kolam renang berkongsi' }, where: SH.FACTS.kk.pool.where, hours: SH.FACTS.kk.pool.hours, notes: { en: 'Shared with residents. Proper swimwear, supervise children, follow management notices. Hours may change during maintenance.', ms: 'Dikongsi dengan penghuni. Pakaian renang sesuai, awasi kanak-kanak, patuhi notis pengurusan. Waktu boleh berubah semasa penyelenggaraan.' } },
+      { ic: 'wifi', t: { en: 'Open Wi-Fi', ms: 'Wi-Fi terbuka' }, where: SH.FACTS.kk.wifi.where, hours: { en: 'Subject to building management', ms: 'Tertakluk pengurusan bangunan' }, notes: { en: 'Open Wi-Fi for Level 10. Open your phone’s Wi-Fi settings and choose the open network available on Level 10.', ms: 'Wi-Fi terbuka untuk Tingkat 10. Buka tetapan Wi-Fi telefon dan pilih rangkaian terbuka di Tingkat 10.' } }
     ],
     facilityNote: { en: 'Hours, rates and access follow current building-management rules. On-site signs always prevail.', ms: 'Waktu, kadar dan akses tertakluk peraturan semasa pengurusan. Papan tanda di lokasi sentiasa diutamakan.' },
     wifi: { network: { en: 'Open Wi-Fi · Level 10', ms: 'Wi-Fi terbuka · Tingkat 10' }, en: 'No password needed for the open Level 10 network. If unsure which network, WhatsApp the host.', ms: 'Tiada kata laluan untuk rangkaian terbuka Tingkat 10. Jika tidak pasti, WhatsApp host.' },
@@ -658,7 +714,7 @@ SH.PROPS = {
       { ic: 'users', en: 'Max: Room 1 = 3 · Room 2 = 4 · Entire = 7', ms: 'Maks: Room 1 = 3 · Room 2 = 4 · Seluruh = 7' },
       { ic: 'clock', en: 'Check out by 11:00 AM', ms: 'Checkout sebelum 11:00 pagi' }
     ],
-    refundDays: 3
+    refundDays: SH.FACTS.kk.refundDays, refundOk: SH.FACTS.kk.refundOk
   }
 };
 
@@ -681,7 +737,7 @@ SH.NEARBY = {
       {"n": "Restoran Ayam Gepuk Tomyam Ayra", "area": "Kajang 2", "d": {"ms": "Ayam gepuk & tomyam.", "en": "Ayam gepuk & tom yam."}, "op": {"ms": "Semak waktu di premis", "en": "Check hours on site"}, "cl": {"ms": "Hari tutup belum disahkan", "en": "Closing day not confirmed"}, "q": "Ayam Gepuk Tomyam Ayra Kajang 2", "near": true},
       {"n": "Restoran Mi Tarik Yi Ti Pa", "area": "Kajang 2", "d": {"ms": "Mi tarik.", "en": "Hand-pulled noodles."}, "op": {"ms": "Semak waktu di premis", "en": "Check hours on site"}, "cl": {"ms": "Hari tutup belum disahkan", "en": "Closing day not confirmed"}, "q": "Mi Tarik Yi Ti Pa Kajang 2", "near": true}
     ] },
-    { key: "late", ic: "moon", t: {"ms": "Makan 24 jam & lewat malam", "en": "24-hour & supper"}, note: {"ms": "Pilihan mamak / makanan segera untuk ketibaan lewat.", "en": "Mamak and fast food for late arrivals."}, rich: true, items: [
+    { key: "late", ic: "moon", t: {"ms": "Makan lewat malam", "en": "Late-night food"}, note: {"ms": "Pilihan mamak / makanan segera untuk ketibaan lewat.", "en": "Mamak and fast food for late arrivals."}, rich: true, items: [
       {"n": "Restoran Al Sarifa", "area": "Taman Kajang Sentral", "d": {"ms": "Garlic naan, tandoori, roti canai, thosai.", "en": "Garlic naan, tandoori, roti canai, thosai."}, "op": {"ms": "Isnin-Ahad | 24 jam", "en": "Mon-Sun | 24 hours"}, "cl": {"ms": "Tiada hari tutup tetap", "en": "No fixed closing day"}, "q": "Restoran Al Sarifa, Taman Kajang Sentral, Selangor, Malaysia", "est": ["±2-4 km", "6-10", "12-20"]},
       {"n": "Ayzas Bistro (Kajang Villa)", "area": "Jalan Kajang Villa, Persiaran Kajang 2", "d": {"ms": "Nasi kandar, naan, ayam tandoori dan makanan panas.", "en": "Nasi kandar, naan, tandoori chicken and hot meals."}, "op": {"ms": "Isnin-Ahad | 24 jam", "en": "Mon-Sun | 24 hours"}, "cl": {"ms": "Tiada hari tutup tetap", "en": "No fixed closing day"}, "q": "Ayzas Bistro (Kajang Villa), Jalan Kajang Villa, Persiaran Kajang 2, Selangor, Malaysia", "est": ["±3-6 km", "7-13", "13-25"]},
       {"n": "Restoran Shafah Maju", "area": "Taman Villa Tropika, Kajang", "d": {"ms": "Roti canai, teh tarik, nasi kandar, mi goreng.", "en": "Roti canai, teh tarik, nasi kandar, fried noodles."}, "op": {"ms": "Isnin-Ahad | 24 jam", "en": "Mon-Sun | 24 hours"}, "cl": {"ms": "Tiada hari tutup tetap", "en": "No fixed closing day"}, "q": "Restoran Shafah Maju, Taman Villa Tropika, Kajang, Selangor, Malaysia", "est": ["±3-6 km", "7-13", "13-25"]},
@@ -780,7 +836,7 @@ SH.NEARBY_SEARCH = [
   { ic: 'sun', q: 'cafe', t: { en: 'Cafés', ms: 'Kafe' } },
   { ic: 'moon', q: 'masjid', t: { en: 'Mosques', ms: 'Masjid' } },
   { ic: 'shield', q: 'pharmacy', t: { en: 'Pharmacy', ms: 'Farmasi' } },
-  { ic: 'grid', q: 'convenience store', t: { en: '24h shop', ms: 'Kedai 24 jam' } },
+  { ic: 'grid', q: 'convenience store', t: { en: 'Convenience store', ms: 'Kedai serbaneka' } },
   { ic: 'car', q: 'petrol station', t: { en: 'Petrol', ms: 'Stesen minyak' } }
 ];
 SH.mapsSearch = (q) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
@@ -858,15 +914,22 @@ SH.ACCESS_STATES = {
 
 /* ---------------- Needs host confirmation ---------------- */
 SH.CONFIRM = [
-  { s: 'open', en: 'Nearby places list (food, universities, malls, hospitals) is a starting suggestion — please check and add your own favourites.', ms: 'Senarai tempat berdekatan (makanan, universiti, pusat beli-belah, hospital) ialah cadangan awal — sila semak dan tambah kegemaran anda.' },
-  { s: 'done', en: 'Kajang 2 max occupancy = 5 guests (confirmed, enforced in booking validation).', ms: 'Kapasiti maksimum Kajang 2 = 5 tetamu (disahkan, dikuatkuasa dalam validasi tempahan).' },
-  { s: 'done', en: 'Sutera Bay security deposit = RM100 for Room 1, Room 2 and Entire Home (confirmed).', ms: 'Deposit Sutera Bay = RM100 untuk Room 1, Room 2 dan Seluruh Rumah (disahkan).' },
+  { s: 'done', en: 'Owner facts confirmed 22 Dec 2026 and kept in SH.FACTS (js/data.js): Kajang max 5, KK max R1 3 / R2 4 / Entire 7, deposit RM100 everywhere, check-in 3 PM / checkout 11 AM.', ms: 'Fakta pemilik disahkan 22 Dis 2026 dan disimpan dalam SH.FACTS (js/data.js): Kajang maks 5, KK maks R1 3 / R2 4 / Seluruh 7, deposit RM100 semua, check-in 3 ptg / checkout 11 pg.' },
+  { s: 'done', en: 'Kajang 2 direct cancellation: 7+ days before check-in → RM100 booking advance refunded; under 7 days → not refunded. Security deposit refunded within 3 calendar days after checkout & inspection.', ms: 'Pembatalan terus Kajang 2: 7 hari atau lebih sebelum check-in → advance RM100 dipulangkan; kurang 7 hari → tidak dipulangkan. Deposit keselamatan dipulangkan dalam 3 hari kalendar selepas checkout & pemeriksaan.' },
+  { s: 'open', en: 'Sutera Bay KK cancellation policy — not confirmed yet (pages say “confirmed by host”).', ms: 'Polisi pembatalan Sutera Bay KK — belum disahkan (laman tulis “disahkan oleh host”).' },
+  { s: 'open', en: 'Sutera Bay KK deposit refund period — not confirmed (guest app says “host will tell you”).', ms: 'Tempoh pemulangan deposit Sutera Bay KK — belum disahkan (app tetamu tulis “host akan maklumkan”).' },
+  { s: 'open', en: 'Public holiday / festive prices — add confirmed dates to SH.DATE_RATES (js/data.js) or Settings dateRates.', ms: 'Harga cuti umum / perayaan — masukkan tarikh yang disahkan dalam SH.DATE_RATES (js/data.js) atau Settings dateRates.' },
+  { s: 'open', en: 'Early check-in / late checkout charge — no standard fee yet (agreed with host case by case).', ms: 'Caj check-in awal / checkout lewat — tiada kadar standard lagi (dipersetujui dengan host setiap kes).' },
+  { s: 'open', en: 'Kajang 2 gym and surau hours, and Sky Garden access — to be confirmed. Gym is still hidden in the apps.', ms: 'Waktu gym dan surau Kajang 2, serta akses Sky Garden — perlu disahkan. Gym masih disembunyikan dalam app.' },
+  { s: 'open', en: 'Shop and nearby-place opening hours are not verified — pages show “subject to the premises’ opening hours”.', ms: 'Waktu operasi kedai dan tempat berdekatan belum disahkan — laman tunjuk “tertakluk kepada waktu operasi premis”.' },
+  { s: 'open', en: 'Live availability calendar: redeploy Apps Script with Public.gs (the live API still answers “Unknown action” for public.avail).', ms: 'Kalendar kekosongan live: redeploy Apps Script dengan Public.gs (API live masih jawab “Unknown action” untuk public.avail).' },
+  { s: 'open', en: 'Verified guest reviews — none published yet. Add only real reviews with their source.', ms: 'Ulasan tetamu yang disahkan — belum ada yang diterbitkan. Tambah ulasan sebenar sahaja berserta sumber.' },
   { s: 'open', en: 'Sutera Bay PDF v1.1 page 9 still says “Room 1 RM50” — update the guest PDF to RM100.', ms: 'PDF Sutera Bay v1.1 halaman 9 masih tulis “Room 1 RM50” — kemas kini PDF tetamu kepada RM100.' },
+  { s: 'open', en: 'Nearby places list (food, universities, malls, hospitals) is a starting suggestion — please check and add your own favourites.', ms: 'Senarai tempat berdekatan (makanan, universiti, pusat beli-belah, hospital) ialah cadangan awal — sila semak dan tambah kegemaran anda.' },
   { s: 'open', en: 'Kajang mailbox PIN: the check-in & checkout PDFs show a different digit count from the latest WhatsApp script. Per rule, the latest official check-in PDF prevails — please re-confirm before Phase 2. (Value never stored in this demo.)', ms: 'PIN mailbox Kajang: PDF check-in & checkout menunjukkan bilangan digit berbeza daripada skrip WhatsApp terkini. Mengikut peraturan, PDF check-in rasmi terkini diutamakan — sila sahkan semula sebelum Fasa 2. (Nilai tidak disimpan dalam demo ini.)' },
   { s: 'open', en: 'Current guest PDFs contain live PINs / Wi-Fi password / bay number. Create sanitized guest versions before linking any PDF publicly.', ms: 'PDF tetamu semasa mengandungi PIN / kata laluan Wi-Fi / nombor petak. Sediakan versi tetamu yang disanitasi sebelum pautan PDF dikongsi awam.' },
   { s: 'done', en: 'Sutera Bay video & Google review link are not available yet — both are hidden for now (KK Airbnb guests are still asked to review in Airbnb).', ms: 'Video Sutera Bay & pautan Google review belum ada — kedua-duanya disembunyikan buat masa ini (tetamu Airbnb KK masih diminta ulasan di Airbnb).' },
   { s: 'open', en: 'Waze buttons use a name search (no invented coordinates). Test drop-off accuracy for both homes.', ms: 'Butang Waze guna carian nama (tiada koordinat rekaan). Uji ketepatan lokasi untuk kedua-dua rumah.' },
-  { s: 'open', en: 'Verify live facility hours with management (KK pool L5 closed Mon; Kajang L6 hours; Sky Garden L27 access).', ms: 'Sahkan waktu kemudahan dengan pengurusan (kolam KK T5 tutup Isnin; waktu T6 Kajang; akses Sky Garden T27).' },
   { s: 'done', en: 'Kajang 2 rates set: direct RM170 weekday / RM180 weekend; OTA reference RM179 / RM206 (estimate only — host keys in the actual platform amount). Editable in Settings.', ms: 'Kadar Kajang 2 ditetapkan: terus RM170 hari biasa / RM180 hujung minggu; rujukan OTA RM179 / RM206 (anggaran sahaja — host masukkan jumlah sebenar platform). Boleh diubah di Tetapan.' },
   { s: 'open', en: 'DuitNow QR: cropped from the owner-supplied image (not regenerated). It stays a blurred preview for guests until Phase 2 approval.', ms: 'QR DuitNow: dipotong daripada imej pemilik (tidak dijana semula). Kekal kabur untuk tetamu sehingga kelulusan Fasa 2.' },
   { s: 'open', en: 'Old Kajang YouTube links (VIDEO 01–05 in the earlier scripts) are private or removed. The demo uses the 8 public videos from @safehauss.101. Update any WhatsApp scripts still using the old links.', ms: 'Pautan YouTube lama Kajang (VIDEO 01–05 dalam skrip awal) adalah private atau telah dibuang. Demo guna 8 video public dari @safehauss.101. Kemas kini skrip WhatsApp yang masih guna pautan lama.' },

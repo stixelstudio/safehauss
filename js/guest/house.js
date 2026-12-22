@@ -18,7 +18,7 @@
         <div class="nb-body"><div class="row" style="gap:6px;align-items:baseline;flex-wrap:wrap"><b>${esc(x.n)}</b>${x.extra ? `<span class="chip neutral tiny">${L('Further option', 'Pilihan tambahan')}</span>` : ''}</div>
         <span class="tiny muted">${esc(x.area)}</span>
         <p class="small" style="margin-top:4px">${t(x.d)}</p>
-        <dl class="nb-kv"><dt>${L('Open', 'Buka')}</dt><dd>${esc(t(x.op))}</dd><dt>${L('Closed', 'Tutup')}</dt><dd>${esc(t(x.cl))}</dd></dl>
+        ${SH.FACTS.shopHoursOk ? `<dl class="nb-kv"><dt>${L('Open', 'Buka')}</dt><dd>${esc(t(x.op))}</dd><dt>${L('Closed', 'Tutup')}</dt><dd>${esc(t(x.cl))}</dd></dl>` : `<p class="tiny muted" style="margin-top:4px">${icon('clock', 'sm')} ${t(SH.SHOP_HOURS_NOTE)}</p>`}
         ${x.near ? `<div class="nb-est">${icon('users', 'sm')}<span>${L('Walking distance', 'Jalan kaki')}</span></div>` : est(x.est)}
         <a class="btn sage sm block" style="margin-top:8px" href="${x.near ? SH.mapsSearch(x.q) : SH.mapsRoute(from, x.q)}" target="_blank" rel="noopener">${icon('map', 'sm')}${x.near ? L('Open in Google Maps', 'Buka Google Maps') : L('Route in Google Maps', 'Laluan Google Maps')}</a></div></article>`;
     return `<div class="section" id="nearby">${head}
