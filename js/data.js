@@ -273,16 +273,22 @@ SH.PROPS = {
           { img: 'assets/guide/kj-l5-8-bay.jpg', t: { en: 'Your bay: first green pillar (before 5B)', ms: 'Lot anda: tiang hijau pertama (sebelum 5B)' } },
           { img: 'assets/guide/kj-l5-9-bay-close.jpg', t: { en: 'Park in YOUR bay', ms: 'Parking di LOT ANDA' } }
         ], secret: ['parking_bay'] },
-      { t: { en: 'Lift lobby door', ms: 'Pintu lobi lif' }, d: { en: 'The door right in front of your bay is the FIRE door — do not enter, its lift does not work. Cross to the opposite side: the grey door marked KELUAR with a card reader on its LEFT. Tap the access card: it beeps (no green light), then push the door inwards into the Level 5 lift lobby.', ms: 'Pintu betul-betul di depan lot ialah pintu BOMBA — jangan masuk, lifnya tidak berfungsi. Pergi ke seberang: pintu kelabu bertanda KELUAR dengan reader kad di KIRI pintu. Tap kad akses: ia berbunyi beep (tiada lampu hijau), kemudian tolak pintu ke dalam ke lobi lif Tingkat 5.' },
+      { t: { en: 'Your bay → lift lobby door', ms: 'Dari lot → pintu lobi lif' }, d: { en: 'From your bay, walk out to the FRONT of the car and go STRAIGHT across the aisle. On your left you will see a KELUAR door with a red BOMBA label: that is the FIRE door. Do not enter, its lift does not work. Keep walking along the wall on your left, past the fire hose and the parked cars, to the end of the wall. The CORRECT door is the grey KELUAR door there: no red label, card reader on its LEFT, yellow crossing lines in front. Tap the access card: it beeps (no green light), then push the door inwards into the Level 5 lift lobby.', ms: 'Dari lot anda, jalan ke DEPAN kereta dan terus LURUS menyeberang lorong. Di kiri anda nampak pintu KELUAR dengan label merah BOMBA: itu pintu BOMBA. Jangan masuk, lifnya tidak berfungsi. Teruskan jalan di tepi dinding sebelah kiri, melepasi pili bomba dan kereta yang diparkir, sampai hujung dinding. Pintu BETUL ialah pintu kelabu KELUAR di situ: tiada label merah, reader kad di KIRI pintu, garisan kuning di depan. Tap kad akses: ia berbunyi beep (tiada lampu hijau), kemudian tolak pintu ke dalam ke lobi lif Tingkat 5.' },
         route: [
-          { n: 10, img: 'assets/guide/kj-l5-10-door.jpg', t: { en: 'CORRECT door: across the aisle, reader on its left', ms: 'Pintu BETUL: di seberang, ada reader di kiri' } },
-          { n: 11, img: 'assets/guide/kj-l5-11-reader.jpg', t: { en: 'Tap card on the reader → beep → push the door', ms: 'Tap kad pada reader → bunyi beep → tolak pintu' } },
-          { n: 12, img: 'assets/guide/kj-l5-12-lobby.jpg', t: { en: 'L5 lift lobby: use a normal lift, not the Fire Lift', ms: 'Lobi lif T5: naik lif biasa, elak Lif Bomba' } }
+          { n: 10, img: 'assets/guide/kj-l5-10-walk-bay.jpg', t: { en: 'From your bay, walk to the FRONT of the car', ms: 'Dari lot anda, jalan ke DEPAN kereta' } },
+          { n: 11, img: 'assets/guide/kj-l5-11-walk-straight.jpg', t: { en: 'Go STRAIGHT across the aisle', ms: 'Terus LURUS menyeberang lorong' } },
+          { n: 12, img: 'assets/guide/kj-l5-12-walk-firedoor.jpg', t: { en: 'Door with the red BOMBA label = WRONG, do not enter', ms: 'Pintu label merah BOMBA = SALAH, jangan masuk' } },
+          { n: 13, img: 'assets/guide/kj-l5-13-walk-wall.jpg', t: { en: 'Walk along the wall, past the cars', ms: 'Jalan di tepi dinding, melepasi kereta' } },
+          { n: 14, img: 'assets/guide/kj-l5-14-walk-end.jpg', t: { en: 'The door is at the end of the wall (left)', ms: 'Pintu di hujung dinding (kiri)' } },
+          { n: 15, img: 'assets/guide/kj-l5-15-door.jpg', t: { en: 'CORRECT door at the end: yellow lines in front', ms: 'Pintu BETUL di hujung: garisan kuning di depan' } },
+          { n: 16, img: 'assets/guide/kj-l5-16-door-ok.jpg', t: { en: 'No red label, reader on the LEFT = correct door', ms: 'Tiada label merah, reader di KIRI = pintu BETUL' } },
+          { n: 17, img: 'assets/guide/kj-l5-17-reader.jpg', t: { en: 'Tap card on the reader → beep → push the door', ms: 'Tap kad pada reader → bunyi beep → tolak pintu' } },
+          { n: 18, img: 'assets/guide/kj-l5-18-lobby.jpg', t: { en: 'L5 lift lobby: use a normal lift, not the Fire Lift', ms: 'Lobi lif T5: naik lif biasa, elak Lif Bomba' } }
         ] },
       { ig: 'assets/guide/kj-ig-lift.jpg', t: { en: 'Lift to Level 8', ms: 'Lif ke Tingkat 8' }, d: { en: 'Use a normal lift, not the Fire Lift (LIF BOMBA, used for rubbish and moving). Inside the lift, tap the card at the slot below the buttons, then press 8. Going back to your car: tap the card in the lift and press 5. Extra car in Visitor parking? Going down to Level 1 needs no tap. To leave any lift lobby for the car park (L1 or L5), press the white DOOR EXIT button to unlock the door, then pull. The card is only needed to get in.', ms: 'Naik lif biasa, elak LIF BOMBA (untuk sampah dan pindah rumah). Dalam lif, tap kad di slot bawah butang dahulu, kemudian tekan 8. Balik ke kereta: tap kad dalam lif dan tekan 5. Kereta tambahan di parking Visitor? Turun ke Tingkat 1 tidak perlu tap. Untuk keluar dari lobi lif ke parking (T1 atau T5), tekan butang putih DOOR EXIT untuk buka kunci pintu, kemudian tarik. Kad hanya perlu untuk masuk.' },
         route: [
-          { n: 13, img: 'assets/guide/kj-l5-13-lift-tap.jpg', t: { en: 'In the lift: tap the card at the slot below the buttons', ms: 'Dalam lif: tap kad di slot bawah butang' } },
-          { n: 14, img: 'assets/guide/kj-l5-14-lift-8.jpg', t: { en: 'Then press 8 — it lights up orange', ms: 'Kemudian tekan 8 → lampu oren menyala' } },
+          { n: 19, img: 'assets/guide/kj-l5-19-lift-tap.jpg', t: { en: 'In the lift: tap the card at the slot below the buttons', ms: 'Dalam lif: tap kad di slot bawah butang' } },
+          { n: 20, img: 'assets/guide/kj-l5-20-lift-8.jpg', t: { en: 'Then press 8 — it lights up orange', ms: 'Kemudian tekan 8 → lampu oren menyala' } },
           { n: 'K', img: 'assets/guide/kj-exit-button.jpg', t: { en: 'Out to the car park (L1/L5): white DOOR EXIT → PULL. Not the blue button.', ms: 'Keluar ke parking (T1/T5): butang putih DOOR EXIT → TARIK. Bukan butang biru.' } }
         ] },
       { ig: 'assets/guide/kj-ig-smartlock.jpg', t: { en: 'Level 8 → smart door', ms: 'Tingkat 8 → pintu pintar' }, d: { en: 'On Level 8, step out of the lift and go straight. At the end turn RIGHT and keep going straight, past the Refuse Room door on your right, until you find your unit number. At the smart lock, tap the CARD icon (just above the bell) → the digits light up → enter your door PIN, then #.', ms: 'Di Tingkat 8, keluar lif dan terus lurus. Di hujung belok KANAN dan terus lurus melepasi pintu Refuse Room di kanan, sehingga jumpa nombor unit anda. Pada kunci pintar, tekan ikon KAD (di atas loceng) → nombor menyala → masukkan PIN pintu, kemudian #.' },
@@ -343,7 +349,7 @@ SH.PROPS = {
       car: [
         { dir: 'out', ig: 'assets/guide/kj-ig-lift.jpg', t: { en: 'Down to your car (Level 5)', ms: 'Turun ke kereta (Tingkat 5)' }, d: { en: 'Normal lift (not the Fire Lift): tap the card at the slot below the buttons and press 5. To leave the lift lobby, press the white DOOR EXIT button, then PULL the door.', ms: 'Lif biasa (bukan Lif Bomba): tap kad di slot bawah butang dan tekan 5. Untuk keluar dari lobi lif, tekan butang putih DOOR EXIT, kemudian TARIK pintu.' },
           route: [
-            { n: 'L1', img: 'assets/guide/kj-l5-13-lift-tap.jpg', t: { en: 'In the lift: tap card, press 5', ms: 'Dalam lif: tap kad, tekan 5' } },
+            { n: 'L1', img: 'assets/guide/kj-l5-19-lift-tap.jpg', t: { en: 'In the lift: tap card, press 5', ms: 'Dalam lif: tap kad, tekan 5' } },
             { n: 'L2', img: 'assets/guide/kj-exit-button.jpg', t: { en: 'White DOOR EXIT → PULL (not the blue button)', ms: 'Butang putih DOOR EXIT → TARIK (bukan biru)' } }
           ] },
         { dir: 'out', t: { en: 'Drive down to the ground', ms: 'Pandu turun ke bawah' }, d: { en: 'Leave YOUR BAY, turn LEFT and follow the EXIT signs: RIGHT, RIGHT again, then LEFT at ← EXIT. Take the narrow L4 ramp down slowly. At the bottom follow the arrow out to the open-air car park.', ms: 'Keluar LOT ANDA, belok KIRI dan ikut papan EXIT: KANAN, KANAN lagi, kemudian KIRI di ← EXIT. Turun ramp T4 yang sempit perlahan-lahan. Di bawah, ikut anak panah keluar ke parking terbuka.' },
@@ -373,13 +379,15 @@ SH.PROPS = {
             { n: 'C7', img: 'assets/guide/kj-rt-7-l3.jpg', t: { en: 'RESIDENT PARKING: up the ramp', ms: 'RESIDENT PARKING: naik ramp' } },
             { n: 'C8', img: 'assets/guide/kj-rt-8-up.jpg', t: { en: 'Up until L5', ms: 'Naik sampai T5' } }
           ] },
-        { dir: 'in', t: { en: 'Park → lift lobby → Level 8', ms: 'Parking → lobi lif → Tingkat 8' }, d: { en: 'Park in YOUR BAY. Cross to the grey door with the card reader on its LEFT (not the fire door), tap and push. In the lift tap the card, then press 8.', ms: 'Parking di LOT ANDA. Lintas ke pintu kelabu yang ada reader di KIRI (bukan pintu kebakaran), tap dan tolak. Dalam lif tap kad, kemudian tekan 8.' },
+        { dir: 'in', t: { en: 'Park → lift lobby → Level 8', ms: 'Parking → lobi lif → Tingkat 8' }, d: { en: 'Park in YOUR BAY. Walk STRAIGHT across the aisle, pass the door with the red BOMBA label, and follow the wall to its end: the grey door with the card reader on its LEFT. Tap and push. In the lift tap the card, then press 8.', ms: 'Parking di LOT ANDA. Jalan LURUS menyeberang lorong, lepasi pintu berlabel merah BOMBA, dan ikut dinding sampai hujung: pintu kelabu dengan reader di KIRI. Tap dan tolak. Dalam lif tap kad, kemudian tekan 8.' },
           route: [
             { n: 'P1', img: 'assets/guide/kj-l5-9-bay-close.jpg', t: { en: 'Park in YOUR BAY', ms: 'Parking di LOT ANDA' } },
-            { n: 'P2', img: 'assets/guide/kj-l5-10-door.jpg', t: { en: 'Grey door, reader on its left', ms: 'Pintu kelabu, reader di kiri' } },
-            { n: 'P3', img: 'assets/guide/kj-l5-11-reader.jpg', t: { en: 'Tap → beep → push', ms: 'Tap → beep → tolak' } },
-            { n: 'P4', img: 'assets/guide/kj-l5-13-lift-tap.jpg', t: { en: 'In the lift: tap card', ms: 'Dalam lif: tap kad' } },
-            { n: 'P5', img: 'assets/guide/kj-l5-14-lift-8.jpg', t: { en: 'Press 8', ms: 'Tekan 8' } }
+            { n: 'P2', img: 'assets/guide/kj-l5-11-walk-straight.jpg', t: { en: 'Straight across the aisle', ms: 'Terus lurus menyeberang lorong' } },
+            { n: 'P3', img: 'assets/guide/kj-l5-12-walk-firedoor.jpg', t: { en: 'Red BOMBA label = wrong door, keep going', ms: 'Label merah BOMBA = salah, teruskan' } },
+            { n: 'P4', img: 'assets/guide/kj-l5-16-door-ok.jpg', t: { en: 'End of the wall: grey door, reader on its left', ms: 'Hujung dinding: pintu kelabu, reader di kiri' } },
+            { n: 'P5', img: 'assets/guide/kj-l5-17-reader.jpg', t: { en: 'Tap → beep → push', ms: 'Tap → beep → tolak' } },
+            { n: 'P6', img: 'assets/guide/kj-l5-19-lift-tap.jpg', t: { en: 'In the lift: tap card', ms: 'Dalam lif: tap kad' } },
+            { n: 'P7', img: 'assets/guide/kj-l5-20-lift-8.jpg', t: { en: 'Press 8', ms: 'Tekan 8' } }
           ] }
       ],
       walk: [
@@ -398,7 +406,7 @@ SH.PROPS = {
             { n: 'W5', img: 'assets/guide/kj-gh-1-sign.jpg', t: { en: 'Residensi Rimbun entrance', ms: 'Pintu masuk Residensi Rimbun' } },
             { n: 'W6', img: 'assets/guide/kj-l1-1-door.jpg', t: { en: 'L1 lift-lobby door (green bin beside it)', ms: 'Pintu lobi lif T1 (tong hijau di sebelah)' } },
             { n: 'W7', img: 'assets/guide/kj-l1-2-reader.jpg', t: { en: 'Tap the card LEFT of the door → push', ms: 'Tap kad di KIRI pintu → tolak' } },
-            { n: 'W8', img: 'assets/guide/kj-l5-14-lift-8.jpg', t: { en: 'Lift: tap card, press 8', ms: 'Lif: tap kad, tekan 8' } }
+            { n: 'W8', img: 'assets/guide/kj-l5-20-lift-8.jpg', t: { en: 'Lift: tap card, press 8', ms: 'Lif: tap kad, tekan 8' } }
           ] }
       ],
       note: { en: 'Always carry the access card when you go out — without it you cannot get back into the lift lobby, the lift or the Resident lane. Lost card? WhatsApp the host right away.', ms: 'Sentiasa bawa kad akses bila keluar — tanpa kad anda tidak boleh masuk lobi lif, lif atau lorong Resident. Kad hilang? WhatsApp host segera.' },
