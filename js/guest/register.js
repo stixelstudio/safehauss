@@ -2,6 +2,16 @@
 (function () {
   const { icon, t, L, esc, $, $$ } = SH;
   const PLATE = /^[A-Z]{1,4}\s?\d{1,4}\s?[A-Z]{0,2}$/;
+  /* field tags: what must be filled and what can be skipped */
+  const RQ = () => `<span class="ftag rq">${L('Required', 'Wajib')}</span>`;
+  const OP = () => `<span class="ftag op">${L('Optional', 'Pilihan')}</span>`;
+  const guide = (B, kj) => `<div class="notice info fguide">${icon('info')}<div class="small"><b>${L('About 2 minutes · how to fill this in', 'Lebih kurang 2 minit · cara mengisi')}</b>
+      <ul>
+        <li>${RQ()} ${L('must be filled before you can continue.', 'mesti diisi sebelum boleh teruskan.')}</li>
+        <li>${OP()} ${L('can be left empty.', 'boleh dibiarkan kosong.')}</li>
+        ${kj ? `<li>${icon('car', 'sm')}${L('Coming by car? Have your plate number ready: security at the guardhouse checks it.', 'Datang dengan kereta? Sediakan nombor plat: pengawal di pondok guard akan semak.')}</li>` : ''}
+        <li>${icon('lock', 'sm')}${L('Your details are used for this booking only.', 'Maklumat anda digunakan untuk tempahan ini sahaja.')}</li>
+      </ul></div></div>`;
 
   const draft = () => {
     const B = GV.B;
@@ -22,29 +32,29 @@
     const veh = (v, i) => `<div class="card flat tight sand" data-veh="${i}" style="margin-top:10px">
       <b class="small">${icon('car', 'sm')} ${L('Car', 'Kereta')} ${i + 1}</b>
       <div class="grid g2 collapse" style="margin-top:10px">
-        <div class="field" data-f="driver${i}"><label for="vd${i}">${L('Driver name', 'Nama pemandu')}</label><input class="input" id="vd${i}" data-k="driver" value="${esc(v.driver || '')}" autocomplete="name"><span class="err">${L('Required', 'Diperlukan')}</span></div>
-        <div class="field" data-f="plate${i}"><label for="vp${i}">${L('Plate number', 'Nombor plat')}</label><input class="input" id="vp${i}" data-k="plate" value="${esc(v.plate || '')}" placeholder="VDM 1234" autocapitalize="characters" style="text-transform:uppercase;font-weight:700;letter-spacing:.06em"><span class="err">${L('Format e.g. VDM 1234 or SAB 7788 A', 'Format cth. VDM 1234 atau SAB 7788 A')}</span></div>
+        <div class="field" data-f="driver${i}"><label for="vd${i}">${L('Driver name', 'Nama pemandu')} ${RQ()}</label><input class="input" id="vd${i}" data-k="driver" value="${esc(v.driver || '')}" autocomplete="name"><span class="err">${L('Required', 'Diperlukan')}</span></div>
+        <div class="field" data-f="plate${i}"><label for="vp${i}">${L('Plate number', 'Nombor plat')} ${RQ()}</label><input class="input" id="vp${i}" data-k="plate" value="${esc(v.plate || '')}" placeholder="VDM 1234" autocapitalize="characters" style="text-transform:uppercase;font-weight:700;letter-spacing:.06em"><span class="err">${L('Format e.g. VDM 1234 or SAB 7788 A', 'Format cth. VDM 1234 atau SAB 7788 A')}</span></div>
       </div>
-      <div class="field" style="margin-top:10px" data-f="model${i}"><label for="vm${i}">${L('Car model', 'Model kereta')}</label><input class="input" id="vm${i}" data-k="model" list="carModels" value="${esc(v.model || '')}" placeholder="Perodua Myvi"><span class="err">${L('Required', 'Diperlukan')}</span></div>
-      <div class="field" style="margin-top:10px" data-f="color${i}"><label for="vc${i}">${L('Colour', 'Warna')}</label><input class="input" id="vc${i}" data-k="color" value="${esc(v.color ? SH.colorName(v.color) : '')}" placeholder="${L('e.g. White, Silver, Dark blue', 'cth. Putih, Perak, Biru gelap')}" autocomplete="off"><span class="err">${L('Please type the colour', 'Sila tulis warna kereta')}</span></div>
+      <div class="field" style="margin-top:10px" data-f="model${i}"><label for="vm${i}">${L('Car model', 'Model kereta')} ${RQ()}</label><input class="input" id="vm${i}" data-k="model" list="carModels" value="${esc(v.model || '')}" placeholder="Perodua Myvi"><span class="err">${L('Required', 'Diperlukan')}</span></div>
+      <div class="field" style="margin-top:10px" data-f="color${i}"><label for="vc${i}">${L('Colour', 'Warna')} ${RQ()}</label><input class="input" id="vc${i}" data-k="color" value="${esc(v.color ? SH.colorName(v.color) : '')}" placeholder="${L('e.g. White, Silver, Dark blue', 'cth. Putih, Perak, Biru gelap')}" autocomplete="off"><span class="err">${L('Please type the colour', 'Sila tulis warna kereta')}</span></div>
     </div>`;
-    return `
-      <div class="field"><label for="r_pref">${L('What should we call you?', 'Nama panggilan anda?')}</label><input class="input" id="r_pref" value="${esc(d.pref)}" autocomplete="given-name"></div>
-      <div class="field" data-f="eta" style="margin-top:16px"><span class="label">${L('Estimated arrival time', 'Anggaran waktu tiba')} · ${SH.fmtDate(B.checkIn)}</span><span class="hint">${L('Check-in is from 3:00 PM. Tap one.', 'Check-in dari 3:00 petang. Tekan satu.')}</span>
+    return `${guide(B, kj)}
+      <div class="field" style="margin-top:14px"><label for="r_pref">${L('What should we call you?', 'Nama panggilan anda?')} ${OP()}</label><input class="input" id="r_pref" value="${esc(d.pref)}" autocomplete="given-name"></div>
+      <div class="field" data-f="eta" style="margin-top:16px"><span class="label">${L('Estimated arrival time', 'Anggaran waktu tiba')} · ${SH.fmtDate(B.checkIn)} ${RQ()}</span><span class="hint">${L('Check-in is from 3:00 PM. Tap one.', 'Check-in dari 3:00 petang. Tekan satu.')}</span>
         ${SH.chips('eta', SH.slots('15:00', '23:00', 60).map((v) => ({ v, label: SH.fmtTime(v) })).concat([{ v: 'unsure', label: L('Not sure yet', 'Belum pasti') }]), d.eta)}<span class="err">${L('Please choose a time', 'Sila pilih waktu')}</span>
         <span class="hint">${L('Need earlier than 3 PM? Request it in Help.', 'Perlu lebih awal dari 3 ptg? Minta di Bantuan.')}</span></div>
       ${!kj ? `${GV.parkNotice({ style: 'margin-top:16px' })}` : `
-      <div class="field" data-f="tr" style="margin-top:16px"><span class="label">${L('How are you coming?', 'Datang dengan apa?')}</span>
+      <div class="field" data-f="tr" style="margin-top:16px"><span class="label">${L('How are you coming?', 'Datang dengan apa?')} ${RQ()}</span>
         ${SH.chips('tr', [{ v: 'car', ic: 'car', label: L('Own car', 'Kereta sendiri') }, { v: 'ehailing', ic: 'taxi', label: L('Grab / taxi', 'Grab / teksi') }], d.transport)}<span class="err">${L('Please choose one', 'Sila pilih satu')}</span></div>
       ${d.transport === 'car' ? `
-        <div class="field" style="margin-top:16px"><span class="label">${L('How many cars?', 'Berapa buah kereta?')}</span>${SH.chips('cc', [1, 2, 3].map((n) => ({ v: n, label: String(n) })), d.carCount)}</div>
+        <div class="field" style="margin-top:16px"><span class="label">${L('How many cars?', 'Berapa buah kereta?')} ${RQ()}</span>${SH.chips('cc', [1, 2, 3].map((n) => ({ v: n, label: String(n) })), d.carCount)}</div>
         ${kj ? `${d.carCount > 1 ? `<div class="notice warn" style="margin-top:10px">${icon('alert')}<div class="small"><b>${L('Only 1 resident bay included', 'Hanya 1 petak resident disediakan')}</b>${L('Tell your host at least 3 days before arrival. Your host registers overnight Visitor parking for the extra car.', 'Maklumkan host sekurang-kurangnya 3 hari sebelum tiba. Host akan daftarkan parking Visitor overnight untuk kereta tambahan.')}</div></div>` : ''}
           <p class="small muted" style="margin-top:10px">${icon('info', 'sm')} ${L('Needed for the management Visitor QR at the guardhouse.', 'Diperlukan untuk Visitor QR pengurusan di pondok guard.')}</p>
           ${d.vehicles.slice(0, d.carCount).map(veh).join('')}
           <datalist id="carModels">${SH.CAR_MODELS.map((m) => `<option value="${m}">`).join('')}</datalist>`
           : `${GV.parkNotice({ style: 'margin-top:10px' })}`}` : ''}
       ${d.transport === 'ehailing' ? `<div class="notice info" style="margin-top:10px">${icon('taxi')}<div class="small"><b>${L('Drop-off point', 'Lokasi turun')}</b>${t(GV.P().dropoff)}</div></div>` : ''}`}
-      <div class="field" style="margin-top:16px"><label for="r_note">${L('Anything we should know? (optional)', 'Ada apa-apa perlu kami tahu? (pilihan)')}</label><textarea class="input" id="r_note" rows="2" placeholder="${L('e.g. travelling with a baby', 'cth. bawa bayi')}">${esc(d.note)}</textarea></div>
+      <div class="field" style="margin-top:16px"><label for="r_note">${L('Anything we should know?', 'Ada apa-apa perlu kami tahu?')} ${OP()}</label><textarea class="input" id="r_note" rows="2" placeholder="${L('e.g. travelling with a baby', 'cth. bawa bayi')}">${esc(d.note)}</textarea></div>
       <div class="row flow-act"><button class="btn primary lg block" id="r0next">${L('Save & continue', 'Simpan & teruskan')}${icon('right', 'sm')}</button></div>`;
   }
 
@@ -55,7 +65,9 @@
       <div class="rulegrid" style="margin-top:12px">${P.rules.map((r) => `<div>${icon(r.ic, 'sm')}<span>${t(r)}</span></div>`).join('')}</div>
       ${B.prop === 'kk' ? `<div class="notice info" style="margin-top:12px">${icon('door')}<div class="small">${t(P.dualKey)}</div></div>` : ''}
       ${P.care ? `<div class="notice warn" style="margin-top:12px">${icon('wallet')}<div class="small"><b>${L('Please keep the home tidy', 'Sila jaga kekemasan rumah')}</b>${t(P.care.deposit)} ${L('Photo examples are in House → Caring for the home.', 'Contoh bergambar ada di Rumah → Jaga rumah.')}</div></div>` : ''}
-      <label class="check ${B.reg.rules ? 'on' : ''}" id="ackLbl" style="margin-top:14px"><input type="checkbox" id="ack" ${B.reg.rules ? 'checked' : ''}><span class="small"><b>${L('I have read and agree to the house rules', 'Saya telah baca dan setuju dengan peraturan rumah')}</b>${GV.consentNote()}<br><span class="muted" id="ackAt">${B.reg.rulesAt ? L('Acknowledged ', 'Diakui ') + SH.fmtStamp(B.reg.rulesAt) : ''}</span></span></label>
+      <p class="small" style="margin-top:14px">${RQ()} ${L('Tick the box below to finish registration.', 'Tanda kotak di bawah untuk lengkapkan pendaftaran.')}</p>
+      <label class="check ${B.reg.rules ? 'on' : ''}" id="ackLbl" style="margin-top:8px"><input type="checkbox" id="ack" ${B.reg.rules ? 'checked' : ''}><span class="small"><b>${L('I have read and agree to the house rules', 'Saya telah baca dan setuju dengan peraturan rumah')}</b>${GV.consentNote()}<br><span class="muted" id="ackAt">${B.reg.rulesAt ? L('Acknowledged ', 'Diakui ') + SH.fmtStamp(B.reg.rulesAt) : ''}</span></span></label>
+      <div id="regErr"></div>
       <div class="row flow-act"><button class="btn ghost" id="r1back">${icon('left', 'sm')}${L('Back', 'Kembali')}</button><button class="btn primary lg" style="flex:1" id="r1next">${L('Agree & continue', 'Setuju & teruskan')}${icon('right', 'sm')}</button></div>`;
   }
 
@@ -98,8 +110,28 @@
       };
       $('#ack').onchange = (e) => { $('#ackLbl').classList.toggle('on', e.target.checked); $('#ackLbl').style.borderColor = ''; $('#ackAt').textContent = e.target.checked ? L('Acknowledged ', 'Diakui ') + SH.fmtNow() : ''; };
       $('#r1back').onclick = () => { GV.regStep = 0; GV.render(); };
-      $('#r1next').onclick = () => {
+      $('#r1next').onclick = async () => {
         if (!$('#ack').checked) { $('#ackLbl').style.borderColor = 'var(--bad-fg)'; $('#ack').focus(); SH.toast(L('Please tick to agree', 'Sila tanda untuk setuju'), 'bad'); return; }
+        const btn = $('#r1next');
+        if (btn.disabled) return; // no double send
+        if (GV.live) {
+          /* live: move on ONLY when the server has saved it (an unsaved form must never look complete) */
+          const keep = { reg: JSON.parse(JSON.stringify(B.reg)), pref: B.guest.pref };
+          btn.disabled = true; btn.innerHTML = `<span class="spin"></span>${L('Saving…', 'Menyimpan…')}`;
+          const ok = await GV.sync('register', { quiet: true });
+          if (!ok) {
+            Object.assign(GV.B.reg, keep.reg); GV.B.guest.pref = keep.pref; // keep what the guest typed
+            GV.regStep = 1; GV.render(false);
+            const e = GV.lastErr, box = $('#regErr');
+            if (box) box.innerHTML = `<div class="notice bad" style="margin-top:12px">${icon('alert')}<div class="small"><b>${L('Not saved yet', 'Belum disimpan')}</b>${esc(GV.errText(e))}<div class="row wrapf" style="gap:8px;margin-top:8px"><button type="button" class="btn sm primary" id="regRetry">${L('Try again', 'Cuba lagi')}</button><a class="btn sm" style="background:#25D366;color:#fff" href="${GV.wa(L('My registration could not be saved.', 'Pendaftaran saya tidak dapat disimpan.'))}" target="_blank" rel="noopener">${SH.waIcon('sm')}WhatsApp host</a></div></div></div>`;
+            const ack = $('#ack'); if (ack) { ack.checked = true; $('#ackLbl').classList.add('on'); }
+            const rt = $('#regRetry'); if (rt) rt.onclick = () => $('#r1next').click();
+            if (box) box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+          }
+          GV.regStep = 2; GV.render(); if (!GV.B.deposit.required) SH.confetti();
+          return;
+        }
         if (!B.reg.rules) { B.reg.rulesAt = new Date(SH.nowMs()).toISOString(); SH.log(B, 'House rules acknowledged — registration complete', 'Peraturan diakui — pendaftaran lengkap'); }
         B.reg.rules = true; GV.save(); GV.sync('register'); GV.regStep = 2; GV.render(); if (!B.deposit.required) SH.confetti();
       };

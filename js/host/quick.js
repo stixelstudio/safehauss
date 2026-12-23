@@ -21,7 +21,7 @@
   };
 
   function payment(preId) {
-    const list = live().filter((b) => b.stay !== 'checked_out' && b.channel === 'direct').sort((a, b) => a.checkIn.localeCompare(b.checkIn));
+    const list = live().filter((b) => b.stay !== 'checked_out' && (b.channel === 'direct' || b.deposit.required)).sort((a, b) => a.checkIn.localeCompare(b.checkIn));
     const s = SH.sheet(L('Record payment', 'Rekod bayaran'), `<div class="stack">
       <div class="field"><span class="label">${L('Booking', 'Tempahan')}</span>${SH.chips('qpB', list.map((b) => ({ v: b.id, label: esc(b.guest.pref), sub: `${b.id.replace('SH-', '')} · ${SH.fmtDate(b.checkIn, { wd: false })}` })), preId || null)}</div>
       <div class="field"><span class="label">${L('Type', 'Jenis')}</span>${SH.chips('qpT', [{ v: 'rent', label: L('Rent', 'Sewa') }, { v: 'deposit', label: L('Deposit', 'Deposit') }, { v: 'other', label: L('Other', 'Lain-lain') }], 'rent')}</div>

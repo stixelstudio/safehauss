@@ -127,7 +127,7 @@
         <dt>${L('Nights', 'Malam')}</dt><dd>${n}</dd>
         <dt>${L('Guests', 'Tetamu')}</dt><dd>${B.adults} ${L('adults', 'dewasa')}${B.children ? ` · ${B.children} ${L('children', 'kanak-kanak')}` : ''} (${L('max', 'maks')} ${GV.U().max})</dd>
         <dt>${L('Booked via', 'Ditempah melalui')}</dt><dd>${t(SH.CHANNELS[B.channel])}</dd>
-        ${B.channel === 'direct' ? `<dt>${L('Stay total', 'Jumlah penginapan')}</dt><dd>${SH.rm(SH.total(B))}</dd>` : `<dt>${L('Price & payment', 'Harga & bayaran')}</dt><dd>${L(`As shown in your ${t(SH.CHANNELS[B.channel])} app`, `Seperti dalam app ${t(SH.CHANNELS[B.channel])} anda`)}</dd>`}
+        ${B.channel === 'direct' ? `<dt>${L('Stay total', 'Jumlah penginapan')}</dt><dd>${SH.rm(SH.total(B))}</dd>` : `<dt>${L('Price & payment', 'Harga & bayaran')}</dt><dd>${L(`As shown in your ${t(SH.CHANNELS[B.channel])} app`, `Seperti dalam app ${t(SH.CHANNELS[B.channel])} anda`)}</dd>${B.deposit.required ? `<dt>${L('Security deposit', 'Deposit keselamatan')}</dt><dd>${SH.rm(B.deposit.amount)} · ${L('refundable, pay by QR here', 'dipulangkan, bayar melalui QR di sini')}</dd>` : ''}`}
         <dt>${L('Security deposit', 'Deposit keselamatan')}</dt><dd>${B.deposit.required ? `${SH.rm(B.deposit.amount)} · ${t(SH.PAY_STATES[B.deposit.state])}` : L('Not required', 'Tidak diperlukan')}</dd>
       </dl>
       <div class="notice neutral" style="margin-top:14px">${icon('shield')}<div class="small">${L('This is your personal link. Please don’t share it — it will show private check-in details once approved.', 'Ini pautan peribadi anda. Jangan kongsi — ia akan memaparkan maklumat check-in peribadi selepas diluluskan.')}</div></div>

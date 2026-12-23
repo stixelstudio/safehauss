@@ -5,7 +5,7 @@
    ========================================================= */
 (function () {
   const SH = window.SH;
-  const LS_STATE = 'sh7_state_v3', LS_LANG = 'sh7_lang', LS_CLOCK = 'sh7_clock';
+  const LS_STATE = 'sh7_state_v4', LS_LANG = 'sh7_lang', LS_CLOCK = 'sh7_clock';
 
   /* ---------------- language ---------------- */
   SH.lang = localStorage.getItem(LS_LANG) || 'ms';
@@ -67,7 +67,7 @@
         access: 'approved', stay: 'ready', payments: [{ type: 'rent', amt: 660, ref: 'DEMO-TRX-1003', verified: true, date: D(-9), method: 'DuitNow' }, { type: 'deposit', amt: 100, ref: 'DEMO-TRX-1004', verified: true, date: D(-2), method: 'DuitNow' }],
         timeline: [tl(-9, 'Booking confirmed', 'Tempahan disahkan'), tl(-2, 'Registration complete', 'Pendaftaran lengkap'), tl(-2, 'Deposit verified by host', 'Deposit disahkan host'), tl(-1, 'Access approved (releases 3 PM)', 'Akses diluluskan (dibuka 3 PTG)')] }),
       base({ id: 'SH-KK-004', token: 'demo-alex-9d1r', prop: 'kk', unit: 'room1', guest: { full: 'Alex Lee', pref: 'Alex', phone: '+60 12-000 0004 (demo)' }, adults: 2, children: 0, checkIn: D(4), checkOut: D(6), channel: 'airbnb', ref: 'HM-DEMO-AB12', rent: 260, fees: { cleaning: 0, ota: 39, late: 0 },
-        deposit: { required: false, amount: 0, state: 'na' }, reg: { arrival: true, rules: true, rulesAt: at(-1), transport: 'ehailing', eta: '20:00', vehicles: [] },
+        deposit: { required: true, amount: 100, state: 'awaiting' }, reg: { arrival: true, rules: true, rulesAt: at(-1), transport: 'ehailing', eta: '20:00', vehicles: [] },
         timeline: [tl(-3, 'Airbnb reservation imported (simulated)', 'Tempahan Airbnb diimport (simulasi)')] }),
       base({ id: 'SH-KK-005', token: 'demo-farah-5x2c', prop: 'kk', unit: 'room2', guest: { full: 'Farah Izzati', pref: 'Farah', phone: '+60 12-000 0005 (demo)' }, adults: 3, children: 1, checkIn: D(-2), checkOut: D(0), channel: 'direct', ref: 'WA-DIRECT', rent: 470,
         deposit: { required: true, amount: 100, state: 'refund_pending' }, reg: { arrival: true, rules: true, rulesAt: at(-5), transport: 'car', eta: '15:00', vehicles: [{ driver: 'Farah', plate: 'SA 1122 B', model: 'Perodua Myvi', color: 'blue' }] },

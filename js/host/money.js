@@ -53,9 +53,12 @@
     save(); SH.toast(L(`${d.no} voided`, `${d.no} dibatalkan`), 'ok'); render();
   }
   function share(d, b) {
+    const docName = T(D_.def(d.k)), tail = H.isLive ? '' : '\n' + guestLink(b);
     const msg = SH.lang === 'en'
-      ? `Hi ${b.guest.pref}, your ${T(D_.def(d.k)).toLowerCase()} ${d.no} for booking ${b.id} is ready. Open your SafeHauss guest link → Home → My documents to view or save it as PDF.${H.isLive ? '' : '\n' + guestLink(b)}`
-      : `Salam ${b.guest.pref}, ${T(D_.def(d.k)).toLowerCase()} ${d.no} untuk tempahan ${b.id} sudah sedia. Buka pautan tetamu SafeHauss anda → Utama → Dokumen saya untuk lihat atau simpan sebagai PDF.${H.isLive ? '' : '\n' + guestLink(b)}`;
+      ? [`📄 *Hi ${b.guest.pref}! Your document is ready* 🤎`, '', `🧾 ${docName}: *${d.no}*`, `🔖 Booking: ${b.id}`, `🗓️ ${SH.fmtDate(b.checkIn)} → ${SH.fmtDate(b.checkOut)}`, '',
+        '👉 *How to view:*', '1️⃣ Open your SafeHauss guest link', '2️⃣ Home → *My documents*', '3️⃣ Tap the document → *Save as PDF*', '', '💬 Questions? Just reply here.', '— *SafeHauss*'].join('\n') + tail
+      : [`📄 *Salam ${b.guest.pref}! Dokumen anda sudah sedia* 🤎`, '', `🧾 ${docName}: *${d.no}*`, `🔖 Tempahan: ${b.id}`, `🗓️ ${SH.fmtDate(b.checkIn)} → ${SH.fmtDate(b.checkOut)}`, '',
+        '👉 *Cara lihat:*', '1️⃣ Buka pautan tetamu SafeHauss anda', '2️⃣ Utama → *Dokumen saya*', '3️⃣ Tekan dokumen → *Simpan sebagai PDF*', '', '💬 Ada soalan? Balas sahaja mesej ini.', '— *SafeHauss*'].join('\n') + tail;
     window.open(SH.wa(waNum(b.guest.phone), msg), '_blank', 'noopener');
     if (H.isLive) return H.run('doc.share', { no: d.no }, L('Shared with the guest', 'Dikongsi dengan tetamu'));
     d.sharedAt = nowIso(); SH.log(b, `Document ${d.no} shared with guest`, `Dokumen ${d.no} dikongsi dengan tetamu`); save(); SH.toast(L('Shared — the guest can now see it in their link', 'Dikongsi — tetamu kini boleh lihat dalam pautan mereka'), 'ok'); render();

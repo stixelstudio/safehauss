@@ -29,7 +29,7 @@
   H.quote = (n) => {
     const p = priceOf(n), st = SH.state.settings;
     const platform = p.ota && Number(n.platform) > 0 ? Number(n.platform) : null, over = Number(n.custom) > 0 ? Number(n.custom) : null;
-    const dep = n.channel === 'direct' && st.channelDeposit.direct ? Number(st.deposits[n.prop]) || 0 : 0;
+    const dep = st.channelDeposit[n.channel] ? Number(st.deposits[n.prop]) || 0 : 0;
     let base, mode;
     if (over != null) { base = over; mode = 'override'; } else if (platform != null) { base = platform; mode = 'platform'; } else { base = p.calc; mode = p.ota ? 'estimate' : 'auto'; }
     const disc = Math.max(0, Number(n.discount) || 0), accom = base == null ? null : Math.max(0, base - disc);
@@ -116,7 +116,7 @@
 
   H.stickySum = (p, n) => `<div class="card tint sand" style="padding:14px 16px;box-shadow:var(--sh-2)"><div class="row spread wrapf" style="gap:10px"><div class="small"><b>${p.nights || 0} ${L('night(s)', 'malam')}</b> · ${SH.unitLabel({ prop: n.prop, unit: n.unit })}<div class="tiny muted">${p.wdN ? `${p.wdN} ${L('weekday', 'hari biasa')}` : ''}${p.wdN && p.weN ? ' + ' : ''}${p.weN ? `${p.weN} ${L('weekend', 'hujung minggu')}` : ''}${p.accom != null ? ` · ${L('Stay', 'Penginapan')} ${SH.rm(p.accom)}` : ''}${p.dep ? ` + ${L('deposit', 'deposit')} ${SH.rm(p.dep)}` : ''}${p.mode === 'override' ? ' · ' + L('manual', 'manual') : p.mode === 'estimate' ? ' · ' + L('estimate', 'anggaran') : ''}</div></div><div class="amount" style="font-size:22px">${p.ota ? L('Via platform', 'Melalui platform') : p.payable == null ? '—' : SH.rm(p.payable)}</div></div></div>`;
   H.views.new = () => {
-    const n = S.nb, u = SH.PROPS[n.prop].units[n.unit], err = nbErrors(n, n.step), dep = n.channel === 'direct' && SH.state.settings.channelDeposit.direct ? SH.state.settings.deposits[n.prop] : 0;
+    const n = S.nb, u = SH.PROPS[n.prop].units[n.unit], err = nbErrors(n, n.step), dep = SH.state.settings.channelDeposit[n.channel] ? SH.state.settings.deposits[n.prop] : 0;
     const p = H.quote(n);
     const labels = [L('Home', 'Rumah'), L('Dates', 'Tarikh'), L('Guest', 'Tetamu'), L('Review', 'Semak')];
     if (n.created) {
@@ -186,7 +186,7 @@
     const id = pre + String(num).padStart(3, '0');
     const token = 'demo-' + (n.pref.toLowerCase().replace(/[^a-z]/g, '').slice(0, 8) || 'guest') + '-' + Math.random().toString(36).slice(2, 6);
     const q = H.quote(n), rent = q.base;
-    const dep = n.channel === 'direct' && SH.state.settings.channelDeposit.direct ? SH.state.settings.deposits[n.prop] : 0;
+    const dep = SH.state.settings.channelDeposit[n.channel] ? SH.state.settings.deposits[n.prop] : 0;
     const b = {
       id, token, prop: n.prop, unit: n.unit, guest: { full: n.full.trim(), pref: n.pref.trim(), phone: n.phone.trim() || '(demo)' }, adults: n.adults, children: n.children, checkIn: n.checkIn, checkOut: n.checkOut,
       channel: n.channel, ref: n.ref.trim() || (n.channel === 'direct' ? 'WA-DIRECT' : '—'), rent, discount: q.disc, price: { mode: q.mode, wdN: q.wdN, weN: q.weN, wd: q.wd, we: q.we, calc: q.calc, platform: q.platform, over: q.over, reason: q.mode === 'override' ? q.reason : null }, priceLog: q.mode === 'override' || q.mode === 'platform' ? [{ at: new Date(SH.nowMs()).toISOString(), by: 'Host', from: q.calc, to: q.base, reason: q.mode === 'platform' ? 'platform' : q.reason, kind: q.mode, note: '' }] : [], note: n.note, status: 'confirmed', staff: 'Host',

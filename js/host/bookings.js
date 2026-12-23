@@ -189,7 +189,7 @@
   }
   H.openBk = openBk;
   function depositBlock(b) {
-    if (!b.deposit.required) return `<p class="small muted">${L('No external deposit for platform bookings by default. Damage claims go through the platform.', 'Tiada deposit luar untuk tempahan platform secara lalai. Tuntutan kerosakan melalui platform.')}</p>`;
+    if (!b.deposit.required) return `<p class="small muted">${L('No deposit for this booking (switched off for this channel in Settings → Channel rules). Damage claims go through the platform.', 'Tiada deposit untuk tempahan ini (dimatikan untuk saluran ini di Tetapan → Peraturan saluran). Tuntutan kerosakan melalui platform.')}</p>`;
     const st = b.deposit.state;
     if (st === 'awaiting') return `<p class="small muted">${L('Waiting for the guest to transfer and upload proof. Uploaded never means paid — verify against your bank first.', 'Menunggu tetamu buat pindahan & muat naik bukti. Dimuat naik ≠ dibayar — semak dengan bank dahulu.')}</p><button class="btn ghost sm" style="margin-top:8px" data-tpl="deposit">${icon('chat', 'sm')}${L('Send deposit request', 'Hantar permintaan deposit')}</button>`;
     if (st === 'proof') return `<div class="preview"><div class="pdf" style="background:var(--sand-50);color:var(--mocha-700)">${icon('receipt')}</div><div style="flex:1;min-width:0"><b class="trunc" style="display:block">${esc(b.deposit.proofName || 'receipt-demo.jpg')}</b><span class="tiny muted">${L('Guest-uploaded proof (demo placeholder). Check your bank app before verifying.', 'Bukti dimuat naik tetamu (contoh demo). Semak aplikasi bank sebelum mengesahkan.')}</span></div></div>

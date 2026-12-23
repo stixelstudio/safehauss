@@ -46,7 +46,7 @@
   };
   H.bulkReminders = () => {
     const td = today(), wk = SH.addIso(td, 7);
-    const need = live().filter((b) => b.checkIn >= td && b.checkIn <= wk && b.channel === 'direct' && !(SH.regComplete(b) && payOk(b)));
+    const need = live().filter((b) => b.checkIn >= td && b.checkIn <= wk && (b.channel === 'direct' || b.deposit.required) && !(SH.regComplete(b) && payOk(b)));
     let lang = SH.lang;
     const draw = () => {
       const s = SH.sheet(L('Bulk reminders · arrivals this week', 'Peringatan pukal · ketibaan minggu ini'), need.length ? `<div class="row spread wrapf" style="margin-bottom:12px"><span class="small muted">${need.length} ${L('guest(s) with missing details', 'tetamu belum lengkap')}</span><div class="seg"><button type="button" data-bl="ms" aria-pressed="${lang === 'ms'}">BM</button><button type="button" data-bl="en" aria-pressed="${lang === 'en'}">EN</button></div></div>
@@ -71,7 +71,7 @@
     const delta = (a, b) => b ? Math.round((a - b) / b * 100) : 0;
     const pace = prev.total ? Math.round(cur.total / prev.total * 100) : 0, dom = +td.slice(8, 10), dim = daysIn(+td.slice(0, 4), +td.slice(5, 7));
     const week = B.filter((b) => b.checkIn > td && b.checkIn <= SH.addIso(td, 7)).sort((a, b) => a.checkIn.localeCompare(b.checkIn));
-    const remind = week.filter((b) => b.channel === 'direct' && !(SH.regComplete(b) && payOk(b))).length;
+    const remind = week.filter((b) => (b.channel === 'direct' || b.deposit.required) && !(SH.regComplete(b) && payOk(b))).length;
     const refunds = B.filter((b) => b.deposit.state === 'refund_pending').sort((a, b) => SH.refundDeadline(a).localeCompare(SH.refundDeadline(b)));
     const tile = (go, tone, ic, t1, t2) => `<button ${go} class="tint ${tone}"><span class="corner-ic" style="position:static;flex:none">${icon(ic)}</span><span style="min-width:0"><b>${t1}</b><span class="tiny muted">${t2}</span></span></button>`;
     return `<div class="stack-lg fade-in">

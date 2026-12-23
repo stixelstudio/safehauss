@@ -6,7 +6,7 @@
 (function () {
   const { L, icon, esc, $ } = SH;
   GV.live = !!(SH.api && SH.api.live());
-  GV.sync = () => Promise.resolve(); // demo: nothing to send
+  GV.sync = () => Promise.resolve(true); // demo: nothing to send
   GV.consentNote = () => '';
   /* demo key → server key for the private details vault */
   GV.SECRET_MAP = { unit_number: 'unit', mailbox_id: 'mailbox_id', mailbox_pin: 'mailbox_pin', door_pin: 'door_pin', parking_bay: 'bay', wifi_password: 'wifi_pass' };
@@ -29,13 +29,13 @@
   /* ---------- server → the booking shape the guest pages already use ---------- */
   const REQ_STATE = { open: 'pending', ok: 'approved', no: 'declined', done: 'approved' };
   function depositOf(g) {
-    const b = g.booking, p = g.price;
-    if (b.channel !== 'direct' || !p || !(p.dep > 0)) return { required: false, amount: 0, state: 'na' };
+    const b = g.booking, amt = Number(g.deposit != null ? g.deposit : (g.price && g.price.dep)) || 0;
+    if (!(amt > 0)) return { required: false, amount: 0, state: 'na' };
     let state = { uploaded: 'proof', verified: 'verified' }[b.pay_status] || 'awaiting';
     if (b.refund_status === 'requested') state = 'refund_pending';
     else if (b.refund_status === 'paid' || b.refund_status === 'deducted') state = 'refunded';
     else if (state === 'verified' && ['checked_out', 'closed'].includes(b.status)) state = 'refund_pending';
-    return { required: true, amount: p.dep, state };
+    return { required: true, amount: amt, state };
   }
   GV.fromServer = (g) => {
     const b = g.booking, gu = g.guest, dep = depositOf(g);
@@ -83,14 +83,14 @@
   /* send one guest action; on success or failure the booking is re-read from the server */
   GV.sync = async (kind, d = {}) => {
     const B = GV.B;
-    let action, body = {};
+    let action, body = {}, ok = false;
     try {
       switch (kind) {
         case 'register': {
           const eta = /^\d\d:\d\d$/.test(B.reg.eta || '') ? B.reg.eta : '';
           action = 'guest.register';
-          body = { name: B.guest.full, pref_name: B.guest.pref, pax: (B.adults || 0) + (B.children || 0), eta, transport: B.reg.transport || '', consent: true,
-            cars: (B.reg.vehicles || []).map((v) => ({ plate: v.plate, model: v.model, color: v.color })) };
+          body = { name: B.guest.full || '', pref_name: B.guest.pref || '', eta, eta_unsure: B.reg.eta === 'unsure', transport: B.reg.transport || '', note: B.reg.note || '', consent: true,
+            cars: (B.reg.vehicles || []).map((v) => ({ plate: v.plate, model: v.model, color: SH.colorName ? SH.colorName(v.color) : v.color, driver: v.driver || '' })) };
           break;
         }
         case 'checkin': action = 'guest.checkin'; break;
@@ -106,13 +106,17 @@
       }
       document.body.classList.add('g-busy');
       const r = await SH.api.guest(action, Object.assign({}, body, { sync: 1 }));
-      if (r && r.sync) { GV.apply(r.sync); document.body.classList.remove('g-busy'); GV.render(false); return; } // fresh data came with the reply
+      GV.lastErr = null;
+      if (r && r.sync) { GV.apply(r.sync); document.body.classList.remove('g-busy'); if (!d.quiet) GV.render(false); return true; } // fresh data came with the reply
+      ok = true;
     } catch (e) {
-      SH.toast(errText(e), 'bad');
+      GV.lastErr = e;
+      if (!d.quiet) SH.toast(errText(e), 'bad');
     }
     try { await GV.refresh(); } catch (e) { /* keep what is on screen */ }
     document.body.classList.remove('g-busy');
-    GV.render(false);
+    if (!d.quiet) GV.render(false);
+    return ok;
   };
 
   /* ---------- start-up screens ---------- */

@@ -37,7 +37,7 @@
       price: own ? { mode: pr.mode, wdN: pr.wdN, weN: pr.weN, wd: pr.wd, we: pr.we, calc: pr.calc, platform: pr.platform, over: pr.over, reason: pr.reason } : null,
       priceLog: (v.price_log || []).map((x) => ({ at: x.at, by: x.by, from: x.from, to: x.to, reason: x.reason, kind: x.kind, note: x.note })),
       fees: { cleaning: 0, ota: own ? Number(pr.fee) || 0 : 0, late: 0 }, deposit: own ? depositOf(v) : { required: false, amount: 0, state: 'na' },
-      reg: { arrival: v.guest.registered, rules: v.guest.registered, rulesAt: null, transport: v.guest.transport || null, eta: v.guest.eta || '', vehicles: (v.guest.cars || []).map((c) => ({ driver: '', plate: c.plate, model: c.model, color: c.color })) },
+      reg: { arrival: v.guest.registered, rules: v.guest.registered, rulesAt: null, transport: v.guest.transport || null, eta: v.guest.eta || '', vehicles: (v.guest.cars || []).map((c) => ({ driver: c.driver || '', plate: c.plate, model: c.model, color: c.color })) },
       access: v.access === 'locked' && (v.status === 'closed' || v.co_date < SH.myToday()) ? 'expired' : v.access, stay, hk: v.status === 'closed' ? 'inspected' : v.status === 'checked_out' ? 'pending' : 'ready',
       keysReturned: ['checked_out', 'closed'].includes(v.status), keyPhoto: v.has_key_photo ? L('photo on server', 'gambar di server') : null, checkoutAt: v.checked_out_at || null,
       refundInfo: rf ? { method: rf.has_qr ? 'qr' : 'bank', label: (rf.has_qr && !rf.acc_last4 ? 'DuitNow QR' : `${rf.bank_name} ••••${rf.acc_last4}`), at: rf.requested_at } : null,
@@ -96,7 +96,7 @@
     };
     if (set) {
       const s = set.settings;
-      st.settings = { rates: s.rates, otaRates: s.otaRates, deposits: s.deposits, hours: { in: s.hours.ci, out: s.hours.co, accessExpiry: s.hours.exp }, channelDeposit: { direct: true, airbnb: false, agoda: false, booking: false } };
+      st.settings = { rates: s.rates, otaRates: s.otaRates, deposits: s.deposits, hours: { in: s.hours.ci, out: s.hours.co, accessExpiry: s.hours.exp }, channelDeposit: Object.assign({ direct: true, airbnb: true, agoda: false, booking: true }, s.depositChannels || {}, { direct: true }) };
       H.configured = set.configured;
     }
     SH.state = st;
@@ -114,20 +114,34 @@
     NETWORK: L('No connection — try again', 'Tiada sambungan — cuba lagi'), RATE: L('Too many tries — wait a minute', 'Terlalu banyak cubaan — tunggu seminit')
   }[e && e.code] || (e && e.message) || L('Something went wrong', 'Ada masalah'));
   H.errText = errText;
-  H.run = async (action, body, okMsg, after) => {
-    const full = /^settings\./.test(action);
+  /* Send one action. With `local`, the screen changes AT ONCE (optimistic) and the server is asked in the
+     background; if the server refuses, the true state is reloaded and the host is told. The same action
+     cannot be sent twice while it is still on its way (no double taps). */
+  const inFlight = new Set();
+  H.run = async (action, body, okMsg, after, local) => {
+    const full = /^settings\./.test(action), key = action + JSON.stringify(body || {});
+    if (inFlight.has(key)) { SH.toast(L('Still saving — please wait', 'Masih menyimpan — sila tunggu'), 'warn'); return null; }
+    inFlight.add(key);
     document.body.classList.add('h-busy');
+    let shown = false;
+    const bk0 = H._lastBk;
+    if (local) {
+      try { local(); shown = true; H.render(); SH.toast(okMsg || L('Saved', 'Disimpan'), 'ok'); if (after) after(null); } catch (e) { shown = false; }
+    }
     try {
       const r = await SH.api.host(action, full ? body : Object.assign({}, body, { sync: range() }));
-      SH.toast(okMsg || L('Saved', 'Disimpan'), 'ok');
+      if (!shown) SH.toast(okMsg || L('Saved', 'Disimpan'), 'ok');
       await H.reload(full, r && r.sync ? r.sync : null);
-      H.render(); if (after) after(r);
+      H.render();
+      if (!shown && after) after(r);
+      else if (shown && after) { const sh = document.querySelector('#sh-sheet'); if (sh && sh.classList.contains('on') && H._lastBk === bk0) after(r); } // redraw the open booking with the server's data
       return r;
     } catch (e) {
-      SH.toast(errText(e), 'bad');
+      SH.toast((shown ? L('Not saved: ', 'Tidak disimpan: ') : '') + errText(e), 'bad');
       if (e.code === 'AUTH') H.showSignIn();
+      else if (shown) { try { await H.reload(false); H.render(); if (after) after(null); } catch (x) { console.warn('reload after refusal failed', x); } }
       return null;
-    } finally { document.body.classList.remove('h-busy'); }
+    } finally { inFlight.delete(key); if (!inFlight.size) document.body.classList.remove('h-busy'); }
   };
   const localOnly = () => setTimeout(() => SH.toast(L('Shown here only — not saved to the server yet', 'Dipapar di sini sahaja — belum disimpan ke server'), 'warn'), 60);
 
@@ -136,24 +150,38 @@
   const msTime = (hm) => { const [h, m] = String(hm || '').split(':').map(Number); if (isNaN(h)) return ''; const w = h < 12 ? 'pagi' : h < 14 ? 'tengah hari' : h < 19 ? 'petang' : 'malam'; return `${h % 12 || 12}:${String(m || 0).padStart(2, '0')} ${w}`; };
   H.linkMsg = (b, url) => {
     const P = SH.PROPS[b.prop], u = P.units[b.unit], n = SH.nights(b.checkIn, b.checkOut);
-    const place = P.name + (b.prop === 'kk' && u ? ` (${u.label.ms})` : '');
-    const dep = b.channel === 'direct' && b.deposit && b.deposit.required && b.deposit.amount > 0;
+    const place = P.name + (b.prop === 'kk' && u ? ` — ${u.label.ms}` : '');
+    const dep = b.deposit && b.deposit.required && b.deposit.amount > 0;
+    const ch = { airbnb: 'Airbnb', agoda: 'Agoda', booking: 'Booking.com' }[b.channel];
+    const steps = [
+      'Buka pautan di atas',
+      `Isi *pendaftaran tetamu* (± 2 minit)${b.prop === 'kj' ? ' — sediakan nombor plat kereta jika memandu' : ''}`,
+      'Baca & setuju peraturan rumah',
+      ...(dep ? [`Bayar *deposit RM${b.deposit.amount}* (dipulangkan) sebelum check-in — QR ada dalam pautan`] : [])
+    ];
+    const num = ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣'];
     return [
-      `🏡 *Salam ${b.guest.pref || ''}, selamat datang ke SafeHauss!*`, '',
-      `Terima kasih kerana menempah *${place}*. Kami tak sabar menyambut anda 😊`, '',
-      `📅 *Check-in:* ${msDate(b.checkIn)}, ${msTime(b.ciTime || '15:00')}`,
-      `🧳 *Check-out:* ${msDate(b.checkOut)}, ${msTime(b.coTime || '11:00')}`,
-      `🌙 ${n} malam · 👥 ${b.adults} tetamu`, '',
-      '🔗 *Pautan tetamu peribadi anda:*', url, '',
-      '✅ *Apa perlu dibuat:*',
-      '1️⃣ Buka pautan di atas',
-      '2️⃣ Isi maklumat penting & setuju peraturan rumah',
-      ...(dep ? [`3️⃣ Bayar deposit RM${b.deposit.amount} sebelum check-in (QR dalam pautan)`] : []),
-      `${dep ? '4️⃣' : '3️⃣'} Info masuk rumah (mailbox, PIN & Wi-Fi) akan dipaparkan selepas host sahkan`, '',
-      '🔒 Pautan ini khas untuk anda — sila jangan kongsi.',
+      `🏡 *Salam ${b.guest.pref || ''}! Selamat datang ke SafeHauss* 🤎`, '',
+      `Terima kasih kerana menempah *${place}*${ch ? ` melalui ${ch}` : ''}. Kami tak sabar menyambut anda 😊`, '',
+      '━━━━━━━━━━━━━━',
+      '🗓️ *BUTIRAN TEMPAHAN*',
+      `🔖 No. tempahan: *${b.id}*`,
+      `🟢 Check-in: *${msDate(b.checkIn)}*, dari ${msTime(b.ciTime || '15:00')}`,
+      `🔴 Check-out: *${msDate(b.checkOut)}*, sebelum ${msTime(b.coTime || '11:00')}`,
+      `🌙 ${n} malam  ·  👥 ${SH.guests ? SH.guests(b) : b.adults} tetamu`,
+      ...(ch ? [`💳 Sewa: telah dibayar melalui ${ch}`] : []),
+      ...(ch && dep ? [`🔒 Deposit keselamatan: *RM${b.deposit.amount}* (dipulangkan selepas check-out) — bayar melalui QR dalam pautan`] : []),
+      ...(ch && !dep ? ['🔒 Tiada deposit tambahan'] : []),
+      '━━━━━━━━━━━━━━', '',
+      '🔗 *PAUTAN TETAMU PERIBADI ANDA*', url, '',
+      '✅ *SEBELUM TIBA, SILA:*',
+      ...steps.map((x, i) => `${num[i]} ${x}`), '',
+      '🔐 Info masuk rumah (mailbox, PIN pintu & Wi-Fi) akan *dibuka dalam pautan* selepas host sahkan — tiada kod dihantar di WhatsApp.',
+      `📍 Lokasi: ${P.maps}`, '',
+      '⚠️ Pautan ini khas untuk anda — sila jangan kongsi.',
       '💬 Ada soalan? Balas sahaja mesej ini.', '',
       'Jumpa nanti! 🌿',
-      '— SafeHauss'
+      '— *SafeHauss* · Stay. Chill. Repeat.'
     ].join('\n');
   };
 
@@ -180,10 +208,10 @@
         return true;
       case 'dep_ok':
         if (!b._pay) { SH.toast(L('No uploaded receipt to verify', 'Tiada resit untuk disahkan'), 'bad'); return true; }
-        H.run('pay.verify', { payment_id: b._pay.id, amount: b.deposit.amount, note: (v('depRef') || '').trim() }, L('Deposit verified', 'Deposit disahkan'), reopen); return true;
+        H.run('pay.verify', { payment_id: b._pay.id, amount: b.deposit.amount, note: (v('depRef') || '').trim() }, L('Deposit verified', 'Deposit disahkan'), reopen, () => { b.deposit.state = 'verified'; }); return true;
       case 'dep_no':
         if (!b._pay) return true;
-        H.run('pay.reject', { payment_id: b._pay.id }, L('Receipt rejected', 'Resit ditolak'), reopen); return true;
+        H.run('pay.reject', { payment_id: b._pay.id }, L('Receipt rejected', 'Resit ditolak'), reopen, () => { b.deposit.state = 'awaiting'; }); return true;
       case 'refund': {
         if (!b._refund) { SH.toast(L('The guest has not sent refund details yet', 'Tetamu belum hantar maklumat refund'), 'bad'); return true; }
         const amt = Number(v('rfAmt'));
@@ -192,20 +220,20 @@
         H.run('refund.paid', { refund_id: b._refund.id, deduct_amount: ded, deduct_reason: ded > 0 ? (b.deposit.deductNote || (v('rfRef') || '').trim() || L('Deduction', 'Potongan')) : '' }, L('Refund recorded', 'Refund direkod'), () => { SH.confetti(); reopen(); });
         return true;
       }
-      case 'acc_ok': H.run('bk.access', { id: b.id, op: 'approve' }, L('Access approved — guest can see the details now', 'Akses diluluskan — tetamu boleh lihat maklumat sekarang'), reopen); return true;
-      case 'acc_no': H.run('bk.access', { id: b.id, op: 'revoke' }, L('Access not approved', 'Akses tidak diluluskan'), reopen); return true;
+      case 'acc_ok': H.run('bk.access', { id: b.id, op: 'approve' }, L('Access approved — guest can see the details now', 'Akses diluluskan — tetamu boleh lihat maklumat sekarang'), reopen, () => { b.access = 'approved'; }); return true;
+      case 'acc_no': H.run('bk.access', { id: b.id, op: 'revoke' }, L('Access not approved', 'Akses tidak diluluskan'), reopen, () => { b.access = 'locked'; }); return true;
       case 'acc_revoke':
         if (!confirm(L('Revoke guest access now?', 'Tarik balik akses tetamu sekarang?'))) return true;
-        H.run('bk.access', { id: b.id, op: 'revoke' }, L('Access revoked', 'Akses ditarik balik'), reopen); return true;
+        H.run('bk.access', { id: b.id, op: 'revoke' }, L('Access revoked', 'Akses ditarik balik'), reopen, () => { b.access = 'locked'; }); return true;
       case 'tr_ok': case 'tr_no':
         if (!b.timeReq || !b.timeReq.id) return true;
-        H.run('req.resolve', { request_id: b.timeReq.id, status: a === 'tr_ok' ? 'ok' : 'no' }, L('Guest request answered', 'Permintaan tetamu dijawab'), reopen); return true;
-      case 'checkin': H.run('bk.update', { id: b.id, patch: { status: 'checked_in' } }, L('Checked in', 'Daftar masuk'), reopen); return true;
-      case 'checkout': H.run('bk.update', { id: b.id, patch: { status: 'checked_out' } }, L('Checked out — access hidden', 'Checkout — akses disembunyikan'), reopen); return true;
-      case 'inspect_ok': H.run('bk.update', { id: b.id, patch: { status: 'closed' } }, L('Keys & unit confirmed', 'Kunci & unit disahkan'), reopen); return true;
+        H.run('req.resolve', { request_id: b.timeReq.id, status: a === 'tr_ok' ? 'ok' : 'no' }, L('Guest request answered', 'Permintaan tetamu dijawab'), reopen, () => { b.timeReq.state = a === 'tr_ok' ? 'approved' : 'declined'; }); return true;
+      case 'checkin': H.run('bk.update', { id: b.id, patch: { status: 'checked_in' } }, L('Checked in', 'Daftar masuk'), reopen, () => { b.stay = 'checked_in'; }); return true;
+      case 'checkout': H.run('bk.update', { id: b.id, patch: { status: 'checked_out' } }, L('Checked out — access hidden', 'Checkout — akses disembunyikan'), reopen, () => { b.stay = 'checkout_submitted'; b.keysReturned = true; }); return true;
+      case 'inspect_ok': H.run('bk.update', { id: b.id, patch: { status: 'closed' } }, L('Keys & unit confirmed', 'Kunci & unit disahkan'), reopen, () => { b.stay = 'checked_out'; b.hk = 'inspected'; }); return true;
       case 'cancel':
         if (!confirm(L(`Cancel ${b.id}? The guest link stops working and the dates are freed.`, `Batalkan ${b.id}? Pautan tetamu tidak berfungsi lagi dan tarikh dibebaskan.`))) return true;
-        H.run('bk.cancel', { id: b.id }, L('Booking cancelled', 'Tempahan dibatalkan'), () => SH.closeSheet()); return true;
+        H.run('bk.cancel', { id: b.id }, L('Booking cancelled', 'Tempahan dibatalkan'), () => SH.closeSheet(), () => { b.status = 'cancelled'; }); return true;
       default:
         localOnly(); return false; // rent record, parking, housekeeping, damage note: local only for now
     }
@@ -228,12 +256,12 @@
 
   H.liveBlock = (p, u, from, to, label) => H.run('block.create', { prop: p, unit: u, from, to, note: label }, L('Dates blocked', 'Tarikh disekat'), () => SH.closeSheet());
   H.liveUnblock = (id) => H.run('block.delete', { id }, L('Dates reopened', 'Tarikh dibuka semula'), () => SH.closeSheet());
-  H.liveResolve = (id) => H.run('req.resolve', { request_id: id, status: 'done' }, L('Issue resolved', 'Isu diselesaikan'));
+  H.liveResolve = (id) => H.run('req.resolve', { request_id: id, status: 'done' }, L('Issue resolved', 'Isu diselesaikan'), null, () => { const i = (SH.state.issues || []).find((x) => x.id === id); if (i) i.open = false; });
 
   const HOURS = { 'hours.in': 'hours.ci', 'hours.out': 'hours.co', 'hours.accessExpiry': 'hours.exp' };
   H.liveSetting = (path, value, el) => {
     const key = HOURS[path] || path;
-    if (!/^(rates|otaRates)\.\w+\.\w+\.(wd|we)$|^deposits\.\w+$|^hours\.(ci|co|exp)$/.test(key)) { localOnly(); return; }
+    if (!/^(rates|otaRates)\.\w+\.\w+\.(wd|we)$|^deposits\.\w+$|^depositChannels\.(airbnb|agoda|booking)$|^hours\.(ci|co|exp)$/.test(key)) { localOnly(); return; }
     if (el) el.defaultValue = el.value;
     H.run('settings.set', { key, value }, L('Saved to server & logged', 'Disimpan ke server & direkod'));
   };
