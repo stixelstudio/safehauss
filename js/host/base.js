@@ -16,8 +16,7 @@
     s.otaRates = s.otaRates || JSON.parse(JSON.stringify(SH.OTA_RATES));
     if (s.rates.kj && s.rates.kj.kj && s.rates.kj.kj.wd == null && s.rates.kj.kj.we == null) s.rates.kj.kj = { ...SH.RATES.kj.kj };
     SH.state.priceAudit = SH.state.priceAudit || [];
-    s.channelDeposit = s.channelDeposit || { direct: true, airbnb: true, agoda: false, booking: true };
-    if (!s.depDef2) { Object.assign(s.channelDeposit, { direct: true, airbnb: true, booking: true }); s.depDef2 = true; } // Dec 2026: Airbnb & Booking.com guests pay the RM100 deposit by QR
+    s.channelDeposit = { direct: true, airbnb: true, agoda: true, booking: true }; // every booking: same link, same deposit (channel is only a label)
     s.lateFeeHint = s.lateFeeHint ?? 30;
     SH.state.blocks = SH.state.blocks || [];
   }

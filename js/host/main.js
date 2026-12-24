@@ -72,7 +72,7 @@
     if (el.id === 'docB') { S.docSel.id = el.value; S.docSel.no = ''; return render(); }
     if (el.id === 'docP') { S.docSel.prop = el.value; return render(); }
     if (el.dataset.set) { const path = el.dataset.set.split('.'); let o = SH.state.settings; path.slice(0, -1).forEach((k) => o = o[k]); const v = el.type === 'number' ? (el.value === '' ? null : Math.max(0, Number(el.value))) : el.value; if (H.isLive) return H.liveSetting(el.dataset.set, v, el); o[path[path.length - 1]] = v; if (/^(rates|otaRates|deposits)\./.test(el.dataset.set)) { SH.state.priceAudit = SH.state.priceAudit || []; SH.state.priceAudit.push({ at: new Date(SH.nowMs()).toISOString(), path: el.dataset.set, from: el.defaultValue === '' ? null : Number(el.defaultValue), to: v }); el.defaultValue = el.value; } save(); SH.toast(L('Saved (this browser only)', 'Disimpan (pelayar ini sahaja)'), 'ok'); return; }
-    if (el.dataset.setb) { const [a, k] = el.dataset.setb.split('.'); SH.state.settings[a][k] = el.checked; if (H.isLive && a === 'channelDeposit') { H.liveSetting('depositChannels.' + k, el.checked); return render(); } save(); return render(); }
+    if (el.dataset.setb) { const [a, k] = el.dataset.setb.split('.'); SH.state.settings[a][k] = el.checked; save(); return render(); }
   });
   window.addEventListener('hashchange', () => { SH.closeSheet(); H.parseHash(); render(); scrollTo(0, 0); });
   document.addEventListener('sh:lang', () => { S.tplLang = SH.lang; render(); });

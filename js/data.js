@@ -866,9 +866,9 @@ SH.OTA_RATES = {
 
 SH.CHANNELS = {
   direct: { en: 'Direct', ms: 'Terus', deposit: true, externalReg: true },
-  airbnb: { en: 'Airbnb', ms: 'Airbnb', deposit: false, externalReg: false },
-  agoda: { en: 'Agoda', ms: 'Agoda', deposit: false, externalReg: false },
-  booking: { en: 'Booking.com', ms: 'Booking.com', deposit: false, externalReg: false }
+  airbnb: { en: 'Airbnb', ms: 'Airbnb', deposit: true, externalReg: true },
+  agoda: { en: 'Agoda', ms: 'Agoda', deposit: true, externalReg: true },
+  booking: { en: 'Booking.com', ms: 'Booking.com', deposit: true, externalReg: true }
 };
 
 /* ---------------- FAQ ---------------- */
@@ -938,7 +938,7 @@ SH.CONFIRM = [
   { s: 'open', en: 'Current guest PDFs contain live PINs / Wi-Fi password / bay number. Create sanitized guest versions before linking any PDF publicly.', ms: 'PDF tetamu semasa mengandungi PIN / kata laluan Wi-Fi / nombor petak. Sediakan versi tetamu yang disanitasi sebelum pautan PDF dikongsi awam.' },
   { s: 'done', en: 'Sutera Bay video & Google review link are not available yet — both are hidden for now (KK Airbnb guests are still asked to review in Airbnb).', ms: 'Video Sutera Bay & pautan Google review belum ada — kedua-duanya disembunyikan buat masa ini (tetamu Airbnb KK masih diminta ulasan di Airbnb).' },
   { s: 'open', en: 'Waze buttons use a name search (no invented coordinates). Test drop-off accuracy for both homes.', ms: 'Butang Waze guna carian nama (tiada koordinat rekaan). Uji ketepatan lokasi untuk kedua-dua rumah.' },
-  { s: 'done', en: 'Kajang 2 rates set: direct RM170 weekday / RM180 weekend; OTA reference RM179 / RM206 (estimate only — host keys in the actual platform amount). Editable in Settings.', ms: 'Kadar Kajang 2 ditetapkan: terus RM170 hari biasa / RM180 hujung minggu; rujukan OTA RM179 / RM206 (anggaran sahaja — host masukkan jumlah sebenar platform). Boleh diubah di Tetapan.' },
+  { s: 'done', en: 'Kajang 2 rates set: direct RM170 weekday / RM180 weekend (auto-calculated). Airbnb / Booking.com: host keys in the amount. Editable in Settings.', ms: 'Kadar Kajang 2 ditetapkan: terus RM170 hari biasa / RM180 hujung minggu (dikira automatik). Airbnb / Booking.com: host isi jumlah sendiri. Boleh diubah di Tetapan.' },
   { s: 'open', en: 'DuitNow QR: cropped from the owner-supplied image (not regenerated). It stays a blurred preview for guests until Phase 2 approval.', ms: 'QR DuitNow: dipotong daripada imej pemilik (tidak dijana semula). Kekal kabur untuk tetamu sehingga kelulusan Fasa 2.' },
   { s: 'open', en: 'Old Kajang YouTube links (VIDEO 01–05 in the earlier scripts) are private or removed. The demo uses the 8 public videos from @safehauss.101. Update any WhatsApp scripts still using the old links.', ms: 'Pautan YouTube lama Kajang (VIDEO 01–05 dalam skrip awal) adalah private atau telah dibuang. Demo guna 8 video public dari @safehauss.101. Kemas kini skrip WhatsApp yang masih guna pautan lama.' },
   { s: 'done', en: 'Guests use one WhatsApp number for both homes: the main host number.', ms: 'Tetamu guna satu nombor WhatsApp untuk kedua-dua rumah: nombor host utama.' },

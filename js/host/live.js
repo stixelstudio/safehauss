@@ -96,7 +96,7 @@
     };
     if (set) {
       const s = set.settings;
-      st.settings = { rates: s.rates, otaRates: s.otaRates, deposits: s.deposits, hours: { in: s.hours.ci, out: s.hours.co, accessExpiry: s.hours.exp }, channelDeposit: Object.assign({ direct: true, airbnb: true, agoda: false, booking: true }, s.depositChannels || {}, { direct: true }) };
+      st.settings = { rates: s.rates, otaRates: s.otaRates, deposits: s.deposits, hours: { in: s.hours.ci, out: s.hours.co, accessExpiry: s.hours.exp }, channelDeposit: { direct: true, airbnb: true, agoda: true, booking: true } };
       H.configured = set.configured;
     }
     SH.state = st;
@@ -261,7 +261,7 @@
   const HOURS = { 'hours.in': 'hours.ci', 'hours.out': 'hours.co', 'hours.accessExpiry': 'hours.exp' };
   H.liveSetting = (path, value, el) => {
     const key = HOURS[path] || path;
-    if (!/^(rates|otaRates)\.\w+\.\w+\.(wd|we)$|^deposits\.\w+$|^depositChannels\.(airbnb|agoda|booking)$|^hours\.(ci|co|exp)$/.test(key)) { localOnly(); return; }
+    if (!/^(rates|otaRates)\.\w+\.\w+\.(wd|we)$|^deposits\.\w+$|^hours\.(ci|co|exp)$/.test(key)) { localOnly(); return; }
     if (el) el.defaultValue = el.value;
     H.run('settings.set', { key, value }, L('Saved to server & logged', 'Disimpan ke server & direkod'));
   };

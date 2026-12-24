@@ -10,8 +10,8 @@
      Airbnb/Agoda/Booking: reference rate is only an ESTIMATE — host may key in the actual platform amount.
      Manual price is optional (special rate, promo, negotiated) and is written to the price log. */
   const rateSet = (prop, unit, channel) => {
-    const st = SH.state.settings, src = channel === 'direct' ? st.rates : (st.otaRates || {});
-    return ((src[prop] || {})[unit]) || { wd: null, we: null };
+    if (channel !== 'direct') return { wd: null, we: null }; // Airbnb / Booking.com / Agoda: host keys in the amount, no auto calculation
+    return ((SH.state.settings.rates[prop] || {})[unit]) || { wd: null, we: null };
   };
   const has = (v) => v != null && v !== '' && !isNaN(Number(v));
   function priceOf(n) {
@@ -29,7 +29,7 @@
   H.quote = (n) => {
     const p = priceOf(n), st = SH.state.settings;
     const platform = p.ota && Number(n.platform) > 0 ? Number(n.platform) : null, over = Number(n.custom) > 0 ? Number(n.custom) : null;
-    const dep = st.channelDeposit[n.channel] ? Number(st.deposits[n.prop]) || 0 : 0;
+    const dep = Number(st.deposits[n.prop]) || 0; // same deposit for every booking, whatever the channel
     let base, mode;
     if (over != null) { base = over; mode = 'override'; } else if (platform != null) { base = platform; mode = 'platform'; } else { base = p.calc; mode = p.ota ? 'estimate' : 'auto'; }
     const disc = Math.max(0, Number(n.discount) || 0), accom = base == null ? null : Math.max(0, base - disc);
@@ -99,8 +99,7 @@
     if (step >= 3) {
       if (n.full.trim().length < 3) e.full = L('Enter the guest’s full name', 'Masukkan nama penuh tetamu');
       if (!n.pref.trim()) e.pref = L('Enter a preferred name', 'Masukkan nama panggilan');
-      if (H.quote(n).accom == null) e.rent = n.channel === 'direct' ? L('No rate set for this home — set it in Settings or enter a manual price', 'Tiada kadar untuk rumah ini — tetapkan di Tetapan atau masukkan harga manual') : L('No reference rate — enter the actual platform amount', 'Tiada kadar rujukan — masukkan jumlah sebenar platform');
-      if (n.channel !== 'direct' && !n.ref.trim()) e.ref = L('Enter the platform confirmation code', 'Masukkan kod pengesahan platform');
+      if (H.quote(n).accom == null) e.rent = n.channel === 'direct' ? L('No rate set for this home — set it in Settings or enter a manual price', 'Tiada kadar untuk rumah ini — tetapkan di Tetapan atau masukkan harga manual') : L('Enter the amount from the platform', 'Masukkan jumlah dari platform');
     }
     return e;
   }
@@ -114,9 +113,9 @@
   H.priceOf = priceOf; H.nbErrors = nbErrors;
   const stepper = (k, v, min, max) => `<div class="stepper-n"><button type="button" class="icon-btn" data-nbstep="${k}" data-d="-1" aria-label="−" ${v <= min ? 'disabled' : ''}>−</button><output aria-live="polite">${v}</output><button type="button" class="icon-btn" data-nbstep="${k}" data-d="1" aria-label="+" ${v >= max ? 'disabled' : ''}>+</button></div>`;
 
-  H.stickySum = (p, n) => `<div class="card tint sand" style="padding:14px 16px;box-shadow:var(--sh-2)"><div class="row spread wrapf" style="gap:10px"><div class="small"><b>${p.nights || 0} ${L('night(s)', 'malam')}</b> · ${SH.unitLabel({ prop: n.prop, unit: n.unit })}<div class="tiny muted">${p.wdN ? `${p.wdN} ${L('weekday', 'hari biasa')}` : ''}${p.wdN && p.weN ? ' + ' : ''}${p.weN ? `${p.weN} ${L('weekend', 'hujung minggu')}` : ''}${p.accom != null ? ` · ${L('Stay', 'Penginapan')} ${SH.rm(p.accom)}` : ''}${p.dep ? ` + ${L('deposit', 'deposit')} ${SH.rm(p.dep)}` : ''}${p.mode === 'override' ? ' · ' + L('manual', 'manual') : p.mode === 'estimate' ? ' · ' + L('estimate', 'anggaran') : ''}</div></div><div class="amount" style="font-size:22px">${p.ota ? L('Via platform', 'Melalui platform') : p.payable == null ? '—' : SH.rm(p.payable)}</div></div></div>`;
+  H.stickySum = (p, n) => `<div class="card tint sand" style="padding:14px 16px;box-shadow:var(--sh-2)"><div class="row spread wrapf" style="gap:10px"><div class="small"><b>${p.nights || 0} ${L('night(s)', 'malam')}</b> · ${SH.unitLabel({ prop: n.prop, unit: n.unit })}<div class="tiny muted">${p.wdN ? `${p.wdN} ${L('weekday', 'hari biasa')}` : ''}${p.wdN && p.weN ? ' + ' : ''}${p.weN ? `${p.weN} ${L('weekend', 'hujung minggu')}` : ''}${p.accom != null ? ` · ${L('Stay', 'Penginapan')} ${SH.rm(p.accom)}` : ''}${p.dep ? ` + ${L('deposit', 'deposit')} ${SH.rm(p.dep)}` : ''}${p.mode === 'override' ? ' · ' + L('manual', 'manual') : ''}</div></div><div class="amount" style="font-size:22px">${p.ota ? (p.accom == null ? '—' : SH.rm(p.accom)) : p.payable == null ? '—' : SH.rm(p.payable)}</div></div></div>`;
   H.views.new = () => {
-    const n = S.nb, u = SH.PROPS[n.prop].units[n.unit], err = nbErrors(n, n.step), dep = SH.state.settings.channelDeposit[n.channel] ? SH.state.settings.deposits[n.prop] : 0;
+    const n = S.nb, u = SH.PROPS[n.prop].units[n.unit], err = nbErrors(n, n.step), dep = SH.state.settings.deposits[n.prop];
     const p = H.quote(n);
     const labels = [L('Home', 'Rumah'), L('Dates', 'Tarikh'), L('Guest', 'Tetamu'), L('Review', 'Semak')];
     if (n.created) {
@@ -131,7 +130,7 @@
     if (n.step === 1) {
       const opts = [['kj', 'kj'], ['kk', 'room1'], ['kk', 'room2'], ['kk', 'entire']];
       inner = `<div class="grid g2 collapse">${opts.map(([pp, uu]) => { const uo = SH.PROPS[pp].units[uu], on = n.prop === pp && n.unit === uu; return `<button type="button" class="l-card pick" data-pick="${pp}:${uu}" aria-pressed="${on}" style="cursor:pointer;${on ? 'outline:3px solid var(--mocha-800);outline-offset:-3px' : ''}">${SH.pic(uo.hero || SH.PROPS[pp].hero, { sizes: '300px', style: 'aspect-ratio:16/8;object-fit:cover;width:100%' })}<span class="b"><b>${propShort(pp)} · ${T(uo.label)}</b><span class="tiny muted">${L('Max', 'Maks')} ${uo.max} · ${uo.beds.map(T).join(' · ')}</span></span></button>`; }).join('')}</div>
-        <div class="field" style="margin-top:16px"><span class="label">${L('Booked via', 'Ditempah melalui')}</span>${SH.chips('nbch', Object.keys(SH.CHANNELS).map((c) => ({ v: c, label: T(SH.CHANNELS[c]) })), n.channel)}<span class="hint">${n.channel === 'direct' ? L(`Direct: deposit ${SH.rm(SH.state.settings.deposits[n.prop])} + guest registration link.`, `Terus: deposit ${SH.rm(SH.state.settings.deposits[n.prop])} + pautan pendaftaran tetamu.`) : L('Platform booking: no external QR or deposit by default.', 'Tempahan platform: tiada QR atau deposit luar secara lalai.')}</span></div>
+        <div class="field" style="margin-top:16px"><span class="label">${L('Booked via', 'Ditempah melalui')}</span>${SH.chips('nbch', Object.keys(SH.CHANNELS).map((c) => ({ v: c, label: T(SH.CHANNELS[c]) })), n.channel)}<span class="hint">${n.channel === 'direct' ? L('Price is calculated automatically from your rates.', 'Harga dikira automatik ikut kadar anda.') : L('Key in the amount from the platform. Same registration link and deposit as direct.', 'Isi jumlah dari platform. Pautan pendaftaran & deposit sama seperti tempahan terus.')}</span></div>
         ${n.prop === 'kk' ? `<div class="notice info" style="margin-top:12px">${icon('info')}<div class="small">${L('Dual-key: Room 1 blocks Room 1 + Entire · Room 2 blocks Room 2 + Entire · Entire blocks all.', 'Dual-key: Room 1 sekat Room 1 + Seluruh · Room 2 sekat Room 2 + Seluruh · Seluruh sekat semua.')}</div></div>` : ''}`;
     } else if (n.step === 2) {
       inner = `<div id="nbDp"></div>${err.dates && n.checkIn ? `<p class="small" style="color:var(--bad-fg);margin-top:6px">${err.dates}</p>` : ''}
@@ -143,14 +142,14 @@
       inner = `<div class="grid g2 collapse"><div class="field ${err.full ? 'invalid' : ''}"><label for="nbFull">${L('Full name', 'Nama penuh')}</label><input id="nbFull" class="input" value="${esc(n.full)}" autocomplete="off" placeholder="${L('Fictional for demo', 'Rekaan untuk demo')}"><span class="err">${err.full || ''}</span></div>
         <div class="field ${err.pref ? 'invalid' : ''}"><label for="nbPref">${L('Preferred name', 'Nama panggilan')}</label><input id="nbPref" class="input" value="${esc(n.pref)}" autocomplete="off"><span class="err">${err.pref || ''}</span></div>
         <div class="field"><label for="nbPhone">${L('Phone (demo — do not enter real numbers)', 'Telefon (demo — jangan masukkan nombor sebenar)')}</label><input id="nbPhone" class="input" value="${esc(n.phone)}" inputmode="tel" placeholder="+60 12-000 0000"></div>
-        <div class="field ${err.ref ? 'invalid' : ''}"><label for="nbRef">${n.channel === 'direct' ? L('Reference (optional)', 'Rujukan (pilihan)') : L('Platform confirmation code', 'Kod pengesahan platform')}</label><input id="nbRef" class="input" value="${esc(n.ref)}"><span class="err">${err.ref || ''}</span></div></div>
-        <div class="card flat tight sand" style="margin-top:14px"><div class="card-h"><h2 class="h3">${icon('receipt')}${L('Price', 'Harga')}</h2>${SH.chip(p.ota ? 'info' : 'ok', p.ota ? L('Platform booking', 'Tempahan platform') : L('Auto-calculated', 'Dikira automatik'), false)}</div>
+        <div class="field ${err.ref ? 'invalid' : ''}"><label for="nbRef">${n.channel === 'direct' ? L('Reference (optional)', 'Rujukan (pilihan)') : L('Platform code (optional)', 'Kod platform (pilihan)')}</label><input id="nbRef" class="input" value="${esc(n.ref)}"><span class="err">${err.ref || ''}</span></div></div>
+        <div class="card flat tight sand" style="margin-top:14px"><div class="card-h"><h2 class="h3">${icon('receipt')}${L('Price', 'Harga')}</h2>${SH.chip(p.ota ? 'info' : 'ok', p.ota ? L('Manual amount', 'Jumlah manual') : L('Auto-calculated', 'Dikira automatik'), false)}</div>
           <div id="nbBreak">${H.priceBreak(p)}</div>
-          ${p.ota ? `<div class="field ${err.rent ? 'invalid' : ''}" style="margin-top:12px"><label for="nbPlat">${L(`Actual ${T(SH.CHANNELS[n.channel])} amount (RM) — optional`, `Jumlah sebenar ${T(SH.CHANNELS[n.channel])} (RM) — pilihan`)}</label><input id="nbPlat" class="input" type="number" min="0" inputmode="numeric" value="${esc(n.platform)}" placeholder="${p.calc ?? ''}"><span class="hint">${L('Copy the guest total from the platform. Leave blank to keep the reference estimate.', 'Salin jumlah tetamu dari platform. Biarkan kosong untuk guna anggaran rujukan.')}</span><span class="err">${err.rent || ''}</span></div>` : ''}
-          <details class="acc" style="margin-top:12px" ${n.custom || (!p.ota && err.rent) ? 'open' : ''}><summary>${icon('edit', 'sm')}<span>${L('Special price / manual override (optional)', 'Harga khas / ubah manual (pilihan)')}</span><span class="chev">${icon('chevron', 'sm')}</span></summary><div class="acc-b">
+          ${p.ota ? `<div class="field ${err.rent ? 'invalid' : ''}" style="margin-top:12px"><label for="nbPlat">${L(`${T(SH.CHANNELS[n.channel])} amount (RM)`, `Jumlah ${T(SH.CHANNELS[n.channel])} (RM)`)}</label><input id="nbPlat" class="input" type="number" min="0" inputmode="numeric" value="${esc(n.platform)}" placeholder="cth. 350"><span class="hint">${L('Copy the amount from the platform (what you receive).', 'Salin jumlah dari platform (yang anda terima).')}</span><span class="err">${err.rent || ''}</span></div>` : ''}
+          ${p.ota ? '' : `          <details class="acc" style="margin-top:12px" ${n.custom || (!p.ota && err.rent) ? 'open' : ''}><summary>${icon('edit', 'sm')}<span>${L('Special price / manual override (optional)', 'Harga khas / ubah manual (pilihan)')}</span><span class="chev">${icon('chevron', 'sm')}</span></summary><div class="acc-b">
             <div class="field ${!p.ota && err.rent ? 'invalid' : ''}"><label for="nbCustom">${L('Accommodation price (RM)', 'Harga penginapan (RM)')}</label><input id="nbCustom" class="input" type="number" min="0" inputmode="numeric" value="${esc(n.custom)}" placeholder="${p.calc ?? ''}"><span class="hint">${L('Leave blank to use the calculated price.', 'Biarkan kosong untuk guna harga dikira.')}</span><span class="err">${!p.ota ? err.rent || '' : ''}</span></div>
             <div class="field" style="margin-top:8px"><span class="label">${L('Reason (saved in price log)', 'Sebab (direkod dalam log harga)')}</span>${SH.chips('nbreason', H.REASONS().map(([v, l]) => ({ v, label: l })), n.overReason)}</div></div></details>
-          <div class="field" style="margin-top:12px"><span class="label">${L('Discount', 'Diskaun')}</span>${SH.chips('nbdisc', [0, 10, 20, 50].map((v) => ({ v, label: v ? SH.rm(v) : L('None', 'Tiada') })), n.discount || 0)}</div></div>
+          <div class="field" style="margin-top:12px"><span class="label">${L('Discount', 'Diskaun')}</span>${SH.chips('nbdisc', [0, 10, 20, 50].map((v) => ({ v, label: v ? SH.rm(v) : L('None', 'Tiada') })), n.discount || 0)}</div></div>`}
         <div class="field" style="margin-top:12px"><label for="nbNote">${L('Internal note', 'Nota dalaman')}</label><textarea id="nbNote" class="input">${esc(n.note)}</textarea></div>`;
     } else {
       inner = `<dl class="kv"><dt>${L('Home', 'Rumah')}</dt><dd>${propShort(n.prop)} · ${T(u.label)}</dd><dt>${L('Channel', 'Saluran')}</dt><dd>${T(SH.CHANNELS[n.channel])}${n.ref ? ' · ' + esc(n.ref) : ''}</dd><dt>${L('Dates', 'Tarikh')}</dt><dd>${SH.fmtDate(n.checkIn)} ${SH.fmtTime(n.ciTime)} → ${SH.fmtDate(n.checkOut)} (${p.nights} ${L('nights', 'malam')})</dd><dt>${L('Guests', 'Tetamu')}</dt><dd>${n.adults + n.children} / ${u.max}</dd><dt>${L('Guest', 'Tetamu')}</dt><dd>${esc(n.full)} (${esc(n.pref)})</dd></dl>
@@ -186,7 +185,7 @@
     const id = pre + String(num).padStart(3, '0');
     const token = 'demo-' + (n.pref.toLowerCase().replace(/[^a-z]/g, '').slice(0, 8) || 'guest') + '-' + Math.random().toString(36).slice(2, 6);
     const q = H.quote(n), rent = q.base;
-    const dep = SH.state.settings.channelDeposit[n.channel] ? SH.state.settings.deposits[n.prop] : 0;
+    const dep = SH.state.settings.deposits[n.prop];
     const b = {
       id, token, prop: n.prop, unit: n.unit, guest: { full: n.full.trim(), pref: n.pref.trim(), phone: n.phone.trim() || '(demo)' }, adults: n.adults, children: n.children, checkIn: n.checkIn, checkOut: n.checkOut,
       channel: n.channel, ref: n.ref.trim() || (n.channel === 'direct' ? 'WA-DIRECT' : '—'), rent, discount: q.disc, price: { mode: q.mode, wdN: q.wdN, weN: q.weN, wd: q.wd, we: q.we, calc: q.calc, platform: q.platform, over: q.over, reason: q.mode === 'override' ? q.reason : null }, priceLog: q.mode === 'override' || q.mode === 'platform' ? [{ at: new Date(SH.nowMs()).toISOString(), by: 'Host', from: q.calc, to: q.base, reason: q.mode === 'platform' ? 'platform' : q.reason, kind: q.mode, note: '' }] : [], note: n.note, status: 'confirmed', staff: 'Host',
