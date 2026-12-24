@@ -871,3 +871,6 @@ html.lb-open,html.lb-open body{overflow:hidden}
 .stp-more{background:var(--sand-50,#faf6f0);border-radius:14px}
 .stp-sub{padding:12px 14px;border-top:1px solid var(--line,#eee)}
 .stp-sub:first-of-type{border-top:0}
+.howto{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+.howto li{font-size:14px;line-height:1.45}
+.howto li .tiny{display:block;margin-top:2px}
