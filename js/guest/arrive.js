@@ -5,8 +5,20 @@
   GV.arriveSteps = () => {
     const P = GV.P();
     if (GV.mode() === 'ehailing' && P.ehailingSteps) return P.ehailingSteps;
-    return P.checkinSteps;
+    if (!P.quickSteps) return P.checkinSteps;
+    /* simple mode: each big step = one photo + one line; the full photo steps fold underneath */
+    return P.quickSteps.map((q) => {
+      const parts = q.of.map((k) => P.checkinSteps[k]);
+      const secret = [].concat(...parts.map((p) => p.secret || []));
+      const vs = parts.find((p) => p.video);
+      return { t: q.t, d: q.d, img: q.img, secret: secret.length ? secret : null, video: vs ? vs.video : null, detail: parts };
+    });
   };
+  /* the full photo steps behind one simple step (folded) */
+  GV.detailHTML = (s) => !s.detail ? '' : `<details class="acc stp-more" style="margin-top:10px"><summary>${icon('map', 'sm')}<span>${L('See detailed photos', 'Lihat gambar terperinci')} (${s.detail.reduce((n, p) => n + (p.route ? p.route.length : 0) + (p.img || p.ig ? 1 : 0), 0)})</span><span class="chev">${icon('chevron', 'sm')}</span></summary>
+    ${s.detail.map((p) => `<div class="stp-sub"><b class="small">${t(p.t)}</b><p class="small muted" style="margin-top:4px">${t(p.d)}</p>
+      ${p.ig ? GV.igHTML(p.ig, t(p.t)) : ''}${p.route ? GV.routeStrip(p.route) : ''}
+      ${p.img && p.img !== s.img ? `<button type="button" data-img="${p.img}" data-cap="${esc(t(p.t))}" style="border:0;padding:0;margin-top:8px;border-radius:14px;overflow:hidden;width:100%;max-width:280px;cursor:zoom-in;display:block">${SH.pic(p.img, { alt: t(p.t), sizes: '280px' })}</button>` : ''}</div>`).join('')}</details>`;
 
   function accessCard() {
     const B = GV.B, acc = SH.accessNow(B), T = SH.times(B);
@@ -22,7 +34,7 @@
   }
 
   /* steps the guest ticked as done: this tab only (sessionStorage), never sent anywhere */
-  const doneKey = () => 'sh_steps_' + GV.B.id + '_' + GV.mode();
+  const doneKey = () => 'sh_steps2_' + GV.B.id + '_' + GV.mode();
   GV.stepsDone = () => { try { return JSON.parse(sessionStorage.getItem(doneKey()) || '[]'); } catch (e) { return []; } };
   const setDone = (a) => { try { sessionStorage.setItem(doneKey(), JSON.stringify(a)); } catch (e) { } };
   /* Sutera Bay: show the three card labels, the booked one highlighted, the others dimmed */
@@ -51,6 +63,7 @@
         ${s.img ? `<button type="button" data-img="${s.img}" data-cap="${esc(t(s.t))}" style="border:0;padding:0;margin-top:8px;border-radius:14px;overflow:hidden;width:100%;max-width:280px;cursor:zoom-in;display:block">${SH.pic(s.img, { alt: t(s.t), sizes: '280px', style: 'aspect-ratio:4/3;object-fit:cover;width:100%' })}</button>` : ''}
         ${v ? `<a class="btn soft sm" style="margin-top:8px" href="${SH.ytUrl(v)}" target="_blank" rel="noopener">${icon('youtube', 'sm')}${L('Video', 'Video')}: ${esc(t(v.t))}</a>` : ''}
         ${s.secret ? `<div style="margin-top:8px">${GV.secretBox(s.secret)}</div>` : ''}
+        ${GV.detailHTML(s)}
         <button type="button" class="btn ${ok ? 'ghost' : 'primary'} sm" style="margin-top:10px" data-stpdone="${i}">${ok ? L('Mark not done', 'Tanda belum') : icon('check', 'sm') + L('Done — next step', 'Selesai — langkah seterusnya')}</button></div></details></li>`;
     }).join('')}</ol>`;
   }
@@ -140,6 +153,7 @@
           ${s.ig ? GV.igHTML(s.ig, t(s.t)) : ''}${s.route ? GV.routeStrip(s.route) : ''}
           ${v ? `<div style="margin-top:14px">${SH.vrow(v)}</div>` : ''}
           ${s.secret ? `<div style="margin-top:14px">${GV.secretBox(s.secret)}</div>` : ''}
+          ${GV.detailHTML(s)}
           ${!approved ? `<div class="notice warn" style="margin-top:14px">${icon('info')}<div class="small">${L('Preview mode — private codes appear only after access is approved.', 'Mod pratonton — kod peribadi hanya selepas akses diluluskan.')}</div></div>` : ''}
           ${last && B.prop === 'kj' ? `<div class="notice neutral" style="margin-top:14px">${icon('key')}<div class="small">${t(GV.P().lockTip)}</div></div>` : ''}
           <a class="btn ghost block" style="margin-top:16px" href="${GV.wa(L(`I'm stuck at step ${i + 1}: ${t(s.t)}`, `Saya tersangkut di langkah ${i + 1}: ${t(s.t)}`))}" target="_blank" rel="noopener">${SH.waIcon('sm')}${L('Stuck? WhatsApp host', 'Tersangkut? WhatsApp host')}</a>
